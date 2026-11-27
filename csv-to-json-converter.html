@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSV to JSON Converter - Convert Spreadsheet Data to JSON</title>
+<meta name="description" content="Convert CSV or TSV data to a clean JSON array of objects in your browser. Handles quoted fields, custom delimiters, header row detection and pretty or compact output.">
+<meta name="keywords" content="csv to json, convert csv to json, tsv to json, spreadsheet to json, csv parser, json converter online">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<meta name="google-site-verification" content="online-toolbox">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/csv-to-json-converter.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSV to JSON Converter - Convert Spreadsheet Data to JSON">
+<meta property="og:description" content="Convert CSV or TSV data to a clean JSON array of objects in your browser. Handles quoted fields, custom delimiters, header row detection and pretty or compact output.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSV to JSON Converter", "url": "https://maniu2475-glitch.github.io/tools-en/csv-to-json-converter.html", "description": "Convert CSV or TSV data to a clean JSON array of objects in your browser. Handles quoted fields, custom delimiters, header row detection and pretty or compact output.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+</head>
+<body>
+<header><a href="index.html">&larr; All Tools</a> <span class="brand">ToolBox</span></header>
+<main>
+<h1>CSV to JSON Converter</h1>
+<p class="lead">Paste CSV exported from Excel, Google Sheets or a database and get a JSON array of objects, with quoted commas and escaped quotes handled correctly.</p>
+<div class="row"><label>Delimiter</label><select id="delim" onchange="run()"><option value=",">Comma</option><option value=";">Semicolon</option><option value="\t">Tab</option><option value="|">Pipe</option></select>
+<label><input id="hdr" type="checkbox" checked onchange="run()"> First row is header</label>
+<label><input id="pretty" type="checkbox" checked onchange="run()"> Pretty print</label>
+<label><input id="nums" type="checkbox" onchange="run()"> Convert numbers</label></div>
+<label>CSV input</label>
+<textarea id="inp" rows="8" oninput="run()" spellcheck="false">name,email,plan,signup
+Ana Silva,ana@example.com,pro,2026-01-14
+"Lee, Kim",kim@example.com,free,2026-02-03
+Tom &amp; Jerry,tom@example.com,team,2026-03-21</textarea>
+<button onclick="run()">Convert</button>
+<p id="msg" class="muted"></p>
+<label>JSON output</label>
+<textarea id="out" rows="12" readonly spellcheck="false"></textarea>
+<div class="row"><button onclick="copyOut()">Copy JSON</button><button onclick="dl()">Download .json</button></div>
+<section class="about">
+<h2>About this tool</h2>
+<p>CSV is the lingua franca of spreadsheets and database exports, while JSON is what every API and modern application expects. Moving data between the two is a daily chore for developers, analysts and anyone feeding a no-code tool, yet naive splitting on commas breaks the moment a field contains a comma inside quotes - which is exactly what happens with names like &quot;Lee, Kim&quot;, street addresses and free-text notes.</p>
+<p>This converter implements the quoting rules from RFC 4180: text inside double quotes may contain the delimiter, newlines and escaped double quotes written as two consecutive quotes. It auto-detects the delimiter you choose (comma for most exports, semicolon for European Excel, tab for copy-paste from a spreadsheet or a TSV file), and it can treat the first row as the header, producing one JSON object per data row with header names as keys. Without a header it falls back to generic keys so no data is lost.</p>
+<p>Two options deserve a note. Pretty print gives indented JSON for reading and diffing, while compact output saves bytes for embedding. Convert numbers turns digit-only fields into real JSON numbers instead of strings, which matters when the receiving API validates types - but leave it off for postal codes, phone numbers and account IDs, where leading zeros and long digit strings must stay text. Everything runs locally in your browser, so customer lists and internal exports never touch a server.</p>
+</section>
+<section class="related">
+<h2>Related tools</h2>
+<ul>
+<li><a href="json-to-yaml.html">JSON to YAML</a></li>
+<li><a href="sql-formatter.html">SQL Formatter</a></li>
+<li><a href="html-table-generator.html">HTML Table Generator</a></li>
+<li><a href="word-frequency-counter.html">Word Frequency Counter</a></li>
+<li><a href="json-path-evaluator.html">JSON Path Evaluator</a></li>
+</ul>
+</section>
+</main>
+<footer><p>All processing happens in your browser. No data is uploaded to any server.</p>
+<p><a href="index.html">Free Online Tools</a></p></footer>
+<script>
+function parseCSV(text,d){
+  var rows=[],row=[],cur='',q=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===d){ row.push(cur); cur=''; }
+    else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=''; }
+    else if(c==='\r'){}
+    else cur+=c;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(function(r){return !(r.length===1&&r[0]==='');});
+}
+function coerce(v){
+  if(v==='') return '';
+  if(!document.getElementById('nums').checked) return v;
+  if(/^-?\d+(\.\d+)?$/.test(v)) return Number(v);
+  if(v==='true'||v==='false') return v==='true';
+  return v;
+}
+var LAST='';
+function run(){
+  var d=document.getElementById('delim').value;
+  if(d==='\\t') d='\t';
+  var raw=document.getElementById('inp').value;
+  if(!raw.trim()){ document.getElementById('out').value=''; document.getElementById('msg').textContent=''; return; }
+  var rows=parseCSV(raw,d);
+  var hasHdr=document.getElementById('hdr').checked;
+  var keys=[],out=[],r,i;
+  if(hasHdr){ keys=rows[0].map(function(k){return k.trim();}); }
+  for(r=hasHdr?1:0;r<rows.length;r++){
+    var o={};
+    if(hasHdr){ for(i=0;i<keys.length;i++) o[keys[i]]=coerce(rows[r][i]===undefined?'':rows[r][i]); }
+    else { for(i=0;i<rows[r].length;i++) o['col'+(i+1)]=coerce(rows[r][i]); }
+    out.push(o);
+  }
+  LAST=JSON.stringify(out,null,document.getElementById('pretty').checked?2:0);
+  document.getElementById('out').value=LAST;
+  document.getElementById('msg').textContent=out.length+' rows, '+(hasHdr?keys.length:(rows[0]?rows[0].length:0))+' columns, '+LAST.length+' bytes of JSON';
+}
+function copyOut(){ var t=document.getElementById('out'); t.select(); try{document.execCommand('copy');}catch(e){} }
+function dl(){ var b=new Blob([LAST],{type:'application/json'}); var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='data.json'; a.click(); }
+run();
+</script>
+</body>
+</html>
