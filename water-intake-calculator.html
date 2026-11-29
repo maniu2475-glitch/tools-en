@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Water Intake Calculator</h1>
 <p class="lead">Enter your body weight, how much you exercise, and your climate to estimate how much water you should drink each day in liters, ounces and glasses.</p>
 <div class="grid-2">
@@ -60,39 +60,39 @@
 <details><summary><strong>Is 8 glasses a day enough?</strong></summary><p>8 glasses is about 2 liters — fine for many people, but needs scale with body size, activity and climate, which is exactly what this calculator accounts for.</p></details>
 <details><summary><strong>Can I drink too much water?</strong></summary><p>Yes — drinking extreme amounts in a short time can dilute blood sodium (hyponatremia). Spread intake through the day rather than forcing liters at once.</p></details>
 <details><summary><strong>Does coffee count?</strong></summary><p>Caffeinated drinks are mildly diuretic but still net-positive for hydration. Water, milk and juice all count toward your total.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
 <script>
 function wiCalc(){
-  const w=parseFloat(document.getElementById('wi-w').value);
-  const ex=parseFloat(document.getElementById('wi-ex').value)||0;
-  const cl=parseFloat(document.getElementById('wi-climate').value);
-  const out=document.getElementById('out');
-  if(isNaN(w)||w<=0){ out.textContent='Enter a valid weight.'; return; }
-  const ml=w*35+(ex/30)*350+cl;
-  const L=ml/1000;
-  out.innerHTML='<strong>Daily water intake: '+L.toFixed(2)+' L</strong> ('+ml.toFixed(0)+' ml)<br>'+
-    '≈ '+Math.round(ml/250)+' glasses (250 ml each)<br>'+
-    '≈ '+Math.round(ml/29.574)+' US fluid ounces<br><br>'+
-    'Base: '+Math.round(w*35)+' ml · Exercise: '+Math.round((ex/30)*350)+' ml · Climate: '+cl+' ml';
+ const w=parseFloat(document.getElementById('wi-w').value);
+ const ex=parseFloat(document.getElementById('wi-ex').value)||0;
+ const cl=parseFloat(document.getElementById('wi-climate').value);
+ const out=document.getElementById('out');
+ if(isNaN(w)||w<=0){ out.textContent='Enter a valid weight.'; return; }
+ const ml=w*35+(ex/30)*350+cl;
+ const L=ml/1000;
+ out.innerHTML='<strong>Daily water intake: '+L.toFixed(2)+' L</strong> ('+ml.toFixed(0)+' ml)<br>'+
+  '≈ '+Math.round(ml/250)+' glasses (250 ml each)<br>'+
+  '≈ '+Math.round(ml/29.574)+' US fluid ounces<br><br>'+
+  'Base: '+Math.round(w*35)+' ml · Exercise: '+Math.round((ex/30)*350)+' ml · Climate: '+cl+' ml';
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

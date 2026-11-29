@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Inches to cm Converter</h1>
 <p class="lead">Type any length and get instant conversions between inches, centimeters, feet and meters — powered by the exact factor 1 inch = 2.54 cm.</p>
 <div class="grid-2">
@@ -61,7 +61,7 @@
 <details><summary><strong>How do I convert 5'9" to metric?</strong></summary><p>Enter 5.75 in the feet field: that's 175.26 cm or about 1.75 m.</p></details>
 <details><summary><strong>Can it convert meters to inches?</strong></summary><p>Yes — type in the meters field and inches, centimeters and feet all update instantly.</p></details>
 </div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -69,27 +69,27 @@
 <script>
 const IC={in:25.4,ft:304.8,m:1000,cm:10};
 function icFrom(u){
-  const v=parseFloat(document.getElementById('ic-'+u).value), out=document.getElementById('ic-out');
-  if(isNaN(v)){out.textContent='Enter a number to convert.';return;}
-  const mm=v*IC[u];
-  const other=Object.keys(IC).filter(k=>k!==u);
-  other.forEach(k=>{document.getElementById('ic-'+k).value=Math.round(mm/IC[k]*10000)/10000;});
-  out.textContent=v+' '+u+' = '+other.map(k=>Math.round(mm/IC[k]*10000)/10000+' '+k).join(', ');
+ const v=parseFloat(document.getElementById('ic-'+u).value), out=document.getElementById('ic-out');
+ if(isNaN(v)){out.textContent='Enter a number to convert.';return;}
+ const mm=v*IC[u];
+ const other=Object.keys(IC).filter(k=>k!==u);
+ other.forEach(k=>{document.getElementById('ic-'+k).value=Math.round(mm/IC[k]*10000)/10000;});
+ out.textContent=v+' '+u+' = '+other.map(k=>Math.round(mm/IC[k]*10000)/10000+' '+k).join(', ');
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

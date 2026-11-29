@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>VAT Calculator</h1>
 <p class="lead">Two modes: add VAT to a net price, or work backwards from a VAT-inclusive gross price to find the net amount and the VAT portion.</p>
 <div class="grid-2">
@@ -62,7 +62,7 @@
 <details><summary><strong>Is removing VAT just subtracting the percentage?</strong></summary><p>No. To remove 20% VAT from 120 you divide by 1.2 to get 100, not subtract 20% (which would give 96). The tool always uses the correct method.</p></details>
 <details><summary><strong>Which VAT rate should I use?</strong></summary><p>It depends on the country and product category. The buttons cover common rates; always confirm the applicable rate for your jurisdiction.</p></details>
 <details><summary><strong>Can I use it for GST or sales tax?</strong></summary><p>Yes. The arithmetic is identical for any percentage-based consumption tax.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -71,33 +71,33 @@
 
 function vcSetRate(r){ document.getElementById('vc-rate').value=r; }
 function vcCalc(){
-  const price=parseFloat(document.getElementById('vc-price').value);
-  const rate=parseFloat(document.getElementById('vc-rate').value)||0;
-  const mode=document.querySelector('input[name="vc-mode"]:checked').value;
-  const out=document.getElementById('vc-out');
-  if(isNaN(price)||price<0){ out.textContent='Enter a valid amount.'; return; }
-  let net,vat,gross;
-  if(mode==='add'){ net=price; vat=net*rate/100; gross=net+vat; }
-  else{ gross=price; net=gross/(1+rate/100); vat=gross-net; }
-  out.innerHTML='<strong>Net (excl. VAT):</strong> '+net.toFixed(2)+'<br>'+
-   '<strong>VAT ('+rate+'%):</strong> '+vat.toFixed(2)+'<br>'+
-   '<strong>Gross (incl. VAT):</strong> '+gross.toFixed(2);
+ const price=parseFloat(document.getElementById('vc-price').value);
+ const rate=parseFloat(document.getElementById('vc-rate').value)||0;
+ const mode=document.querySelector('input[name="vc-mode"]:checked').value;
+ const out=document.getElementById('vc-out');
+ if(isNaN(price)||price<0){ out.textContent='Enter a valid amount.'; return; }
+ let net,vat,gross;
+ if(mode==='add'){ net=price; vat=net*rate/100; gross=net+vat; }
+ else{ gross=price; net=gross/(1+rate/100); vat=gross-net; }
+ out.innerHTML='<strong>Net (excl. VAT):</strong> '+net.toFixed(2)+'<br>'+
+  '<strong>VAT ('+rate+'%):</strong> '+vat.toFixed(2)+'<br>'+
+  '<strong>Gross (incl. VAT):</strong> '+gross.toFixed(2);
 }
 
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

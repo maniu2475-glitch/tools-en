@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Roman Numeral Converter</h1>
 <p class="lead">Convert any number between 1 and 3999 into its Roman numeral form, or decode a Roman numeral back into an ordinary number.</p>
 <div class="grid-2">
@@ -55,7 +55,7 @@
 <details><summary><strong>What is the largest Roman numeral?</strong></summary><p>Standard notation supports up to 3999 (MMMCMXCIX). Larger numbers used overlines, which this tool does not support.</p></details>
 <details><summary><strong>Is IIII valid?</strong></summary><p>No. The subtractive form IV is the standard for 4, though some old clocks do show IIII.</p></details>
 <details><summary><strong>Can I use lowercase?</strong></summary><p>Yes. The parser accepts i, v, x, l, c, d, m and treats them the same as uppercase.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -65,44 +65,44 @@
 const RN_MAP=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
 const RN_VAL={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
 function rnToNum(){
-  const n=parseInt(document.getElementById('rn-num').value,10);
-  const out=document.getElementById('rn-roman-out');
-  if(!n||n<1||n>3999){ out.textContent='Please enter a number between 1 and 3999.'; return; }
-  let num=n, res='';
-  for(const [v,s] of RN_MAP){ while(num>=v){ res+=s; num-=v; } }
-  out.textContent=res;
+ const n=parseInt(document.getElementById('rn-num').value,10);
+ const out=document.getElementById('rn-roman-out');
+ if(!n||n<1||n>3999){ out.textContent='Please enter a number between 1 and 3999.'; return; }
+ let num=n, res='';
+ for(const [v,s] of RN_MAP){ while(num>=v){ res+=s; num-=v; } }
+ out.textContent=res;
 }
 function rnFromRom(){
-  const raw=document.getElementById('rn-rom').value.toUpperCase().trim();
-  const out=document.getElementById('rn-num-out');
-  if(!raw){ out.textContent='Enter a Roman numeral.'; return; }
-  if(!/^[MDCLXVI]+$/.test(raw)){ out.textContent='Invalid characters. Use M, D, C, L, X, V, I only.'; return; }
-  let sum=0;
-  for(let i=0;i<raw.length;i++){
-    const c=RN_VAL[raw[i]], nx=RN_VAL[raw[i+1]]||0;
-    if(c<nx) sum-=c; else sum+=c;
-  }
-  // re-encode to validate
-  let num=sum, res='';
-  for(const [v,s] of RN_MAP){ while(num>=v){ res+=s; num-=v; } }
-  if(res!==raw){ out.textContent='Not a standard Roman numeral (valid form: '+res+' = '+sum+').'; return; }
-  out.textContent=sum;
+ const raw=document.getElementById('rn-rom').value.toUpperCase().trim();
+ const out=document.getElementById('rn-num-out');
+ if(!raw){ out.textContent='Enter a Roman numeral.'; return; }
+ if(!/^[MDCLXVI]+$/.test(raw)){ out.textContent='Invalid characters. Use M, D, C, L, X, V, I only.'; return; }
+ let sum=0;
+ for(let i=0;i<raw.length;i++){
+  const c=RN_VAL[raw[i]], nx=RN_VAL[raw[i+1]]||0;
+  if(c<nx) sum-=c; else sum+=c;
+ }
+ // re-encode to validate
+ let num=sum, res='';
+ for(const [v,s] of RN_MAP){ while(num>=v){ res+=s; num-=v; } }
+ if(res!==raw){ out.textContent='Not a standard Roman numeral (valid form: '+res+' = '+sum+').'; return; }
+ out.textContent=sum;
 }
 
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

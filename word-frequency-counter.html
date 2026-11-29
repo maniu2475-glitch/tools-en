@@ -23,23 +23,23 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Word Frequency Counter</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Word Frequency Counter</h1>
 <h3>Your text</h3>
 <textarea id="wf-in" rows="8" placeholder="Paste any text…"></textarea>
 <div class="btn-group"><button class="btn" onclick="wfRun()">Count</button></div>
 <div class="result-box" id="wf-out"></div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">The word frequency counter analyses any text and ranks every word by how often it appears, together with its percentage of the total. Writers use it to spot words they unconsciously overuse — filler words like 'very', 'that' or 'really' tend to cluster. SEO specialists paste a competitor's page into it to see which keyword phrases dominate their copy and at what density, since keyword stuffing above roughly 3–5% looks unnatural to both readers and search engines. Language learners use it to extract the high-frequency vocabulary of an article before reading, and teachers use it for vocabulary exercises. The tool lowercases everything, ignores punctuation, and can drop common stop words such as 'the' and 'and' so the interesting words stand out. Results are shown as a ranked table with counts and percentages, limited to the top 100 words for readability. All analysis happens locally in your browser, so private drafts and unpublished manuscripts never leave your machine.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">The word frequency counter analyses any text and ranks every word by how often it appears, together with its percentage of the total. Writers use it to spot words they unconsciously overuse — filler words like 'very', 'that' or 'really' tend to cluster. SEO specialists paste a competitor's page into it to see which keyword phrases dominate their copy and at what density, since keyword stuffing above roughly 3–5% looks unnatural to both readers and search engines. Language learners use it to extract the high-frequency vocabulary of an article before reading, and teachers use it for vocabulary exercises. The tool lowercases everything, ignores punctuation, and can drop common stop words such as 'the' and 'and' so the interesting words stand out. Results are shown as a ranked table with counts and percentages, limited to the top 100 words for readability. All analysis happens locally in your browser, so private drafts and unpublished manuscripts never leave your machine.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
 <a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
@@ -50,40 +50,40 @@
 <a class="btn btn-outline" href="number-converter.html">Base converter</a>
 <a class="btn btn-outline" href="unit-converter.html">Unit converter</a>
 <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
-      </div>
-      <hr>
-      <p><a href="index.html">← Back to all tools</a></p>
-  </section>
+   </div>
+   <hr>
+   <p><a href="index.html">← Back to all tools</a></p>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>Online Toolbox — free browser-side tools. Your data never leaves your device.</p></div></footer>
 <script>
 function wfRun(){
-  const txt=document.getElementById('wf-in').value;
-  if(!txt.trim()){document.getElementById('wf-out').textContent='Paste some text first.';return;}
-  const words=txt.toLowerCase().match(/[\p{L}\p{N}]+(?:['\u2019][\p{L}\p{N}]+)*/gu)||[];
-  const counts={};
-  for(const w of words) counts[w]=(counts[w]||0)+1;
-  const total=words.length;
-  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,100);
-  let html='<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">#</th><th style="text-align:left">Word</th><th>Count</th><th>Share</th></tr>';
-  sorted.forEach((e,i)=>{html+='<tr><td>'+(i+1)+'</td><td>'+e[0]+'</td><td>'+e[1]+'</td><td>'+(100*e[1]/total).toFixed(2)+'%</td></tr>';});
-  html+='</table><p>Total words: '+total+' | Unique: '+Object.keys(counts).length+'</p>';
-  document.getElementById('wf-out').innerHTML=html;
+ const txt=document.getElementById('wf-in').value;
+ if(!txt.trim()){document.getElementById('wf-out').textContent='Paste some text first.';return;}
+ const words=txt.toLowerCase().match(/[\p{L}\p{N}]+(?:['\u2019][\p{L}\p{N}]+)*/gu)||[];
+ const counts={};
+ for(const w of words) counts[w]=(counts[w]||0)+1;
+ const total=words.length;
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,100);
+ let html='<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">#</th><th style="text-align:left">Word</th><th>Count</th><th>Share</th></tr>';
+ sorted.forEach((e,i)=>{html+='<tr><td>'+(i+1)+'</td><td>'+e[0]+'</td><td>'+e[1]+'</td><td>'+(100*e[1]/total).toFixed(2)+'%</td></tr>';});
+ html+='</table><p>Total words: '+total+' | Unique: '+Object.keys(counts).length+'</p>';
+ document.getElementById('wf-out').innerHTML=html;
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

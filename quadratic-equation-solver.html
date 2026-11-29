@@ -23,14 +23,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Quadratic Equation Solver</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Quadratic Equation Solver</h1>
 <div class="grid-2">
 <div><h3>Equation ax² + bx + c = 0</h3>
 <label>a<br><input type="number" id="qe-a" value="1" step="any"></label>
@@ -40,11 +40,11 @@
 <div><h3>Result</h3>
 <div class="result-box" id="qe-out"></div></div>
 </div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">A quadratic equation is any equation of the form ax² + bx + c = 0 with a ≠ 0. Its solutions — the points where the parabola crosses the x-axis — are found with the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. This solver computes the discriminant D = b² − 4ac first, because it tells the whole story at a glance: D > 0 means two distinct real roots, D = 0 means one repeated real root (the vertex touches the axis), and D < 0 means the roots are a complex-conjugate pair, which this tool reports in full a ± bi form. It also reports the vertex of the parabola at x = −b/2a, useful for maximum-or-minimum word problems in physics and economics. Typical applications include projectile-motion problems in physics, break-even analysis in business, and optimizing dimensions when area or perimeter is fixed. The calculation is exact to floating-point precision and runs entirely client-side, so nothing you enter is transmitted anywhere.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">A quadratic equation is any equation of the form ax² + bx + c = 0 with a ≠ 0. Its solutions — the points where the parabola crosses the x-axis — are found with the quadratic formula x = (−b ± √(b² − 4ac)) / 2a. This solver computes the discriminant D = b² − 4ac first, because it tells the whole story at a glance: D > 0 means two distinct real roots, D = 0 means one repeated real root (the vertex touches the axis), and D < 0 means the roots are a complex-conjugate pair, which this tool reports in full a ± bi form. It also reports the vertex of the parabola at x = −b/2a, useful for maximum-or-minimum word problems in physics and economics. Typical applications include projectile-motion problems in physics, break-even analysis in business, and optimizing dimensions when area or perimeter is fixed. The calculation is exact to floating-point precision and runs entirely client-side, so nothing you enter is transmitted anywhere.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
 <a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
@@ -55,51 +55,51 @@
 <a class="btn btn-outline" href="number-converter.html">Base converter</a>
 <a class="btn btn-outline" href="unit-converter.html">Unit converter</a>
 <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
-      </div>
-      <hr>
-      <p><a href="index.html">← Back to all tools</a></p>
-  </section>
+   </div>
+   <hr>
+   <p><a href="index.html">← Back to all tools</a></p>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>Online Toolbox — free browser-side tools. Your data never leaves your device.</p></div></footer>
 <script>
 function qeRun(){
-  const a=parseFloat(document.getElementById('qe-a').value),b=parseFloat(document.getElementById('qe-b').value),c=parseFloat(document.getElementById('qe-c').value);
-  if(!isFinite(a)||!isFinite(b)||!isFinite(c)){document.getElementById('qe-out').textContent='Enter numbers for a, b, c.';return;}
-  if(a===0){
-    let msg='a cannot be 0 — the equation is not quadratic. ';
-    if(b===0) msg+=(c===0?'This is an identity — infinite solutions.':'no solution: 0 = '+c+' is false.');
-    else msg+='Root = '+(-c/b);
-    document.getElementById('qe-out').textContent=msg;
-    return;
-  }
-  const D=b*b-4*a*c;
-  let out='Discriminant D = '+D+'<br>';
-  const vx=-b/(2*a), vy=c-b*b/(4*a);
-  out+='Vertex: ('+vx.toFixed(4)+', '+vy.toFixed(4)+')<br>';
-  if(D>=0){
-    const r1=(-b+Math.sqrt(D))/(2*a), r2=(-b-Math.sqrt(D))/(2*a);
-    out+='x₁ = '+(r1===Math.round(r1)?r1:r1.toFixed(6))+'<br>x₂ = '+(r2===Math.round(r2)?r2:r2.toFixed(6));
-    if(D===0) out+='<br>(repeated root)';
-  }else{
-    const re=(-b/(2*a)).toFixed(6), im=(Math.sqrt(-D)/(2*a)).toFixed(6);
-    out+='Complex roots:<br>x₁ = '+re+' + '+im+'i<br>x₂ = '+re+' − '+im+'i';
-  }
-  document.getElementById('qe-out').innerHTML=out;
+ const a=parseFloat(document.getElementById('qe-a').value),b=parseFloat(document.getElementById('qe-b').value),c=parseFloat(document.getElementById('qe-c').value);
+ if(!isFinite(a)||!isFinite(b)||!isFinite(c)){document.getElementById('qe-out').textContent='Enter numbers for a, b, c.';return;}
+ if(a===0){
+  let msg='a cannot be 0 — the equation is not quadratic. ';
+  if(b===0) msg+=(c===0?'This is an identity — infinite solutions.':'no solution: 0 = '+c+' is false.');
+  else msg+='Root = '+(-c/b);
+  document.getElementById('qe-out').textContent=msg;
+  return;
+ }
+ const D=b*b-4*a*c;
+ let out='Discriminant D = '+D+'<br>';
+ const vx=-b/(2*a), vy=c-b*b/(4*a);
+ out+='Vertex: ('+vx.toFixed(4)+', '+vy.toFixed(4)+')<br>';
+ if(D>=0){
+  const r1=(-b+Math.sqrt(D))/(2*a), r2=(-b-Math.sqrt(D))/(2*a);
+  out+='x₁ = '+(r1===Math.round(r1)?r1:r1.toFixed(6))+'<br>x₂ = '+(r2===Math.round(r2)?r2:r2.toFixed(6));
+  if(D===0) out+='<br>(repeated root)';
+ }else{
+  const re=(-b/(2*a)).toFixed(6), im=(Math.sqrt(-D)/(2*a)).toFixed(6);
+  out+='Complex roots:<br>x₁ = '+re+' + '+im+'i<br>x₂ = '+re+' − '+im+'i';
+ }
+ document.getElementById('qe-out').innerHTML=out;
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

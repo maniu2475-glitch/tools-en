@@ -22,14 +22,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Countdown Timer</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Countdown Timer</h1>
 <div style="text-align:center">
 <div id="cd-disp" style="font-size:64px;font-weight:700;color:#4f6ef7;font-variant-numeric:tabular-nums">00:00:00</div>
 <div id="cd-status" style="min-height:24px;color:#6a737d"></div>
@@ -48,21 +48,21 @@
 <button class="btn btn-outline" onclick="cdPreset(25)">25 min (Pomodoro)</button>
 </p>
 </div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">A free online countdown timer with hours, minutes and seconds display, plus one-click presets including the popular 25-minute Pomodoro interval. Start, pause and reset controls make it suitable for workout circuits, exam practice, cooking, meetings and study sessions. The large tabular digits stay readable from across a room, and the display highlights in the site's accent colour while counting down. Everything runs locally in your browser: keep the tab open and the timer keeps ticking even if your internet drops, since no server round-trips are involved. When time runs out the status line switches to a clear "Time is up!" message you can see at a glance. There is nothing to install and no account to create — just set your duration and press Start.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
-        <a class="btn btn-outline" href="random-number-generator.html">Random number generator</a>
-        <a class="btn btn-outline" href="random-string-generator.html">Random string generator</a>
-        <a class="btn btn-outline" href="random-letter-generator.html">Random letter generator</a>
-        <a class="btn btn-outline" href="password-generator.html">Password generator</a>
-        <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
-        <a class="btn btn-outline" href="timestamp-converter.html">Timestamp converter</a>
-      </div>
-      <hr>
-      <p><a href="index.html">← Back to all tools</a></p>
-  </section>
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">A free online countdown timer with hours, minutes and seconds display, plus one-click presets including the popular 25-minute Pomodoro interval. Start, pause and reset controls make it suitable for workout circuits, exam practice, cooking, meetings and study sessions. The large tabular digits stay readable from across a room, and the display highlights in the site's accent colour while counting down. Everything runs locally in your browser: keep the tab open and the timer keeps ticking even if your internet drops, since no server round-trips are involved. When time runs out the status line switches to a clear "Time is up!" message you can see at a glance. There is nothing to install and no account to create — just set your duration and press Start.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
+    <a class="btn btn-outline" href="random-number-generator.html">Random number generator</a>
+    <a class="btn btn-outline" href="random-string-generator.html">Random string generator</a>
+    <a class="btn btn-outline" href="random-letter-generator.html">Random letter generator</a>
+    <a class="btn btn-outline" href="password-generator.html">Password generator</a>
+    <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
+    <a class="btn btn-outline" href="timestamp-converter.html">Timestamp converter</a>
+   </div>
+   <hr>
+   <p><a href="index.html">← Back to all tools</a></p>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>Online Toolbox — free browser-side tools. Your data never leaves your device.</p></div></footer>
 <script>
@@ -71,15 +71,15 @@ function cdFmt(t){t=Math.max(0,Math.round(t));const h=Math.floor(t/3600),m=Math.
 return (h>0?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function cdShow(){document.getElementById('cd-disp').textContent=cdFmt(cdRemain);}
 function cdStart(){
-  if(cdIv)return;
-  if(cdRemain<=0){cdTotal=(parseInt(document.getElementById('cd-m').value)||0)*60+(parseInt(document.getElementById('cd-s').value)||0);cdRemain=cdTotal;}
-  if(cdTotal<=0){document.getElementById('cd-status').textContent='Set a duration first.';return;}
-  document.getElementById('cd-status').textContent='Running…';
-  cdIv=setInterval(()=>{
-    cdRemain-=0.1;
-    if(cdRemain<=0){cdRemain=0;cdShow();cdPause();document.getElementById('cd-status').textContent='⏰ Time is up!';return;}
-    cdShow();
-  },100);
+ if(cdIv)return;
+ if(cdRemain<=0){cdTotal=(parseInt(document.getElementById('cd-m').value)||0)*60+(parseInt(document.getElementById('cd-s').value)||0);cdRemain=cdTotal;}
+ if(cdTotal<=0){document.getElementById('cd-status').textContent='Set a duration first.';return;}
+ document.getElementById('cd-status').textContent='Running…';
+ cdIv=setInterval(()=>{
+  cdRemain-=0.1;
+  if(cdRemain<=0){cdRemain=0;cdShow();cdPause();document.getElementById('cd-status').textContent='⏰ Time is up!';return;}
+  cdShow();
+ },100);
 }
 function cdPause(){if(cdIv){clearInterval(cdIv);cdIv=null;if(cdRemain>0)document.getElementById('cd-status').textContent='Paused.';}}
 function cdReset(){cdPause();cdRemain=0;cdTotal=0;cdShow();document.getElementById('cd-status').textContent='';}
@@ -88,17 +88,17 @@ cdPreset(5);
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Split Bill Calculator</h1>
 <p class="lead">Enter the bill total, how many people are paying, and optionally a tip or tax percentage. Each person's share is calculated instantly, with smart rounding so the shares always cover the bill.</p>
 <div class="grid-2">
@@ -56,7 +56,7 @@ Tax: <input type="number" id="sb-tax" value="0" min="0" max="100" style="width:7
 <details><summary><strong>What if the bill doesn't divide evenly?</strong></summary><p>Each share is rounded up to the nearest cent, so the shares always cover the full bill — someone may pay one cent more, but nobody underpays.</p></details>
 <details><summary><strong>How do I handle an uneven split?</strong></summary><p>Add up each person's items separately, then run each subtotal through the calculator with the same tip percentage to keep it fair.</p></details>
 <details><summary><strong>Does it work for any currency?</strong></summary><p>Yes. The tool only does arithmetic on the numbers you type, so use dollars, euros, yuan or anything else.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -64,39 +64,39 @@ Tax: <input type="number" id="sb-tax" value="0" min="0" max="100" style="width:7
 <script>
 
 function sbCalc(){
-  const total=parseFloat(document.getElementById('sb-total').value);
-  const people=parseInt(document.getElementById('sb-people').value,10);
-  const tip=parseFloat(document.getElementById('sb-tip').value)||0;
-  const tax=parseFloat(document.getElementById('sb-tax').value)||0;
-  const out=document.getElementById('sb-out');
-  if(isNaN(total)||total<0||!people||people<1){ out.textContent='Enter a valid bill total and number of people.'; return; }
-  const withTax=total*(1+tax/100);
-  const tipAmt=withTax*tip/100;
-  const grand=withTax+tipAmt;
-  const each=Math.ceil(grand*100/people)/100;
-  out.innerHTML='<strong>Bill:</strong> '+total.toFixed(2)+'<br>'+
-   (tax?('<strong>With tax ('+tax+'%):</strong> '+withTax.toFixed(2)+'<br>'):'')+
-   '<strong>Tip ('+tip+'%):</strong> '+tipAmt.toFixed(2)+'<br>'+
-   '<strong>Grand total:</strong> '+grand.toFixed(2)+'<br>'+
-   '<strong>Each of '+people+' pays:</strong> '+each.toFixed(2)+'<br>'+
-   '<strong>Total collected:</strong> '+(each*people).toFixed(2)+'<br>'+
-   '<span style="opacity:.7;font-size:.9em">Shares are rounded up so the total is always covered.</span>';
+ const total=parseFloat(document.getElementById('sb-total').value);
+ const people=parseInt(document.getElementById('sb-people').value,10);
+ const tip=parseFloat(document.getElementById('sb-tip').value)||0;
+ const tax=parseFloat(document.getElementById('sb-tax').value)||0;
+ const out=document.getElementById('sb-out');
+ if(isNaN(total)||total<0||!people||people<1){ out.textContent='Enter a valid bill total and number of people.'; return; }
+ const withTax=total*(1+tax/100);
+ const tipAmt=withTax*tip/100;
+ const grand=withTax+tipAmt;
+ const each=Math.ceil(grand*100/people)/100;
+ out.innerHTML='<strong>Bill:</strong> '+total.toFixed(2)+'<br>'+
+  (tax?('<strong>With tax ('+tax+'%):</strong> '+withTax.toFixed(2)+'<br>'):'')+
+  '<strong>Tip ('+tip+'%):</strong> '+tipAmt.toFixed(2)+'<br>'+
+  '<strong>Grand total:</strong> '+grand.toFixed(2)+'<br>'+
+  '<strong>Each of '+people+' pays:</strong> '+each.toFixed(2)+'<br>'+
+  '<strong>Total collected:</strong> '+(each*people).toFixed(2)+'<br>'+
+  '<span style="opacity:.7;font-size:.9em">Shares are rounded up so the total is always covered.</span>';
 }
 
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

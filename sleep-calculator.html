@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Sleep Calculator</h1>
 <p class="lead">Enter the time you need to wake up and this calculator works backwards in 90-minute sleep cycles to suggest the best bedtimes, so you rise feeling refreshed instead of groggy.</p>
 <div class="grid-2">
@@ -54,42 +54,42 @@
 <details><summary><strong>How many hours of sleep do adults need?</strong></summary><p>Most adults need 7–9 hours. Five 90-minute cycles gives 7.5 hours, which sits comfortably in that range.</p></details>
 <details><summary><strong>Why 90 minutes per cycle?</strong></summary><p>90 minutes is the average length of one full sleep cycle. Waking near the end of a cycle, rather than in deep sleep, is what makes mornings feel easier.</p></details>
 <details><summary><strong>What if I can't fall asleep quickly?</strong></summary><p>Adjust the "minutes to fall asleep" field. 10–20 minutes is typical; if you drop off instantly you may be sleep-deprived.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
 <script>
 function scCalc(){
-  const w=document.getElementById('sc-wake').value;
-  const fall=parseInt(document.getElementById('sc-fall').value,10)||0;
-  const out=document.getElementById('out');
-  if(!w){ out.textContent='Please set a wake-up time.'; return; }
-  const [h,m]=w.split(':').map(Number);
-  const wakeM=(h*60+m)%1440;
-  const rows=[];
-  for(let c=6;c>=3;c--){
-    let bedM=((wakeM-fall-c*90)%1440+1440)%1440;
-    const hh=Math.floor(bedM/60), mm=bedM%60;
-    const ap=hh<12?'AM':'PM'; let h12=hh%12; if(h12===0)h12=12;
-    rows.push('<strong>'+h12+':'+String(mm).padStart(2,'0')+' '+ap+'</strong> — '+c+' cycles ('+((c*90)/60).toFixed(1)+'h of sleep)');
-  }
-  out.innerHTML='<strong>Best bedtimes (wake at '+w+'):</strong><br>'+rows.join('<br>');
+ const w=document.getElementById('sc-wake').value;
+ const fall=parseInt(document.getElementById('sc-fall').value,10)||0;
+ const out=document.getElementById('out');
+ if(!w){ out.textContent='Please set a wake-up time.'; return; }
+ const [h,m]=w.split(':').map(Number);
+ const wakeM=(h*60+m)%1440;
+ const rows=[];
+ for(let c=6;c>=3;c--){
+  let bedM=((wakeM-fall-c*90)%1440+1440)%1440;
+  const hh=Math.floor(bedM/60), mm=bedM%60;
+  const ap=hh<12?'AM':'PM'; let h12=hh%12; if(h12===0)h12=12;
+  rows.push('<strong>'+h12+':'+String(mm).padStart(2,'0')+' '+ap+'</strong> — '+c+' cycles ('+((c*90)/60).toFixed(1)+'h of sleep)');
+ }
+ out.innerHTML='<strong>Best bedtimes (wake at '+w+'):</strong><br>'+rows.join('<br>');
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

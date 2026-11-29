@@ -30,559 +30,559 @@
 
 <!-- ===== 顶部广告位 Banner ===== -->
 <div class="ad-banner" id="ad-top">
-  <div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div>
+ <div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div>
 </div>
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="#home">
-      <span class="logo-icon">🧰</span>
-      <span class="logo-text">ToolBox</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#tool-json" data-tool="json">JSON</a>
-      <a href="#tool-base64" data-tool="base64">Base64</a>
-      <a href="#tool-url" data-tool="url">URL</a>
-      <a href="#tool-qrcode" data-tool="qrcode">二维码</a>
-      <a href="#tool-password" data-tool="password">密码</a>
-      <a href="#tool-timestamp" data-tool="timestamp">时间戳</a>
-      <a href="#tool-color" data-tool="color">颜色</a>
-      <a href="#tool-markdown" data-tool="markdown">Markdown</a>
-      <a href="#tool-counter" data-tool="counter">字数</a>
-      <a href="#tool-hash" data-tool="hash">哈希</a>
-      <a href="#tool-ip" data-tool="ip">IP查询</a>
-      <a href="#tool-radix" data-tool="radix">Radix</a>
-      <a href="#tool-unit" data-tool="unit">Units</a>
-      <a href="#tool-case" data-tool="case">大小写</a>
-      <a href="#tool-textsort" data-tool="textsort">文本处理</a>
-      <a href="#tool-csv" data-tool="csv">CSV转JSON</a>
-      <a href="#tool-uuid" data-tool="uuid">UUID</a>
-      <a href="#tool-jwt" data-tool="jwt">JWT解码</a>
-    </nav>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="#home">
+   <span class="logo-icon">🧰</span>
+   <span class="logo-text">ToolBox</span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  <nav class="main-nav" id="mainNav">
+   <a href="#tool-json" data-tool="json">JSON</a>
+   <a href="#tool-base64" data-tool="base64">Base64</a>
+   <a href="#tool-url" data-tool="url">URL</a>
+   <a href="#tool-qrcode" data-tool="qrcode">QR Code</a>
+   <a href="#tool-password" data-tool="password">Password</a>
+   <a href="#tool-timestamp" data-tool="timestamp">Timestamp</a>
+   <a href="#tool-color" data-tool="color">Color</a>
+   <a href="#tool-markdown" data-tool="markdown">Markdown</a>
+   <a href="#tool-counter" data-tool="counter">Word Count</a>
+   <a href="#tool-hash" data-tool="hash">Hash</a>
+   <a href="#tool-ip" data-tool="ip">IP Lookup</a>
+   <a href="#tool-radix" data-tool="radix">Radix</a>
+   <a href="#tool-unit" data-tool="unit">Units</a>
+   <a href="#tool-case" data-tool="case">Case</a>
+   <a href="#tool-textsort" data-tool="textsort">Text Tools</a>
+   <a href="#tool-csv" data-tool="csv">CSV to JSON</a>
+   <a href="#tool-uuid" data-tool="uuid">UUID</a>
+   <a href="#tool-jwt" data-tool="jwt">JWTDecode</a>
+  </nav>
+ </div>
 </header>
 
 <div class="layout container">
-  <main class="content" id="content">
+ <main class="content" id="content">
 
-    <!-- 首页简介 -->
-    <section class="tool-panel active" id="tool-home">
-      <h1>Free Online Toolbox</h1>
-      <p class="intro">23 handy online tools that run <strong>entirely in your browser</strong> — fast, private, and free. No data ever leaves your device.</p>
-      <div class="home-grid">
-                                <a class="home-card" href="whatsapp-link-generator.html"><div class="hc-icon">💬</div><div class="hc-title">WhatsApp Link</div><div class="hc-desc">Create wa.me click-to-chat links &amp; QR codes</div></a>
+  <!-- 首页简介 -->
+  <section class="tool-panel active" id="tool-home">
+   <h1>Free Online Toolbox</h1>
+   <p class="intro">23 handy online tools that run <strong>entirely in your browser</strong> — fast, private, and free. No data ever leaves your device.</p>
+   <div class="home-grid">
+                <a class="home-card" href="whatsapp-link-generator.html"><div class="hc-icon">💬</div><div class="hc-title">WhatsApp Link</div><div class="hc-desc">Create wa.me click-to-chat links &amp; QR codes</div></a>
 <a class="home-card" href="htpasswd-generator.html"><div class="hc-icon">🔑</div><div class="hc-title">htpasswd Generator</div><div class="hc-desc">Create bcrypt and SHA-1 .htpasswd entries</div></a>
 <a class="home-card" href="find-and-replace.html"><div class="hc-icon">🔎</div><div class="hc-title">Find &amp; Replace</div><div class="hc-desc">Bulk search and replace with regex support</div></a>
-<a class="home-card" href="#tool-json"><div class="hc-icon">🧩</div><div class="hc-title">JSON Formatter / Validator</div><div class="hc-desc">格式化、压缩、校验错误行号</div></a>
-        <a class="home-card" href="#tool-base64"><div class="hc-icon">🔠</div><div class="hc-title">Base64 Encode / Decode</div><div class="hc-desc">支持中文与任意文本</div></a>
-        <a class="home-card" href="#tool-url"><div class="hc-icon">🔗</div><div class="hc-title">URL Encode / Decode</div><div class="hc-desc">encodeURIComponent / decodeURI</div></a>
-        <a class="home-card" href="#tool-qrcode"><div class="hc-icon">📱</div><div class="hc-title">QR Code Generator</div><div class="hc-desc">自定义尺寸，可Download PNG</div></a>
-        <a class="home-card" href="#tool-password"><div class="hc-icon">🔐</div><div class="hc-title">Password Generator</div><div class="hc-desc">可调Length与字符集，强度评估</div></a>
-        <a class="home-card" href="#tool-timestamp"><div class="hc-icon">⏱️</div><div class="hc-title">Unix Timestamp Converter</div><div class="hc-desc">Unix 秒/毫秒与日期互转</div></a>
-        <a class="home-card" href="#tool-color"><div class="hc-icon">🎨</div><div class="hc-title">Color Converter & Palettes</div><div class="hc-desc">HEX/RGB/HSL 互转 + Color Schemes</div></a>
-        <a class="home-card" href="#tool-markdown"><div class="hc-icon">📝</div><div class="hc-title">Markdown Preview</div><div class="hc-desc">实时渲染，支持表格/代码块</div></a>
-        <a class="home-card" href="#tool-counter"><div class="hc-icon">📊</div><div class="hc-title">Word Counter</div><div class="hc-desc">字符/词/行/中英文分别统计</div></a>
-        <a class="home-card" href="#tool-hash"><div class="hc-icon">#️⃣</div><div class="hc-title">MD5 / SHA Hash</div><div class="hc-desc">MD5、SHA1、SHA256 全支持</div></a>
-        <a class="home-card" href="#tool-ip"><div class="hc-icon">🌐</div><div class="hc-title">IP Lookup</div><div class="hc-desc">查看您的 IP 与归属地信息</div></a>
-        <a class="home-card" href="#tool-radix"><div class="hc-icon">🔢</div><div class="hc-title">Radix / Base Converter</div><div class="hc-desc">二进制/八进制/十进制/十六进制</div></a>
-        <a class="home-card" href="#tool-unit"><div class="hc-icon">📏</div><div class="hc-title">Unit Converter</div><div class="hc-desc">Temperature、Length、Weight、Area</div></a>
-        <a class="home-card" href="#tool-case"><div class="hc-icon">🔤</div><div class="hc-title">Case Converter</div><div class="hc-desc">UPPER/小写/首字母/camelCase</div></a>
-        <a class="home-card" href="#tool-textsort"><div class="hc-icon">📋</div><div class="hc-title">Text Dedup & Sort</div><div class="hc-desc">Dedup、排序、Remove Blanks、提取</div></a>
-        <a class="home-card" href="#tool-csv"><div class="hc-icon">📄</div><div class="hc-title">CSV to JSON</div><div class="hc-desc">支持自定义分隔符</div></a>
-        <a class="home-card" href="#tool-uuid"><div class="hc-icon">🆔</div><div class="hc-title">UUID Generator</div><div class="hc-desc">批量Generate UUIDs v4</div></a>
-        <a class="home-card" href="#tool-jwt"><div class="hc-icon">🔑</div><div class="hc-title">JWT Decoder</div><div class="hc-desc">解码 Header/Payload，本地运行</div></a>
+<a class="home-card" href="#tool-json"><div class="hc-icon">🧩</div><div class="hc-title">JSON Formatter / Validator</div><div class="hc-desc">Format、Minify、Error line number</div></a>
+    <a class="home-card" href="#tool-base64"><div class="hc-icon">🔠</div><div class="hc-title">Base64 Encode / Decode</div><div class="hc-desc">Supports any text</div></a>
+    <a class="home-card" href="#tool-url"><div class="hc-icon">🔗</div><div class="hc-title">URL Encode / Decode</div><div class="hc-desc">encodeURIComponent / decodeURI</div></a>
+    <a class="home-card" href="#tool-qrcode"><div class="hc-icon">📱</div><div class="hc-title">QR Code Generator</div><div class="hc-desc">Custom size, Download PNG</div></a>
+    <a class="home-card" href="#tool-password"><div class="hc-icon">🔐</div><div class="hc-title">Password Generator</div><div class="hc-desc">AdjustableLengthandcharacter set, Strength estimate</div></a>
+    <a class="home-card" href="#tool-timestamp"><div class="hc-icon">⏱️</div><div class="hc-title">Unix Timestamp Converter</div><div class="hc-desc">Unix sec/ms and dateTo</div></a>
+    <a class="home-card" href="#tool-color"><div class="hc-icon">🎨</div><div class="hc-title">Color Converter & Palettes</div><div class="hc-desc">HEX/RGB/HSL and To + Color Schemes</div></a>
+    <a class="home-card" href="#tool-markdown"><div class="hc-icon">📝</div><div class="hc-title">Markdown Preview</div><div class="hc-desc">live rendering, Supportstable/code blocks</div></a>
+    <a class="home-card" href="#tool-counter"><div class="hc-icon">📊</div><div class="hc-title">Word Counter</div><div class="hc-desc">chars/words/lines/counted separately</div></a>
+    <a class="home-card" href="#tool-hash"><div class="hc-icon">#️⃣</div><div class="hc-title">MD5 / SHA Hash</div><div class="hc-desc">MD5、SHA1、SHA256 allSupports</div></a>
+    <a class="home-card" href="#tool-ip"><div class="hc-icon">🌐</div><div class="hc-title">IP Lookup</div><div class="hc-desc">View your IP andlocation info</div></a>
+    <a class="home-card" href="#tool-radix"><div class="hc-icon">🔢</div><div class="hc-title">Radix / Base Converter</div><div class="hc-desc">Binary/Octal/Decimal/Hex</div></a>
+    <a class="home-card" href="#tool-unit"><div class="hc-icon">📏</div><div class="hc-title">Unit Converter</div><div class="hc-desc">Temperature、Length、Weight、Area</div></a>
+    <a class="home-card" href="#tool-case"><div class="hc-icon">🔤</div><div class="hc-title">Case Converter</div><div class="hc-desc">UPPER/lower/Title/camelCase</div></a>
+    <a class="home-card" href="#tool-textsort"><div class="hc-icon">📋</div><div class="hc-title">Text Dedup & Sort</div><div class="hc-desc">Dedup、Sort、Remove Blanks、Extract</div></a>
+    <a class="home-card" href="#tool-csv"><div class="hc-icon">📄</div><div class="hc-title">CSV to JSON</div><div class="hc-desc">Supportscustom separator</div></a>
+    <a class="home-card" href="#tool-uuid"><div class="hc-icon">🆔</div><div class="hc-title">UUID Generator</div><div class="hc-desc">Bulk Generate UUIDs v4</div></a>
+    <a class="home-card" href="#tool-jwt"><div class="hc-icon">🔑</div><div class="hc-title">JWT Decoder</div><div class="hc-desc">Decode Header/Payload, runs locally</div></a>
 
-            <a class="home-card" href="qr-scanner.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">📷</div><div class="hc-title">QR Code Scanner</div><div class="hc-desc">Scan QR codes with camera or image</div></a>
-        <a class="home-card" href="base32.html"><div class="hc-icon">🔤</div><div class="hc-title">Base32 Encode / Decode</div><div class="hc-desc">RFC 4648, Unicode support</div></a>
-        <a class="home-card" href="cron-generator.html"><div class="hc-icon">⏰</div><div class="hc-title">Cron Job Generator</div><div class="hc-desc">Build crontab expressions visually</div></a>
-        <a class="home-card" href="date-difference-calculator.html"><div class="hc-icon">📅</div><div class="hc-title">Date Difference Calculator</div><div class="hc-desc">Days, weeks & months between dates</div></a>
-        <a class="home-card" href="roman-numeral-converter.html"><div class="hc-icon">Ⅻ</div><div class="hc-title">Roman Numeral Converter</div><div class="hc-desc">Numbers ⇄ Roman numerals 1-3999</div></a>
-        
-        <a class="home-card" href="fraction-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Fraction Calculator</div><div class="hc-desc">Add, subtract, multiply or divide two fractions </div></a>
-        <a class="home-card" href="sales-tax-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">Sales Tax Calculator</div><div class="hc-desc">Enter a price and a tax rate to add tax (net → g</div></a>
-        <a class="home-card" href="stopwatch.html"><div class="hc-icon">⏱️</div><div class="hc-title">Online Stopwatch</div><div class="hc-desc">A precise stopwatch with unlimited laps: start, </div></a>
-        <a class="home-card" href="inches-to-cm.html"><div class="hc-icon">📏</div><div class="hc-title">Inches to cm Converter</div><div class="hc-desc">Type any length and get instant conversions betw</div></a>
-        
-        <a class="home-card" href="pomodoro-timer.html"><div class="hc-icon">🍅</div><div class="hc-title">Pomodoro Timer</div><div class="hc-desc">Classic 25/5 focus & break cycles with alarm</div></a>
-        <a class="home-card" href="barcode-scanner.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">📷</div><div class="hc-title">Barcode Scanner</div><div class="hc-desc">Scan EAN/UPC/Code128 barcodes via webcam</div></a>
-        <a class="home-card" href="binary-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Binary Calculator</div><div class="hc-desc">Add, subtract, multiply, divide binary/octal/hex</div></a>
-        <a class="home-card" href="lcm-gcd-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">LCM & GCD Calculator</div><div class="hc-desc">Least common multiple and greatest common divisor</div></a>
-        <a class="home-card" href="text-to-speech.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">&#128266;</div><div class="hc-title">Text to Speech</div><div class="hc-desc">Read any text aloud in your browser</div></a>
-        <a class="home-card" href="online-notepad.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">&#128221;</div><div class="hc-title">Online Notepad</div><div class="hc-desc">Quick notes with local autosave</div></a>
-        <a class="home-card" href="screen-resolution-checker.html"><div class="hc-icon">&#128421;</div><div class="hc-title">Screen Resolution</div><div class="hc-desc">Check your screen & viewport size</div></a>
-        <a class="home-card" href="prime-number-checker.html"><div class="hc-icon">&#128290;</div><div class="hc-title">Prime Number Checker</div><div class="hc-desc">Test primality & get prime factors</div></a>
-        <a class="home-card" href="html-table-generator.html"><div class="hc-icon">&#128202;</div><div class="hc-title">HTML Table Generator</div><div class="hc-desc">Build HTML tables with one click</div></a>
-        <a class="home-card" href="random-team-generator.html"><div class="hc-icon">👥</div><div class="hc-title">Random Team Generator</div><div class="hc-desc">Split names into fair random teams</div></a>
-        <a class="home-card" href="typing-speed-test.html"><div class="hc-icon">⌨️</div><div class="hc-title">Typing Speed Test</div><div class="hc-desc">Press start and type the sample text for 60 seco</div></a>
+      <a class="home-card" href="qr-scanner.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">📷</div><div class="hc-title">QR Code Scanner</div><div class="hc-desc">Scan QR codes with camera or image</div></a>
+    <a class="home-card" href="base32.html"><div class="hc-icon">🔤</div><div class="hc-title">Base32 Encode / Decode</div><div class="hc-desc">RFC 4648, Unicode support</div></a>
+    <a class="home-card" href="cron-generator.html"><div class="hc-icon">⏰</div><div class="hc-title">Cron Job Generator</div><div class="hc-desc">Build crontab expressions visually</div></a>
+    <a class="home-card" href="date-difference-calculator.html"><div class="hc-icon">📅</div><div class="hc-title">Date Difference Calculator</div><div class="hc-desc">Days, weeks & months between dates</div></a>
+    <a class="home-card" href="roman-numeral-converter.html"><div class="hc-icon">Ⅻ</div><div class="hc-title">Roman Numeral Converter</div><div class="hc-desc">Numbers ⇄ Roman numerals 1-3999</div></a>
+    
+    <a class="home-card" href="fraction-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Fraction Calculator</div><div class="hc-desc">Add, subtract, multiply or divide two fractions </div></a>
+    <a class="home-card" href="sales-tax-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">Sales Tax Calculator</div><div class="hc-desc">Enter a price and a tax rate to add tax (net → g</div></a>
+    <a class="home-card" href="stopwatch.html"><div class="hc-icon">⏱️</div><div class="hc-title">Online Stopwatch</div><div class="hc-desc">A precise stopwatch with unlimited laps: start, </div></a>
+    <a class="home-card" href="inches-to-cm.html"><div class="hc-icon">📏</div><div class="hc-title">Inches to cm Converter</div><div class="hc-desc">Type any length and get instant conversions betw</div></a>
+    
+    <a class="home-card" href="pomodoro-timer.html"><div class="hc-icon">🍅</div><div class="hc-title">Pomodoro Timer</div><div class="hc-desc">Classic 25/5 focus & break cycles with alarm</div></a>
+    <a class="home-card" href="barcode-scanner.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">📷</div><div class="hc-title">Barcode Scanner</div><div class="hc-desc">Scan EAN/UPC/Code128 barcodes via webcam</div></a>
+    <a class="home-card" href="binary-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Binary Calculator</div><div class="hc-desc">Add, subtract, multiply, divide binary/octal/hex</div></a>
+    <a class="home-card" href="lcm-gcd-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">LCM & GCD Calculator</div><div class="hc-desc">Least common multiple and greatest common divisor</div></a>
+    <a class="home-card" href="text-to-speech.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">&#128266;</div><div class="hc-title">Text to Speech</div><div class="hc-desc">Read any text aloud in your browser</div></a>
+    <a class="home-card" href="online-notepad.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">&#128221;</div><div class="hc-title">Online Notepad</div><div class="hc-desc">Quick notes with local autosave</div></a>
+    <a class="home-card" href="screen-resolution-checker.html"><div class="hc-icon">&#128421;</div><div class="hc-title">Screen Resolution</div><div class="hc-desc">Check your screen & viewport size</div></a>
+    <a class="home-card" href="prime-number-checker.html"><div class="hc-icon">&#128290;</div><div class="hc-title">Prime Number Checker</div><div class="hc-desc">Test primality & get prime factors</div></a>
+    <a class="home-card" href="html-table-generator.html"><div class="hc-icon">&#128202;</div><div class="hc-title">HTML Table Generator</div><div class="hc-desc">Build HTML tables with one click</div></a>
+    <a class="home-card" href="random-team-generator.html"><div class="hc-icon">👥</div><div class="hc-title">Random Team Generator</div><div class="hc-desc">Split names into fair random teams</div></a>
+    <a class="home-card" href="typing-speed-test.html"><div class="hc-icon">⌨️</div><div class="hc-title">Typing Speed Test</div><div class="hc-desc">Press start and type the sample text for 60 seco</div></a>
 <a class="home-card" href="tip-calculator.html"><div class="hc-icon">🍽️</div><div class="hc-title">Tip Calculator</div><div class="hc-desc">Tip, total & per-person split</div></a>
-        <a class="home-card" href="sleep-calculator.html"><div class="hc-icon">😴</div><div class="hc-title">Sleep Calculator</div><div class="hc-desc">Best bedtime by sleep cycles</div></a>
-        <a class="home-card" href="water-intake-calculator.html"><div class="hc-icon">💧</div><div class="hc-title">Water Intake Calculator</div><div class="hc-desc">Daily hydration needs by weight</div></a>
-        <a class="home-card" href="calories-burned-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">Calories Burned Calculator</div><div class="hc-desc">Calories burned by activity & MET</div></a>
-        <a class="home-card" href="ideal-weight-calculator.html"><div class="hc-icon">⚖️</div><div class="hc-title">Ideal Weight Calculator</div><div class="hc-desc">Devine / Robinson / Miller / Hamwi</div></a>
-        <a class="home-card" href="heart-rate-zone-calculator.html"><div class="hc-icon">❤️</div><div class="hc-title">Heart Rate Zone Calculator</div><div class="hc-desc">5 training zones (Karvonen)</div></a>
-        <a class="home-card" href="vat-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">VAT Calculator</div><div class="hc-desc">Add or remove VAT/GST from any price</div></a>
-        <a class="home-card" href="pace-calculator.html"><div class="hc-icon">🏃</div><div class="hc-title">Pace Calculator</div><div class="hc-desc">Running pace, time & splits</div></a>
+    <a class="home-card" href="sleep-calculator.html"><div class="hc-icon">😴</div><div class="hc-title">Sleep Calculator</div><div class="hc-desc">Best bedtime by sleep cycles</div></a>
+    <a class="home-card" href="water-intake-calculator.html"><div class="hc-icon">💧</div><div class="hc-title">Water Intake Calculator</div><div class="hc-desc">Daily hydration needs by weight</div></a>
+    <a class="home-card" href="calories-burned-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">Calories Burned Calculator</div><div class="hc-desc">Calories burned by activity & MET</div></a>
+    <a class="home-card" href="ideal-weight-calculator.html"><div class="hc-icon">⚖️</div><div class="hc-title">Ideal Weight Calculator</div><div class="hc-desc">Devine / Robinson / Miller / Hamwi</div></a>
+    <a class="home-card" href="heart-rate-zone-calculator.html"><div class="hc-icon">❤️</div><div class="hc-title">Heart Rate Zone Calculator</div><div class="hc-desc">5 training zones (Karvonen)</div></a>
+    <a class="home-card" href="vat-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">VAT Calculator</div><div class="hc-desc">Add or remove VAT/GST from any price</div></a>
+    <a class="home-card" href="pace-calculator.html"><div class="hc-icon">🏃</div><div class="hc-title">Pace Calculator</div><div class="hc-desc">Running pace, time & splits</div></a>
 <a class="home-card" href="text-reverser.html"><div class="hc-icon">🔁</div><div class="hc-title">Text Reverser</div><div class="hc-desc">Reverse chars, words or lines</div></a>
 <a class="home-card" href="json-to-yaml.html"><div class="hc-icon">📄</div><div class="hc-title">JSON to YAML</div><div class="hc-desc">JSON → clean YAML</div></a>
 <a class="home-card" href="js-minifier.html"><div class="hc-icon">⚡</div><div class="hc-title">JS Minifier</div><div class="hc-desc">Shrink JS, save bytes</div></a>
 <a class="home-card" href="gpa-calculator.html"><div class="hc-icon">🎓</div><div class="hc-title">GPA Calculator</div><div class="hc-desc">Semester GPA, 4.0 scale</div></a>
 <a class="home-card" href="random-letter-generator.html"><div class="hc-icon">🔤</div><div class="hc-title">Random Letter</div><div class="hc-desc">A-Z, vowels, custom sets</div></a>
-        <a class="home-card" href="aspect-ratio-calculator.html"><div class="hc-icon">🖼️</div><div class="hc-title">Aspect Ratio Calculator</div><div class="hc-desc">Resize without distortion</div></a>
-        <a class="home-card" href="random-string-generator.html"><div class="hc-icon">🎲</div><div class="hc-title">Random String Generator</div><div class="hc-desc">Crypto-secure random strings</div></a>
-        <a class="home-card" href="barcode-generator.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">▦</div><div class="hc-title">Barcode Generator</div><div class="hc-desc">Create Code 128 barcodes (PNG/SVG)</div></a>
-        <a class="home-card" href="rot13-caesar-cipher.html"><div class="hc-icon">🔐</div><div class="hc-title">ROT13 / Caesar Cipher</div><div class="hc-desc">Encode &amp; decode classic ciphers</div></a>
-        <a class="home-card" href="binary-to-text.html"><div class="hc-icon">⬛</div><div class="hc-title">Binary to Text</div><div class="hc-desc">Binary ⇄ text, UTF-8 safe</div></a>
-        <a class="home-card" href="simple-interest-calculator.html"><div class="hc-icon">💰</div><div class="hc-title">Simple Interest</div><div class="hc-desc">I = P×r×t, with maturity amount</div></a>
-        <a class="home-card" href="sql-formatter.html"><div class="hc-icon">🗄️</div><div class="hc-title">SQL Formatter</div><div class="hc-desc">Beautify & indent SQL queries</div></a>
-        <a class="home-card" href="word-frequency-counter.html"><div class="hc-icon">📊</div><div class="hc-title">Word Frequency</div><div class="hc-desc">Ranked word counts & density</div></a>
-        <a class="home-card" href="quadratic-equation-solver.html"><div class="hc-icon">🧮</div><div class="hc-title">Quadratic Solver</div><div class="hc-desc">Roots, discriminant & vertex</div></a>
-        <a class="home-card" href="morse-code-translator.html"><div class="hc-icon">📡</div><div class="hc-title">Morse Code Translator</div><div class="hc-desc">Text ↔ Morse with audio</div></a>
-        <a class="home-card" href="number-to-words.html"><div class="hc-icon">🔢</div><div class="hc-title">Number to Words</div><div class="hc-desc">Spell numbers in English</div></a>
-        <a class="home-card" href="hex-to-text.html"><div class="hc-icon">#</div><div class="hc-title">Hex to Text Converter</div><div class="hc-desc">Hex ↔ ASCII converter</div></a>
-        <a class="home-card" href="percentage-calculator.html"><div class="hc-icon">％</div><div class="hc-title">Percentage Calculator</div><div class="hc-desc">Percent of, increase/decrease</div></a>
-        <a class="home-card" href="chmod-calculator.html"><div class="hc-icon">🔐</div><div class="hc-title">Chmod Calculator</div><div class="hc-desc">Unix permission numeric/symbolic</div></a>
-        <a class="home-card" href="regex-tester.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🔍</div><div class="hc-title">Regex Tester</div><div class="hc-desc">Live match highlighting & list</div></a>
-        <a class="home-card" href="bmi-calculator.html"><div class="hc-icon">⚖️</div><div class="hc-title">BMI Calculator</div><div class="hc-desc">Metric & imperial, WHO category</div></a>
-        <a class="home-card" href="age-calculator.html"><div class="hc-icon">🎂</div><div class="hc-title">Age Calculator</div><div class="hc-desc">Exact age & next birthday countdown</div></a>
-        <a class="home-card" href="loan-calculator.html"><div class="hc-icon">🏦</div><div class="hc-title">Loan Calculator</div><div class="hc-desc">Monthly payment, interest & total cost</div></a>
-        <a class="home-card" href="temperature-converter.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🌡️</div><div class="hc-title">Temperature Converter</div><div class="hc-desc">C ↔ F ↔ K ↔ R instant conversion</div></a>
-        <a class="home-card" href="random-number-generator.html"><div class="hc-icon">🔢</div><div class="hc-title">Random Number Generator</div><div class="hc-desc">Random integers in any range</div></a>
-        <a class="home-card" href="discount-calculator.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🏷️</div><div class="hc-title">Discount Calculator</div><div class="hc-desc">Sale price, savings & effective % off</div></a>
-        <a class="home-card" href="compound-interest-calculator.html"><div class="hc-icon">📈</div><div class="hc-title">Compound Interest Calculator</div><div class="hc-desc">Compound growth with monthly deposits</div></a>
-        <a class="home-card" href="hex-to-rgb.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🎨</div><div class="hc-title">Hex to RGB</div><div class="hc-desc">Hex ↔ RGB ↔ HSL color codes</div></a>
-        <a class="home-card" href="subnet-calculator.html"><div class="hc-icon">🌐</div><div class="hc-title">Subnet Calculator</div><div class="hc-desc">CIDR, mask, network & hosts</div></a>
-        <a class="home-card" href="reading-time-calculator.html"><div class="hc-icon">📖</div><div class="hc-title">Reading Time</div><div class="hc-desc">Estimate read & speak time</div></a>
-        <a class="home-card" href="markup-calculator.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🏷️</div><div class="hc-title">Markup Calculator</div><div class="hc-desc">Markup, margin & profit pricing</div></a>
-        <a class="home-card" href="fuel-cost-calculator.html"><div class="hc-icon">⛽</div><div class="hc-title">Fuel Cost</div><div class="hc-desc">Trip fuel cost & cost per mile</div></a>
-        <a class="home-card" href="mortgage-calculator.html"><div class="hc-icon">🏠</div><div class="hc-title">Mortgage Calculator</div><div class="hc-desc">Monthly payment, interest & amortization</div></a>
-        <a class="home-card" href="calorie-deficit-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">Calorie Deficit</div><div class="hc-desc">Maintenance calories & weight-loss intake</div></a>
-        <a class="home-card" href="protein-intake-calculator.html"><div class="hc-icon">🥩</div><div class="hc-title">Protein Intake</div><div class="hc-desc">Daily protein target by goal & weight</div></a>
-        <a class="home-card" href="electricity-cost-calculator.html"><div class="hc-icon">⚡</div><div class="hc-title">Electricity Cost</div><div class="hc-desc">Appliance kWh & running cost</div></a>
-        <a class="home-card" href="week-number-calculator.html"><div class="hc-icon">📅</div><div class="hc-title">Week Number</div><div class="hc-desc">ISO 8601 week number of any date</div></a>
-        <a class="home-card" href="bmr-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">BMR Calculator</div><div class="hc-desc">Basal metabolic rate & daily calories</div></a>
-        <a class="home-card" href="standard-deviation-calculator.html"><div class="hc-icon">📊</div><div class="hc-title">Standard Deviation Calculator</div><div class="hc-desc">Mean, variance & std deviation from data</div></a>
-        <a class="home-card" href="split-bill-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">Split Bill Calculator</div><div class="hc-desc">Split any bill between friends</div></a>
-        <a class="home-card" href="random-name-generator.html"><div class="hc-icon">👤</div><div class="hc-title">Random Name Generator</div><div class="hc-desc">Random realistic names in one click</div></a>
-        <a class="home-card" href="factorial-calculator.html"><div class="hc-icon">❗</div><div class="hc-title">Factorial Calculator</div><div class="hc-desc">Compute n! exactly, up to 170!</div></a>
+    <a class="home-card" href="aspect-ratio-calculator.html"><div class="hc-icon">🖼️</div><div class="hc-title">Aspect Ratio Calculator</div><div class="hc-desc">Resize without distortion</div></a>
+    <a class="home-card" href="random-string-generator.html"><div class="hc-icon">🎲</div><div class="hc-title">Random String Generator</div><div class="hc-desc">Crypto-secure random strings</div></a>
+    <a class="home-card" href="barcode-generator.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">▦</div><div class="hc-title">Barcode Generator</div><div class="hc-desc">Create Code 128 barcodes (PNG/SVG)</div></a>
+    <a class="home-card" href="rot13-caesar-cipher.html"><div class="hc-icon">🔐</div><div class="hc-title">ROT13 / Caesar Cipher</div><div class="hc-desc">Encode &amp; decode classic ciphers</div></a>
+    <a class="home-card" href="binary-to-text.html"><div class="hc-icon">⬛</div><div class="hc-title">Binary to Text</div><div class="hc-desc">Binary ⇄ text, UTF-8 safe</div></a>
+    <a class="home-card" href="simple-interest-calculator.html"><div class="hc-icon">💰</div><div class="hc-title">Simple Interest</div><div class="hc-desc">I = P×r×t, with maturity amount</div></a>
+    <a class="home-card" href="sql-formatter.html"><div class="hc-icon">🗄️</div><div class="hc-title">SQL Formatter</div><div class="hc-desc">Beautify & indent SQL queries</div></a>
+    <a class="home-card" href="word-frequency-counter.html"><div class="hc-icon">📊</div><div class="hc-title">Word Frequency</div><div class="hc-desc">Ranked word counts & density</div></a>
+    <a class="home-card" href="quadratic-equation-solver.html"><div class="hc-icon">🧮</div><div class="hc-title">Quadratic Solver</div><div class="hc-desc">Roots, discriminant & vertex</div></a>
+    <a class="home-card" href="morse-code-translator.html"><div class="hc-icon">📡</div><div class="hc-title">Morse Code Translator</div><div class="hc-desc">Text ↔ Morse with audio</div></a>
+    <a class="home-card" href="number-to-words.html"><div class="hc-icon">🔢</div><div class="hc-title">Number to Words</div><div class="hc-desc">Spell numbers in English</div></a>
+    <a class="home-card" href="hex-to-text.html"><div class="hc-icon">#</div><div class="hc-title">Hex to Text Converter</div><div class="hc-desc">Hex ↔ ASCII converter</div></a>
+    <a class="home-card" href="percentage-calculator.html"><div class="hc-icon">％</div><div class="hc-title">Percentage Calculator</div><div class="hc-desc">Percent of, increase/decrease</div></a>
+    <a class="home-card" href="chmod-calculator.html"><div class="hc-icon">🔐</div><div class="hc-title">Chmod Calculator</div><div class="hc-desc">Unix permission numeric/symbolic</div></a>
+    <a class="home-card" href="regex-tester.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🔍</div><div class="hc-title">Regex Tester</div><div class="hc-desc">Live match highlighting & list</div></a>
+    <a class="home-card" href="bmi-calculator.html"><div class="hc-icon">⚖️</div><div class="hc-title">BMI Calculator</div><div class="hc-desc">Metric & imperial, WHO category</div></a>
+    <a class="home-card" href="age-calculator.html"><div class="hc-icon">🎂</div><div class="hc-title">Age Calculator</div><div class="hc-desc">Exact age & next birthday countdown</div></a>
+    <a class="home-card" href="loan-calculator.html"><div class="hc-icon">🏦</div><div class="hc-title">Loan Calculator</div><div class="hc-desc">Monthly payment, interest & total cost</div></a>
+    <a class="home-card" href="temperature-converter.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🌡️</div><div class="hc-title">Temperature Converter</div><div class="hc-desc">C ↔ F ↔ K ↔ R instant conversion</div></a>
+    <a class="home-card" href="random-number-generator.html"><div class="hc-icon">🔢</div><div class="hc-title">Random Number Generator</div><div class="hc-desc">Random integers in any range</div></a>
+    <a class="home-card" href="discount-calculator.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🏷️</div><div class="hc-title">Discount Calculator</div><div class="hc-desc">Sale price, savings & effective % off</div></a>
+    <a class="home-card" href="compound-interest-calculator.html"><div class="hc-icon">📈</div><div class="hc-title">Compound Interest Calculator</div><div class="hc-desc">Compound growth with monthly deposits</div></a>
+    <a class="home-card" href="hex-to-rgb.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🎨</div><div class="hc-title">Hex to RGB</div><div class="hc-desc">Hex ↔ RGB ↔ HSL color codes</div></a>
+    <a class="home-card" href="subnet-calculator.html"><div class="hc-icon">🌐</div><div class="hc-title">Subnet Calculator</div><div class="hc-desc">CIDR, mask, network & hosts</div></a>
+    <a class="home-card" href="reading-time-calculator.html"><div class="hc-icon">📖</div><div class="hc-title">Reading Time</div><div class="hc-desc">Estimate read & speak time</div></a>
+    <a class="home-card" href="markup-calculator.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🏷️</div><div class="hc-title">Markup Calculator</div><div class="hc-desc">Markup, margin & profit pricing</div></a>
+    <a class="home-card" href="fuel-cost-calculator.html"><div class="hc-icon">⛽</div><div class="hc-title">Fuel Cost</div><div class="hc-desc">Trip fuel cost & cost per mile</div></a>
+    <a class="home-card" href="mortgage-calculator.html"><div class="hc-icon">🏠</div><div class="hc-title">Mortgage Calculator</div><div class="hc-desc">Monthly payment, interest & amortization</div></a>
+    <a class="home-card" href="calorie-deficit-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">Calorie Deficit</div><div class="hc-desc">Maintenance calories & weight-loss intake</div></a>
+    <a class="home-card" href="protein-intake-calculator.html"><div class="hc-icon">🥩</div><div class="hc-title">Protein Intake</div><div class="hc-desc">Daily protein target by goal & weight</div></a>
+    <a class="home-card" href="electricity-cost-calculator.html"><div class="hc-icon">⚡</div><div class="hc-title">Electricity Cost</div><div class="hc-desc">Appliance kWh & running cost</div></a>
+    <a class="home-card" href="week-number-calculator.html"><div class="hc-icon">📅</div><div class="hc-title">Week Number</div><div class="hc-desc">ISO 8601 week number of any date</div></a>
+    <a class="home-card" href="bmr-calculator.html"><div class="hc-icon">🔥</div><div class="hc-title">BMR Calculator</div><div class="hc-desc">Basal metabolic rate & daily calories</div></a>
+    <a class="home-card" href="standard-deviation-calculator.html"><div class="hc-icon">📊</div><div class="hc-title">Standard Deviation Calculator</div><div class="hc-desc">Mean, variance & std deviation from data</div></a>
+    <a class="home-card" href="split-bill-calculator.html"><div class="hc-icon">🧾</div><div class="hc-title">Split Bill Calculator</div><div class="hc-desc">Split any bill between friends</div></a>
+    <a class="home-card" href="random-name-generator.html"><div class="hc-icon">👤</div><div class="hc-title">Random Name Generator</div><div class="hc-desc">Random realistic names in one click</div></a>
+    <a class="home-card" href="factorial-calculator.html"><div class="hc-icon">❗</div><div class="hc-title">Factorial Calculator</div><div class="hc-desc">Compute n! exactly, up to 170!</div></a>
 <a class="home-card" href="cm-to-feet.html"><div class="hc-icon">📏</div><div class="hc-title">Cm to Feet & Inches Converter</div><div class="hc-desc">Type a height in centimeters to get the exact fe</div></a>
 <a class="home-card" href="kg-to-lbs.html"><div class="hc-icon">⚖️</div><div class="hc-title">Kg to Pounds Converter</div><div class="hc-desc">Enter a weight in kilograms or pounds and get th</div></a>
 <a class="home-card" href="roi-calculator.html"><div class="hc-icon">&#128200;</div><div class="hc-title">ROI Calculator</div><div class="hc-desc">Return on investment and annualized ROI</div></a>
-        <a class="home-card" href="retirement-calculator.html"><div class="hc-icon">&#127958;</div><div class="hc-title">Retirement Calculator</div><div class="hc-desc">Project your nest egg and retirement income</div></a>
-        <a class="home-card" href="debt-payoff-calculator.html"><div class="hc-icon">&#128179;</div><div class="hc-title">Debt Payoff Calculator</div><div class="hc-desc">Payoff date, total interest and extra payment savings</div></a>
-        <a class="home-card" href="savings-calculator.html"><div class="hc-icon">💰</div><div class="hc-title">Savings Goal Calculator</div><div class="hc-desc">Set a savings goal, your starting balance and mo</div></a>
+    <a class="home-card" href="retirement-calculator.html"><div class="hc-icon">&#127958;</div><div class="hc-title">Retirement Calculator</div><div class="hc-desc">Project your nest egg and retirement income</div></a>
+    <a class="home-card" href="debt-payoff-calculator.html"><div class="hc-icon">&#128179;</div><div class="hc-title">Debt Payoff Calculator</div><div class="hc-desc">Payoff date, total interest and extra payment savings</div></a>
+    <a class="home-card" href="savings-calculator.html"><div class="hc-icon">💰</div><div class="hc-title">Savings Goal Calculator</div><div class="hc-desc">Set a savings goal, your starting balance and mo</div></a>
 <a class="home-card" href="time-card-calculator.html"><div class="hc-icon">🕒</div><div class="hc-title">Time Card Calculator</div><div class="hc-desc">Log your clock-in and clock-out times for each d</div></a>
 <a class="home-card" href="area-converter.html"><div class="hc-icon">📐</div><div class="hc-title">Area Converter (sqft, m², acres…)</div><div class="hc-desc">Enter an area in any unit and see it converted t</div></a>
-        <a class="home-card" href="hours-calculator.html"><div class="hc-icon">🕒</div><div class="hc-title">Hours Calculator</div><div class="hc-desc">Work hours between two times, breaks & pay</div></a>
-        <a class="home-card" href="password-strength-checker.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🔐</div><div class="hc-title">Password Strength Checker</div><div class="hc-desc">Score your password and estimate crack time</div></a>
-        <a class="home-card" href="leap-year-checker.html"><div class="hc-icon">📅</div><div class="hc-title">Leap Year Checker</div><div class="hc-desc">Is this year a leap year? Rule explained</div></a>
-        <a class="home-card" href="grade-calculator.html"><div class="hc-icon">🎓</div><div class="hc-title">Grade Calculator</div><div class="hc-desc">Weighted course grade & final-exam target</div></a>
-        <a class="home-card" href="multiplication-table-generator.html"><div class="hc-icon">✖️</div><div class="hc-title">Multiplication Table Generator</div><div class="hc-desc">Printable times tables 1–20</div></a>
+    <a class="home-card" href="hours-calculator.html"><div class="hc-icon">🕒</div><div class="hc-title">Hours Calculator</div><div class="hc-desc">Work hours between two times, breaks & pay</div></a>
+    <a class="home-card" href="password-strength-checker.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🔐</div><div class="hc-title">Password Strength Checker</div><div class="hc-desc">Score your password and estimate crack time</div></a>
+    <a class="home-card" href="leap-year-checker.html"><div class="hc-icon">📅</div><div class="hc-title">Leap Year Checker</div><div class="hc-desc">Is this year a leap year? Rule explained</div></a>
+    <a class="home-card" href="grade-calculator.html"><div class="hc-icon">🎓</div><div class="hc-title">Grade Calculator</div><div class="hc-desc">Weighted course grade & final-exam target</div></a>
+    <a class="home-card" href="multiplication-table-generator.html"><div class="hc-icon">✖️</div><div class="hc-title">Multiplication Table Generator</div><div class="hc-desc">Printable times tables 1–20</div></a>
 
-        <a class="home-card" href="dice-roller.html"><div class="hc-icon">🎲</div><div class="hc-title">Dice Roller</div><div class="hc-desc">d4–d100 with modifiers</div></a>
-        <a class="home-card" href="coin-flip.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🪙</div><div class="hc-title">Coin Flip</div><div class="hc-desc">Heads or tails, 50/50</div></a>
-        <a class="home-card" href="countdown-timer.html"><div class="hc-icon">⏱️</div><div class="hc-title">Countdown Timer</div><div class="hc-desc">Pomodoro & study countdown</div></a>
-        <a class="home-card" href="average-calculator.html"><div class="hc-icon">📈</div><div class="hc-title">Average Calculator</div><div class="hc-desc">Mean, median, mode, std dev</div></a>
-        <a class="home-card" href="random-color-generator.html"><div class="hc-icon">🎨</div><div class="hc-title">Random Color</div><div class="hc-desc">Random HEX colors, click to copy</div></a>
-        <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
-        <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
-        <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
-        <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
-        <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
-        <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
-        <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
-        <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
-        <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
-        <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
-        <a class="home-card" href="totp-generator.html"><div class="hc-icon">🔑</div><div class="hc-title">TOTP Code Generator (2FA)</div><div class="hc-desc">Generate TOTP 2FA codes (RFC 6238) from a Base32 secret righ</div></a>
-        <a class="home-card" href="mac-address-lookup.html"><div class="hc-icon">🖧</div><div class="hc-title">MAC Address Lookup &amp; Formatter</div><div class="hc-desc">Look up the vendor of any MAC address from its OUI prefix, a</div></a>
-        <a class="home-card" href="color-contrast-checker.html"><div class="hc-icon">🌓</div><div class="hc-title">Color Contrast Checker (WCAG)</div><div class="hc-desc">Check the contrast ratio between text and background colours</div></a>
-        <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="临时隐藏：连续失败≥3次"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
-        <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
-        <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
-        <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
-        <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
-        <a class="home-card" href="byte-counter.html"><div class="hc-icon">🔢</div><div class="hc-title">Byte Counter (UTF-8)</div><div class="hc-desc">Exact UTF-8 byte size of any text</div></a>
-        <a class="home-card" href="html-minifier.html"><div class="hc-icon">⚡</div><div class="hc-title">HTML Minifier</div><div class="hc-desc">Minify HTML markup, save bytes</div></a>
-        <a class="home-card" href="json-to-typescript.html"><div class="hc-icon">🧩</div><div class="hc-title">JSON to TypeScript</div><div class="hc-desc">Generate TS interfaces from JSON</div></a>
-        <a class="home-card" href="png-to-jpg.html"><div class="hc-icon">🖼️</div><div class="hc-title">PNG to JPG</div><div class="hc-desc">Convert PNG images to JPG in-browser</div></a>
-        <a class="home-card" href="image-to-pdf.html"><div class="hc-icon">📄</div><div class="hc-title">Image to PDF</div><div class="hc-desc">Combine JPG/PNG images into one PDF</div></a>
-        <a class="home-card" href="svg-to-png.html"><div class="hc-icon">🖼️</div><div class="hc-title">SVG to PNG</div><div class="hc-desc">Rasterize SVG to transparent PNG</div></a>
-        <a class="home-card" href="anagram-solver.html"><div class="hc-icon">🔤</div><div class="hc-title">Anagram Solver</div><div class="hc-desc">Find words from scrambled letters</div></a>
-        <a class="home-card" href="sha512-hash-generator.html"><div class="hc-icon">🔐</div><div class="hc-title">SHA-512 Hash Generator</div><div class="hc-desc">SHA-512 / SHA-384 digests</div></a>
-        <a class="home-card" href="unix-permissions-calculator.html"><div class="hc-icon">🔧</div><div class="hc-title">Unix Permissions Calculator</div><div class="hc-desc">chmod octal ⇄ symbolic</div></a>
+    <a class="home-card" href="dice-roller.html"><div class="hc-icon">🎲</div><div class="hc-title">Dice Roller</div><div class="hc-desc">d4–d100 with modifiers</div></a>
+    <a class="home-card" href="coin-flip.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🪙</div><div class="hc-title">Coin Flip</div><div class="hc-desc">Heads or tails, 50/50</div></a>
+    <a class="home-card" href="countdown-timer.html"><div class="hc-icon">⏱️</div><div class="hc-title">Countdown Timer</div><div class="hc-desc">Pomodoro & study countdown</div></a>
+    <a class="home-card" href="average-calculator.html"><div class="hc-icon">📈</div><div class="hc-title">Average Calculator</div><div class="hc-desc">Mean, median, mode, std dev</div></a>
+    <a class="home-card" href="random-color-generator.html"><div class="hc-icon">🎨</div><div class="hc-title">Random Color</div><div class="hc-desc">Random HEX colors, click to copy</div></a>
+    <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
+    <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
+    <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
+    <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
+    <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
+    <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
+    <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
+    <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
+    <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
+    <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
+    <a class="home-card" href="totp-generator.html"><div class="hc-icon">🔑</div><div class="hc-title">TOTP Code Generator (2FA)</div><div class="hc-desc">Generate TOTP 2FA codes (RFC 6238) from a Base32 secret righ</div></a>
+    <a class="home-card" href="mac-address-lookup.html"><div class="hc-icon">🖧</div><div class="hc-title">MAC Address Lookup &amp; Formatter</div><div class="hc-desc">Look up the vendor of any MAC address from its OUI prefix, a</div></a>
+    <a class="home-card" href="color-contrast-checker.html"><div class="hc-icon">🌓</div><div class="hc-title">Color Contrast Checker (WCAG)</div><div class="hc-desc">Check the contrast ratio between text and background colours</div></a>
+    <a class="home-card" href="time-zone-converter.html" data-hidden="true" style="display:none" title="temporarily hidden：consecutive failures≥3times"><div class="hc-icon">🌐</div><div class="hc-title">Time Zone Converter</div><div class="hc-desc">Convert any date and time between world time zones (UTC</div></a>
+    <a class="home-card" href="online-calculator.html"><div class="hc-icon">🧮</div><div class="hc-title">Online Calculator</div><div class="hc-desc">Free online calculator with full keyboard support: add,</div></a>
+    <a class="home-card" href="remove-line-breaks.html"><div class="hc-icon">␍</div><div class="hc-title">Remove Line Breaks</div><div class="hc-desc">Remove line breaks from any text online: strip all newl</div></a>
+    <a class="home-card" href="credit-card-validator.html"><div class="hc-icon">💳</div><div class="hc-title">Credit Card Validator</div><div class="hc-desc">Validate credit and debit card numbers with the Luhn al</div></a>
+    <a class="home-card" href="ratio-calculator.html"><div class="hc-icon">➗</div><div class="hc-title">Ratio Calculator</div><div class="hc-desc">Solve, simplify and scale ratios online: reduce A:B to </div></a>
+    <a class="home-card" href="byte-counter.html"><div class="hc-icon">🔢</div><div class="hc-title">Byte Counter (UTF-8)</div><div class="hc-desc">Exact UTF-8 byte size of any text</div></a>
+    <a class="home-card" href="html-minifier.html"><div class="hc-icon">⚡</div><div class="hc-title">HTML Minifier</div><div class="hc-desc">Minify HTML markup, save bytes</div></a>
+    <a class="home-card" href="json-to-typescript.html"><div class="hc-icon">🧩</div><div class="hc-title">JSON to TypeScript</div><div class="hc-desc">Generate TS interfaces from JSON</div></a>
+    <a class="home-card" href="png-to-jpg.html"><div class="hc-icon">🖼️</div><div class="hc-title">PNG to JPG</div><div class="hc-desc">Convert PNG images to JPG in-browser</div></a>
+    <a class="home-card" href="image-to-pdf.html"><div class="hc-icon">📄</div><div class="hc-title">Image to PDF</div><div class="hc-desc">Combine JPG/PNG images into one PDF</div></a>
+    <a class="home-card" href="svg-to-png.html"><div class="hc-icon">🖼️</div><div class="hc-title">SVG to PNG</div><div class="hc-desc">Rasterize SVG to transparent PNG</div></a>
+    <a class="home-card" href="anagram-solver.html"><div class="hc-icon">🔤</div><div class="hc-title">Anagram Solver</div><div class="hc-desc">Find words from scrambled letters</div></a>
+    <a class="home-card" href="sha512-hash-generator.html"><div class="hc-icon">🔐</div><div class="hc-title">SHA-512 Hash Generator</div><div class="hc-desc">SHA-512 / SHA-384 digests</div></a>
+    <a class="home-card" href="unix-permissions-calculator.html"><div class="hc-icon">🔧</div><div class="hc-title">Unix Permissions Calculator</div><div class="hc-desc">chmod octal ⇄ symbolic</div></a>
+  </div>
+   </section>
+
+  <!-- ===== JSON ===== -->
+  <section class="tool-panel" id="tool-json">
+   <h2>JSON Formatter / Validator</h2>
+   <p class="tool-desc">Paste JSON text to beautify, minify, or validate with error location. · <a href="fraction-calculator.html">Fraction Calculator</a> · <a href="sales-tax-calculator.html">Sales Tax Calculator</a> · <a href="stopwatch.html">Online Stopwatch</a> · <a href="inches-to-cm.html">Inches to cm Converter</a> · <a href="typing-speed-test.html">Typing Speed Test</a></p>
+   <textarea id="json-input" rows="10" placeholder='Paste JSON here, e.g. {"name":"Toolbox","version":1}'></textarea>
+   <div class="btn-group">
+    <button class="btn" onclick="jsonFormat()">Format</button>
+    <button class="btn" onclick="jsonMinify()">Minify</button>
+    <button class="btn btn-outline" onclick="jsonValidate()">Validate</button>
+    <button class="btn btn-outline" onclick="jsonCopy()">Copy Result</button>
+   </div>
+   <pre id="json-output" class="output"></pre>
+  </section>
+
+  <!-- ===== Base64 ===== -->
+  <section class="tool-panel" id="tool-base64">
+   <h2>Base64 Encode / Decode</h2>
+   <p class="tool-desc">Base64 encode & decode, UTF-8 safe.</p>
+   <textarea id="b64-input" rows="6" placeholder="Enter text or Base64 string"></textarea>
+   <div class="btn-group">
+    <button class="btn" onclick="b64Encode()">Encode →</button>
+    <button class="btn" onclick="b64Decode()">← Decode</button>
+    <button class="btn btn-outline" onclick="swapText('b64-input','b64-output')">⇅ Swap</button>
+   </div>
+   <textarea id="b64-output" rows="6" class="output-text" readonly placeholder="Result"></textarea>
+  </section>
+
+  <!-- ===== URL ===== -->
+  <section class="tool-panel" id="tool-url">
+   <h2>URL Encode / Decode</h2>
+   <p class="tool-desc">URL-encode or decode text using encodeURIComponent.</p>
+   <textarea id="url-input" rows="6" placeholder="Enter text or an encoded URL"></textarea>
+   <div class="btn-group">
+    <button class="btn" onclick="urlEncode()">Encode →</button>
+    <button class="btn" onclick="urlDecode()">← Decode</button>
+    <button class="btn btn-outline" onclick="swapText('url-input','url-output')">⇅ Swap</button>
+   </div>
+   <textarea id="url-output" rows="6" class="output-text" readonly placeholder="Result"></textarea>
+  </section>
+
+  <!-- ===== 二维码 ===== -->
+  <section class="tool-panel" id="tool-qrcode">
+   <h2>QR Code Generator</h2>
+   <p class="tool-desc">Enter text or a URL, generate a QR code, download as PNG.</p>
+   <textarea id="qr-input" rows="3" placeholder="Enter a URL or text, e.g. https://example.com"></textarea>
+   <div class="form-row">
+    <label>Size：<input type="range" id="qr-size" min="120" max="360" step="20" value="200"> <span id="qr-size-val">200</span>px</label>
+   </div>
+   <div class="btn-group">
+    <button class="btn" onclick="qrGenerate()">Generate QR Code</button>
+    <button class="btn btn-outline" onclick="qrDownload()">Download PNG</button>
+   </div>
+   <div id="qr-output" class="qr-box"></div>
+  </section>
+
+  <!-- ===== 密码生成器 ===== -->
+  <section class="tool-panel" id="tool-password">
+   <h2>Password Generator</h2>
+   <p class="tool-desc">Generate strong passwords using browser crypto randomness.</p>
+   <div class="result-box" id="pwd-output">Click the button to generate a password</div>
+   <div class="form-row">
+    <label>Length：<input type="range" id="pwd-length" min="6" max="64" value="16" oninput="document.getElementById('pwd-length-val').textContent=this.value"> <span id="pwd-length-val">16</span> </label>
+   </div>
+   <div class="check-grid">
+    <label><input type="checkbox" id="pwd-upper" checked> Uppercase A-Z</label>
+    <label><input type="checkbox" id="pwd-lower" checked> Lowercase a-z</label>
+    <label><input type="checkbox" id="pwd-digit" checked> Digits 0-9</label>
+    <label><input type="checkbox" id="pwd-symbol" checked> Symbols !@#$%…</label>
+    <label><input type="checkbox" id="pwd-nodup"> No duplicate chars</label>
+   </div>
+   <div class="btn-group">
+    <button class="btn" onclick="pwdGenerate()">Generate Password</button>
+    <button class="btn btn-outline" onclick="pwdCopy()">Copy</button>
+   </div>
+   <div class="strength-bar"><div id="pwd-strength"></div></div>
+   <p class="tool-desc" id="pwd-strength-text"></p>
+  </section>
+
+  <!-- ===== 时间戳 ===== -->
+  <section class="tool-panel" id="tool-timestamp">
+   <h2>Unix Timestamp Converter</h2>
+   <p class="tool-desc">Current time:<strong id="ts-now"></strong>（auto-refreshes every second)</p>
+   <div class="grid-2">
+    <div>
+     <h3>Timestamp → Date</h3>
+     <input type="text" id="ts-input" placeholder="e.g. 1700000000 or 1700000000000">
+     <div class="btn-group">
+      <button class="btn" onclick="tsToDate()">Convert</button>
+      <button class="btn btn-outline" onclick="document.getElementById('ts-input').value=Math.floor(Date.now()/1000)">Now (sec)</button>
+     </div>
+     <div class="result-box" id="ts-date-out"></div>
     </div>
-      </section>
+    <div>
+     <h3>Date → Timestamp</h3>
+     <input type="datetime-local" id="date-input">
+     <div class="btn-group">
+      <button class="btn" onclick="dateToTs()">Convert</button>
+     </div>
+     <div class="result-box" id="ts-out2"></div>
+    </div>
+   </div>
+  </section>
 
-    <!-- ===== JSON ===== -->
-    <section class="tool-panel" id="tool-json">
-      <h2>JSON Formatter / Validator</h2>
-      <p class="tool-desc">Paste JSON text to beautify, minify, or validate with error location. · <a href="fraction-calculator.html">Fraction Calculator</a> · <a href="sales-tax-calculator.html">Sales Tax Calculator</a> · <a href="stopwatch.html">Online Stopwatch</a> · <a href="inches-to-cm.html">Inches to cm Converter</a> · <a href="typing-speed-test.html">Typing Speed Test</a></p>
-      <textarea id="json-input" rows="10" placeholder='Paste JSON here，例如 {"name":"工具箱","version":1}'></textarea>
-      <div class="btn-group">
-        <button class="btn" onclick="jsonFormat()">格式化</button>
-        <button class="btn" onclick="jsonMinify()">压缩</button>
-        <button class="btn btn-outline" onclick="jsonValidate()">仅校验</button>
-        <button class="btn btn-outline" onclick="jsonCopy()">CopyResult</button>
-      </div>
-      <pre id="json-output" class="output"></pre>
-    </section>
+  <!-- ===== 颜色 ===== -->
+  <section class="tool-panel" id="tool-color">
+   <h2>Color Converter & Palettes</h2>
+   <p class="tool-desc">Pick a color to see HEX / RGB / HSL and generate schemes.</p>
+   <div class="form-row">
+    <input type="color" id="color-picker" value="#4f6ef7" oninput="colorUpdate()">
+    <input type="text" id="color-hex" value="#4f6ef7" style="width:120px" oninput="colorFromHex()">
+   </div>
+   <div class="result-box" id="color-info"></div>
+   <h3>Color Schemes</h3>
+   <div id="palette-out" class="palette"></div>
+  </section>
 
-    <!-- ===== Base64 ===== -->
-    <section class="tool-panel" id="tool-base64">
-      <h2>Base64 Encode / Decode</h2>
-      <p class="tool-desc">Base64 encode & decode, UTF-8 safe.</p>
-      <textarea id="b64-input" rows="6" placeholder="Enter text or Base64 string"></textarea>
-      <div class="btn-group">
-        <button class="btn" onclick="b64Encode()">Encode →</button>
-        <button class="btn" onclick="b64Decode()">← Decode</button>
-        <button class="btn btn-outline" onclick="swapText('b64-input','b64-output')">⇅ Swap</button>
-      </div>
-      <textarea id="b64-output" rows="6" class="output-text" readonly placeholder="Result"></textarea>
-    </section>
+  <!-- ===== Markdown ===== -->
+  <section class="tool-panel" id="tool-markdown">
+   <h2>Live Markdown Preview</h2>
+   <p class="tool-desc">Type Markdown on the left, see rendered output on the right (GFM).</p>
+   <div class="md-grid">
+    <textarea id="md-input" rows="16"># WelcomeUse Markdown Preview
 
-    <!-- ===== URL ===== -->
-    <section class="tool-panel" id="tool-url">
-      <h2>URL Encode / Decode</h2>
-      <p class="tool-desc">URL-encode or decode text using encodeURIComponent.</p>
-      <textarea id="url-input" rows="6" placeholder="Enter text or an encoded URL"></textarea>
-      <div class="btn-group">
-        <button class="btn" onclick="urlEncode()">Encode →</button>
-        <button class="btn" onclick="urlDecode()">← Decode</button>
-        <button class="btn btn-outline" onclick="swapText('url-input','url-output')">⇅ Swap</button>
-      </div>
-      <textarea id="url-output" rows="6" class="output-text" readonly placeholder="Result"></textarea>
-    </section>
+Supports **Bold**、*Italic*、`inline code`、[Link](https://example.com)
 
-    <!-- ===== 二维码 ===== -->
-    <section class="tool-panel" id="tool-qrcode">
-      <h2>QR Code Generator</h2>
-      <p class="tool-desc">Enter text or a URL, generate a QR code, download as PNG.</p>
-      <textarea id="qr-input" rows="3" placeholder="Enter a URL or text, e.g. https://example.com"></textarea>
-      <div class="form-row">
-        <label>尺寸：<input type="range" id="qr-size" min="120" max="360" step="20" value="200"> <span id="qr-size-val">200</span>px</label>
-      </div>
-      <div class="btn-group">
-        <button class="btn" onclick="qrGenerate()">Generate QR Code</button>
-        <button class="btn btn-outline" onclick="qrDownload()">Download PNG</button>
-      </div>
-      <div id="qr-output" class="qr-box"></div>
-    </section>
+- list items 1
+- list items 2
 
-    <!-- ===== 密码生成器 ===== -->
-    <section class="tool-panel" id="tool-password">
-      <h2>Password Generator</h2>
-      <p class="tool-desc">Generate strong passwords using browser crypto randomness.</p>
-      <div class="result-box" id="pwd-output">Click the button to generate a password</div>
-      <div class="form-row">
-        <label>Length：<input type="range" id="pwd-length" min="6" max="64" value="16" oninput="document.getElementById('pwd-length-val').textContent=this.value"> <span id="pwd-length-val">16</span> </label>
-      </div>
-      <div class="check-grid">
-        <label><input type="checkbox" id="pwd-upper" checked> Uppercase A-Z</label>
-        <label><input type="checkbox" id="pwd-lower" checked> Lowercase a-z</label>
-        <label><input type="checkbox" id="pwd-digit" checked> Digits 0-9</label>
-        <label><input type="checkbox" id="pwd-symbol" checked> Symbols !@#$%…</label>
-        <label><input type="checkbox" id="pwd-nodup"> No duplicate chars</label>
-      </div>
-      <div class="btn-group">
-        <button class="btn" onclick="pwdGenerate()">Generate Password</button>
-        <button class="btn btn-outline" onclick="pwdCopy()">Copy</button>
-      </div>
-      <div class="strength-bar"><div id="pwd-strength"></div></div>
-      <p class="tool-desc" id="pwd-strength-text"></p>
-    </section>
-
-    <!-- ===== 时间戳 ===== -->
-    <section class="tool-panel" id="tool-timestamp">
-      <h2>Unix Timestamp Converter</h2>
-      <p class="tool-desc">Current time:<strong id="ts-now"></strong>（auto-refreshes every second)</p>
-      <div class="grid-2">
-        <div>
-          <h3>Timestamp → Date</h3>
-          <input type="text" id="ts-input" placeholder="如 1700000000 或 1700000000000">
-          <div class="btn-group">
-            <button class="btn" onclick="tsToDate()">Convert</button>
-            <button class="btn btn-outline" onclick="document.getElementById('ts-input').value=Math.floor(Date.now()/1000)">Now (sec)</button>
-          </div>
-          <div class="result-box" id="ts-date-out"></div>
-        </div>
-        <div>
-          <h3>Date → Timestamp</h3>
-          <input type="datetime-local" id="date-input">
-          <div class="btn-group">
-            <button class="btn" onclick="dateToTs()">Convert</button>
-          </div>
-          <div class="result-box" id="ts-out2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 颜色 ===== -->
-    <section class="tool-panel" id="tool-color">
-      <h2>Color Converter & Palettes</h2>
-      <p class="tool-desc">Pick a color to see HEX / RGB / HSL and generate schemes.</p>
-      <div class="form-row">
-        <input type="color" id="color-picker" value="#4f6ef7" oninput="colorUpdate()">
-        <input type="text" id="color-hex" value="#4f6ef7" style="width:120px" oninput="colorFromHex()">
-      </div>
-      <div class="result-box" id="color-info"></div>
-      <h3>Color Schemes</h3>
-      <div id="palette-out" class="palette"></div>
-    </section>
-
-    <!-- ===== Markdown ===== -->
-    <section class="tool-panel" id="tool-markdown">
-      <h2>Live Markdown Preview</h2>
-      <p class="tool-desc">Type Markdown on the left, see rendered output on the right (GFM).</p>
-      <div class="md-grid">
-        <textarea id="md-input" rows="16"># Welcome使用 Markdown 预览
-
-支持 **加粗**、*斜体*、`行内代码`、[链接](https://example.com)
-
-- 列表项 1
-- 列表项 2
-
-| 工具 | 状态 |
+| Tools | Status |
 |------|------|
 | JSON | ✅ |
-| 二维码 | ✅ |
+| QR Code | ✅ |
 
 ```js
-console.log("代码块");
+console.log("code blocks");
 ```
 </textarea>
-        <div id="md-output" class="md-preview"></div>
-      </div>
-    </section>
+    <div id="md-output" class="md-preview"></div>
+   </div>
+  </section>
 
-    <!-- ===== 字数统计 ===== -->
-    <section class="tool-panel" id="tool-counter">
-      <h2>Word Counter</h2>
-      <p class="tool-desc">Live counts of characters, words, lines, paragraphs and bytes.</p>
-      <textarea id="count-input" rows="10" placeholder="Paste or type text here…" oninput="countText()"></textarea>
-      <div class="stat-grid" id="count-output"></div>
-    </section>
+  <!-- ===== 字数统计 ===== -->
+  <section class="tool-panel" id="tool-counter">
+   <h2>Word Counter</h2>
+   <p class="tool-desc">Live counts of characters, words, lines, paragraphs and bytes.</p>
+   <textarea id="count-input" rows="10" placeholder="Paste or type text here…" oninput="countText()"></textarea>
+   <div class="stat-grid" id="count-output"></div>
+  </section>
 
-    <!-- ===== 哈希 ===== -->
-    <section class="tool-panel" id="tool-hash">
-      <h2>MD5 / SHA Hash Calculator</h2>
-      <p class="tool-desc">Compute MD5, SHA-1, SHA-256 and SHA-512 hashes locally in your browser.</p>
-      <textarea id="hash-input" rows="4" placeholder="Enter text to hash"></textarea>
-      <div class="btn-group"><button class="btn" onclick="hashCompute()">Compute Hash</button></div>
-      <div class="result-box" id="hash-out"></div>
-    </section>
+  <!-- ===== 哈希 ===== -->
+  <section class="tool-panel" id="tool-hash">
+   <h2>MD5 / SHA Hash Calculator</h2>
+   <p class="tool-desc">Compute MD5, SHA-1, SHA-256 and SHA-512 hashes locally in your browser.</p>
+   <textarea id="hash-input" rows="4" placeholder="Enter text to hash"></textarea>
+   <div class="btn-group"><button class="btn" onclick="hashCompute()">Compute Hash</button></div>
+   <div class="result-box" id="hash-out"></div>
+  </section>
 
-    <!-- ===== IP 查询 ===== -->
-    <section class="tool-panel" id="tool-ip">
-      <h2>IP Lookup</h2>
-      <p class="tool-desc">Click to look up your public IP and location (calls a public API only on demand).</p>
-      <div class="btn-group"><button class="btn" onclick="ipLookup()">Look up my IP</button></div>
-      <div class="result-box" id="ip-out">Click the button to start</div>
-    </section>
+  <!-- ===== IP 查询 ===== -->
+  <section class="tool-panel" id="tool-ip">
+   <h2>IP Lookup</h2>
+   <p class="tool-desc">Click to look up your public IP and location (calls a public API only on demand).</p>
+   <div class="btn-group"><button class="btn" onclick="ipLookup()">Look up my IP</button></div>
+   <div class="result-box" id="ip-out">Click the button to start</div>
+  </section>
 
-    <!-- ===== 进制转换 ===== -->
-    <section class="tool-panel" id="tool-radix">
-      <h2>Radix / Base Converter</h2>
-      <p class="tool-desc">Enter a number in any base; see binary, octal, decimal and hex at once.</p>
-      <div class="form-row">
-        <select id="radix-from">
-          <option value="2">Binary (2)</option>
-          <option value="8">Octal (8)</option>
-          <option value="10" selected>Decimal (10)</option>
-          <option value="16">Hex (16)</option>
-        </select>
-        <input type="text" id="radix-input" placeholder="Enter number" oninput="radixConvert()">
-      </div>
-      <div class="result-box" id="radix-out"></div>
-    </section>
+  <!-- ===== 进制转换 ===== -->
+  <section class="tool-panel" id="tool-radix">
+   <h2>Radix / Base Converter</h2>
+   <p class="tool-desc">Enter a number in any base; see binary, octal, decimal and hex at once.</p>
+   <div class="form-row">
+    <select id="radix-from">
+     <option value="2">Binary (2)</option>
+     <option value="8">Octal (8)</option>
+     <option value="10" selected>Decimal (10)</option>
+     <option value="16">Hex (16)</option>
+    </select>
+    <input type="text" id="radix-input" placeholder="Enter number" oninput="radixConvert()">
+   </div>
+   <div class="result-box" id="radix-out"></div>
+  </section>
 
-    <!-- ===== 单位换算 ===== -->
-    <section class="tool-panel" id="tool-unit">
-      <h2>Unit Converter</h2>
-      <p class="tool-desc">Convert temperature, length, weight and area units.</p>
-      <div class="form-row">
-        <select id="unit-cat" onchange="unitChangeCat()">
-          <option value="temp">Temperature</option>
-          <option value="length">Length</option>
-          <option value="weight">Weight</option>
-          <option value="area">Area</option>
-        </select>
-        <input type="number" id="unit-val" value="1" oninput="unitConvert()">
-        <select id="unit-from" onchange="unitConvert()"></select>
-        <span>→</span>
-        <select id="unit-to" onchange="unitConvert()"></select>
-      </div>
-      <div class="result-box" id="unit-out"></div>
-    </section>
+  <!-- ===== 单位换算 ===== -->
+  <section class="tool-panel" id="tool-unit">
+   <h2>Unit Converter</h2>
+   <p class="tool-desc">Convert temperature, length, weight and area units.</p>
+   <div class="form-row">
+    <select id="unit-cat" onchange="unitChangeCat()">
+     <option value="temp">Temperature</option>
+     <option value="length">Length</option>
+     <option value="weight">Weight</option>
+     <option value="area">Area</option>
+    </select>
+    <input type="number" id="unit-val" value="1" oninput="unitConvert()">
+    <select id="unit-from" onchange="unitConvert()"></select>
+    <span>→</span>
+    <select id="unit-to" onchange="unitConvert()"></select>
+   </div>
+   <div class="result-box" id="unit-out"></div>
+  </section>
 
-    <!-- ===== 大小写 ===== -->
-    <section class="tool-panel" id="tool-case">
-      <h2>Case Converter</h2>
-      <p class="tool-desc">UPPERCASE, lowercase, Title Case, camelCase, snake_case.</p>
-      <textarea id="case-input" rows="5" placeholder="输入文本"></textarea>
-      <div class="btn-group">
-        <button class="btn" onclick="caseDo('upper')">UPPER</button>
-        <button class="btn" onclick="caseDo('lower')">lower</button>
-        <button class="btn" onclick="caseDo('cap')">Title</button>
-        <button class="btn" onclick="caseDo('camel')">camelCase</button>
-        <button class="btn" onclick="caseDo('snake')">snake_case</button>
-      </div>
-      <textarea id="case-output" rows="5" class="output-text" readonly placeholder="Result"></textarea>
-    </section>
+  <!-- ===== 大lower ===== -->
+  <section class="tool-panel" id="tool-case">
+   <h2>Case Converter</h2>
+   <p class="tool-desc">UPPERCASE, lowercase, Title Case, camelCase, snake_case.</p>
+   <textarea id="case-input" rows="5" placeholder="Input text"></textarea>
+   <div class="btn-group">
+    <button class="btn" onclick="caseDo('upper')">UPPER</button>
+    <button class="btn" onclick="caseDo('lower')">lower</button>
+    <button class="btn" onclick="caseDo('cap')">Title</button>
+    <button class="btn" onclick="caseDo('camel')">camelCase</button>
+    <button class="btn" onclick="caseDo('snake')">snake_case</button>
+   </div>
+   <textarea id="case-output" rows="5" class="output-text" readonly placeholder="Result"></textarea>
+  </section>
 
-    <!-- ===== 文本处理 ===== -->
-    <section class="tool-panel" id="tool-textsort">
-      <h2>Text Dedup & Sort</h2>
-      <p class="tool-desc">按行Dedup、排序（升/降/Length）、Remove Blanks、添Number Lines、Reverse。</p>
-      <textarea id="tsort-input" rows="8" placeholder="One item per line"></textarea>
-      <div class="btn-group">
-        <button class="btn" onclick="tsort('dedup')">Dedup</button>
-        <button class="btn" onclick="tsort('asc')">Sort A-Z</button>
-        <button class="btn" onclick="tsort('desc')">Sort Z-A</button>
-        <button class="btn" onclick="tsort('len')">按Length</button>
-        <button class="btn" onclick="tsort('trim')">Remove Blanks</button>
-        <button class="btn" onclick="tsort('num')">Number Lines</button>
-        <button class="btn" onclick="tsort('rev')">Reverse</button>
-      </div>
-      <textarea id="tsort-output" rows="8" class="output-text" readonly placeholder="Result"></textarea>
-    </section>
+  <!-- ===== text处理 ===== -->
+  <section class="tool-panel" id="tool-textsort">
+   <h2>Text Dedup & Sort</h2>
+   <p class="tool-desc">by lineDedup、Sort（asc/desc/Length）、Remove Blanks、addNumber Lines、Reverse。</p>
+   <textarea id="tsort-input" rows="8" placeholder="One item per line"></textarea>
+   <div class="btn-group">
+    <button class="btn" onclick="tsort('dedup')">Dedup</button>
+    <button class="btn" onclick="tsort('asc')">Sort A-Z</button>
+    <button class="btn" onclick="tsort('desc')">Sort Z-A</button>
+    <button class="btn" onclick="tsort('len')">By Length</button>
+    <button class="btn" onclick="tsort('trim')">Remove Blanks</button>
+    <button class="btn" onclick="tsort('num')">Number Lines</button>
+    <button class="btn" onclick="tsort('rev')">Reverse</button>
+   </div>
+   <textarea id="tsort-output" rows="8" class="output-text" readonly placeholder="Result"></textarea>
+  </section>
 
-    <!-- ===== CSV → JSON ===== -->
-    <section class="tool-panel" id="tool-csv">
-      <h2>CSV to JSON</h2>
-      <p class="tool-desc">First row is the header. Supports comma, tab and semicolon delimiters.</p>
-      <textarea id="csv-input" rows="8" placeholder="name,age&#10;Tom,18&#10;Jerry,22"></textarea>
-      <div class="form-row">
-        <select id="csv-sep">
-          <option value=",">Comma ,</option>
-          <option value="&#9;">Tab</option>
-          <option value=";">Semicolon ;</option>
-        </select>
-      </div>
-      <div class="btn-group">
-        <button class="btn" onclick="csvToJson()">Convert to JSON</button>
-        <button class="btn btn-outline" onclick="csvCopy()">CopyResult</button>
-      </div>
-      <pre id="csv-output" class="output"></pre>
-    </section>
+  <!-- ===== CSV → JSON ===== -->
+  <section class="tool-panel" id="tool-csv">
+   <h2>CSV to JSON</h2>
+   <p class="tool-desc">First row is the header. Supports comma, tab and semicolon delimiters.</p>
+   <textarea id="csv-input" rows="8" placeholder="name,age&#10;Tom,18&#10;Jerry,22"></textarea>
+   <div class="form-row">
+    <select id="csv-sep">
+     <option value=",">Comma ,</option>
+     <option value="&#9;">Tab</option>
+     <option value=";">Semicolon ;</option>
+    </select>
+   </div>
+   <div class="btn-group">
+    <button class="btn" onclick="csvToJson()">Convert to JSON</button>
+    <button class="btn btn-outline" onclick="csvCopy()">Copy Result</button>
+   </div>
+   <pre id="csv-output" class="output"></pre>
+  </section>
 
-    <!-- ===== UUID ===== -->
-    <section class="tool-panel" id="tool-uuid">
-      <h2>UUID Generator</h2>
-      <p class="tool-desc">Batch-generate random UUID v4 with browser crypto.</p>
-      <div class="form-row">
-        <label>Count:<input type="number" id="uuid-count" min="1" max="100" value="5"></label>
-        <label><input type="checkbox" id="uuid-upper"> Uppercase</label>
-      </div>
-      <div class="btn-group">
-        <button class="btn" onclick="uuidGen()">Generate UUIDs</button>
-        <button class="btn btn-outline" onclick="uuidCopy()">Copy</button>
-      </div>
-      <pre id="uuid-output" class="output"></pre>
-    </section>
+  <!-- ===== UUID ===== -->
+  <section class="tool-panel" id="tool-uuid">
+   <h2>UUID Generator</h2>
+   <p class="tool-desc">Batch-generate random UUID v4 with browser crypto.</p>
+   <div class="form-row">
+    <label>Count:<input type="number" id="uuid-count" min="1" max="100" value="5"></label>
+    <label><input type="checkbox" id="uuid-upper"> Uppercase</label>
+   </div>
+   <div class="btn-group">
+    <button class="btn" onclick="uuidGen()">Generate UUIDs</button>
+    <button class="btn btn-outline" onclick="uuidCopy()">Copy</button>
+   </div>
+   <pre id="uuid-output" class="output"></pre>
+  </section>
 
-    <!-- ===== JWT ===== -->
-    <section class="tool-panel" id="tool-jwt">
-      <h2>JWT Decoder</h2>
-      <p class="tool-desc">Decode a JWT header and payload (no signature verification, fully local).</p>
-      <textarea id="jwt-input" rows="4" placeholder="Paste a JWT like eyJhbGciOi..."></textarea>
-      <div class="btn-group"><button class="btn" onclick="jwtDecode()">解码</button></div>
-      <pre id="jwt-output" class="output"></pre>
-    </section>
-        <a class="home-card" href="fahrenheit-to-celsius.html"><div class="hc-icon">🌡️</div><div class="hc-title">Fahrenheit to Celsius Converter</div><div class="hc-desc">Instant °F ↔ °C conversion with K and °R</div></a>
-        <a class="home-card" href="base58-encoder-decoder.html"><div class="hc-icon">🔤</div><div class="hc-title">Base58 Encoder / Decoder</div><div class="hc-desc">Bitcoin-alphabet Base58 encode & decode</div></a>
-        <a class="home-card" href="rounding-calculator.html"><div class="hc-icon">🎯</div><div class="hc-title">Rounding Calculator</div><div class="hc-desc">Round numbers up, down or to any decimals</div></a>
-        <a class="home-card" href="mean-median-mode-calculator.html"><div class="hc-icon">📊</div><div class="hc-title">Mean, Median & Mode Calculator</div><div class="hc-desc">Full statistics from any number list</div></a>
-        <a class="home-card" href="cm-to-inches.html"><div class="hc-icon">📏</div><div class="hc-title">Cm to Inches Converter</div><div class="hc-desc">Centimeters ↔ inches with height table</div></a>
-        <a class="home-card" href="uuid-generator.html"><div class="hc-icon">🧬</div><div class="hc-title">UUID generator</div><div class="hc-desc">Generate RFC 4122 v4 & v7 UUIDs in bulk</div></a>
-        <a class="home-card" href="url-encode-decode.html"><div class="hc-icon">🔗</div><div class="hc-title">URL Encoder / Decoder</div><div class="hc-desc">Percent-encode and decode URLs & query strings</div></a>
-        <a class="home-card" href="json-to-csv-converter.html"><div class="hc-icon">📑</div><div class="hc-title">JSON to CSV Converter</div><div class="hc-desc">Flatten a JSON array into spreadsheet-ready CSV</div></a>
-        <a class="home-card" href="url-encode-decode.html"><div class="hc-icon">🔗</div><div class="hc-title">URL Encoder / Decoder</div><div class="hc-desc">Percent-encode or decode any URL, query string or form value</div></a>
-        <a class="home-card" href="html-entities.html"><div class="hc-icon">&lt;/&gt;</div><div class="hc-title">HTML Escape / Unescape</div><div class="hc-desc">Convert < > & " ' to HTML entities and back, instantly.</div></a>
-        <a class="home-card" href="sha1-hash-generator.html"><div class="hc-icon">#</div><div class="hc-title">SHA-1 Hash Generator</div><div class="hc-desc">Compute the SHA-1 digest of any text instantly, locally.</div></a>
-        <a class="home-card" href="yaml-validator.html"><div class="hc-icon">📋</div><div class="hc-title">YAML Validator</div><div class="hc-desc">Find YAML syntax errors with line numbers and preview the pa</div></a>
-  
+  <!-- ===== JWT ===== -->
+  <section class="tool-panel" id="tool-jwt">
+   <h2>JWT Decoder</h2>
+   <p class="tool-desc">Decode a JWT header and payload (no signature verification, fully local).</p>
+   <textarea id="jwt-input" rows="4" placeholder="Paste a JWT like eyJhbGciOi..."></textarea>
+   <div class="btn-group"><button class="btn" onclick="jwtDecode()">Decode</button></div>
+   <pre id="jwt-output" class="output"></pre>
+  </section>
+    <a class="home-card" href="fahrenheit-to-celsius.html"><div class="hc-icon">🌡️</div><div class="hc-title">Fahrenheit to Celsius Converter</div><div class="hc-desc">Instant °F ↔ °C conversion with K and °R</div></a>
+    <a class="home-card" href="base58-encoder-decoder.html"><div class="hc-icon">🔤</div><div class="hc-title">Base58 Encoder / Decoder</div><div class="hc-desc">Bitcoin-alphabet Base58 encode & decode</div></a>
+    <a class="home-card" href="rounding-calculator.html"><div class="hc-icon">🎯</div><div class="hc-title">Rounding Calculator</div><div class="hc-desc">Round numbers up, down or to any decimals</div></a>
+    <a class="home-card" href="mean-median-mode-calculator.html"><div class="hc-icon">📊</div><div class="hc-title">Mean, Median & Mode Calculator</div><div class="hc-desc">Full statistics from any number list</div></a>
+    <a class="home-card" href="cm-to-inches.html"><div class="hc-icon">📏</div><div class="hc-title">Cm to Inches Converter</div><div class="hc-desc">Centimeters ↔ inches with height table</div></a>
+    <a class="home-card" href="uuid-generator.html"><div class="hc-icon">🧬</div><div class="hc-title">UUID generator</div><div class="hc-desc">Generate RFC 4122 v4 & v7 UUIDs in bulk</div></a>
+    <a class="home-card" href="url-encode-decode.html"><div class="hc-icon">🔗</div><div class="hc-title">URL Encoder / Decoder</div><div class="hc-desc">Percent-encode and decode URLs & query strings</div></a>
+    <a class="home-card" href="json-to-csv-converter.html"><div class="hc-icon">📑</div><div class="hc-title">JSON to CSV Converter</div><div class="hc-desc">Flatten a JSON array into spreadsheet-ready CSV</div></a>
+    <a class="home-card" href="url-encode-decode.html"><div class="hc-icon">🔗</div><div class="hc-title">URL Encoder / Decoder</div><div class="hc-desc">Percent-encode or decode any URL, query string or form value</div></a>
+    <a class="home-card" href="html-entities.html"><div class="hc-icon">&lt;/&gt;</div><div class="hc-title">HTML Escape / Unescape</div><div class="hc-desc">Convert < > & " ' to HTML entities and back, instantly.</div></a>
+    <a class="home-card" href="sha1-hash-generator.html"><div class="hc-icon">#</div><div class="hc-title">SHA-1 Hash Generator</div><div class="hc-desc">Compute the SHA-1 digest of any text instantly, locally.</div></a>
+    <a class="home-card" href="yaml-validator.html"><div class="hc-icon">📋</div><div class="hc-title">YAML Validator</div><div class="hc-desc">Find YAML syntax errors with line numbers and preview the pa</div></a>
+ 
 
-        <a class="home-card" href="favicon-generator.html"><div class="hc-icon">🎨</div><div class="hc-title">Favicon Generator</div><div class="hc-desc">Make a favicon from text or image, download 16-512px PNG</div></a>
-        <a class="home-card" href="image-watermark.html"><div class="hc-icon">💧</div><div class="hc-title">Image Watermark</div><div class="hc-desc">Add a text watermark to photos, download as PNG</div></a>
-        <a class="home-card" href="http-status-codes.html"><div class="hc-icon">🌐</div><div class="hc-title">HTTP Status Codes</div><div class="hc-desc">Searchable reference of all 1xx-5xx codes</div></a>
-        <a class="home-card" href="json-path-evaluator.html"><div class="hc-icon">{ }</div><div class="hc-title">JSONPath Evaluator</div><div class="hc-desc">Query JSON with JSONPath expressions</div></a>
-        <a class="home-card" href="onclick-generator.html"><div class="hc-icon">&lt;/&gt;</div><div class="hc-title">Onclick Generator</div><div class="hc-desc">Build onclick JavaScript handlers</div></a>
-        <a class="home-card" href="phone-number-formatter.html"><div class="hc-icon">☎</div><div class="hc-title">Phone Number Formatter</div><div class="hc-desc">Normalize numbers to E.164</div></a>
-        <a class="home-card" href="url-slug-generator.html"><div class="hc-icon">/#</div><div class="hc-title">URL Slug Generator</div><div class="hc-desc">Title to clean SEO slug</div></a>
-        <a class="home-card" href="csv-to-json-converter.html"><div class="hc-icon">{,}</div><div class="hc-title">CSV to JSON Converter</div><div class="hc-desc">Spreadsheet to JSON array</div></a>
-        <a class="home-card" href="lorem-ipsum-generator.html"><div class="hc-icon">Li</div><div class="hc-title">Lorem Ipsum Generator</div><div class="hc-desc">Placeholder dummy text</div></a>
-        <a class="home-card" href="unicode-text-converter.html"><div class="hc-icon">U+</div><div class="hc-title">Unicode Text Converter</div><div class="hc-desc">Escape to \u, HTML & UTF-8</div></a>
-        <a class="home-card" href="html-entity-encoder.html"><div class="hc-icon">&amp;</div><div class="hc-title">HTML Entity Encoder</div><div class="hc-desc">Escape & decode HTML entities</div></a>
-        <a class="home-card" href="gitignore-generator.html"><div class="hc-icon">git</div><div class="hc-title">Gitignore Generator</div><div class="hc-desc">Create .gitignore files fast</div></a>
-        <h3 style="margin-top:24px">All tool pages</h3><p style="margin-bottom:10px"><a class="btn btn-outline" href="all-tools.html">All tools</a> · <a href="fahrenheit-to-celsius.html">Fahrenheit to Celsius</a> · <a href="base58-encoder-decoder.html">Base58 Encoder/Decoder</a> · <a href="rounding-calculator.html">Rounding Calculator</a> · <a href="mean-median-mode-calculator.html">Mean Median Mode</a> · <a href="cm-to-inches.html">Cm to Inches</a></p><p class="footer-links" style="line-height:2"><a href="json-formatter.html">JSON Formatter</a> · <a href="base64.html">Base64 encode/decode</a> · <a href="url-encode-decode.html">URL encode/decode</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="password-generator.html">Password generator</a> · <a href="timestamp-converter.html">Timestamp converter</a> · <a href="color-converter.html">Color converter</a> · <a href="markdown-editor.html">Markdown editor</a> · <a href="word-counter.html">Word counter</a> · <a href="md5-generator.html">Hash generator</a> · <a href="ip-lookup.html">IP lookup</a> · <a href="number-converter.html">Base converter</a> · <a href="unit-converter.html">Unit converter</a> · <a href="case-converter.html">Case converter</a> · <a href="text-sort.html">Text sorter</a> · <a href="csv-to-json.html">CSV to JSON</a> · <a href="uuid-generator.html">UUID generator</a> · <a href="url-encode-decode.html">URL encode/decode</a> · <a href="json-to-csv-converter.html">JSON to CSV converter</a> · <a href="uuid-generator.html">UUID generator</a> · <a href="jwt-decoder.html">JWT decoder</a> · <a href="lorem-ipsum-generator.html">Lorem ipsum</a> · <a href="cron-parser.html">Cron parser</a> · <a href="text-diff.html">Text diff</a> · <a href="html-entities.html">HTML entities</a> · <a href="slug-generator.html">Slug generator</a> · <a href="password-strength.html">Password strength</a> · <a href="image-to-base64.html">Image to Base64</a> · <a href="url-parser.html">URL parser</a> · <a href="color-picker.html">Color picker</a> · <a href="text-to-binary.html">Text to binary</a> · <a href="json-to-csv.html">JSON to CSV</a> · <a href="sha256-hash-generator.html">SHA-256 generator</a> · <a href="remove-duplicate-lines.html">Remove duplicate lines</a> · <a href="css-minifier.html">CSS minifier</a> · <a href="xml-formatter.html">XML formatter</a> · <a href="date-difference-calculator.html">Date Difference Calculator</a> · <a href="roman-numeral-converter.html">Roman Numeral Converter</a> · <a href="tip-calculator.html">Tip Calculator</a> · <a href="vat-calculator.html">VAT Calculator</a> · <a href="pace-calculator.html">Pace Calculator</a> · <a href="text-reverser.html">Text Reverser</a> · <a href="json-to-yaml.html">JSON to YAML</a> · <a href="js-minifier.html">JS Minifier</a> · <a href="gpa-calculator.html">GPA Calculator</a> · <a href="random-letter-generator.html">Random Letter</a> · <a href="binary-to-text.html">Binary to Text Converter</a> · <a href="simple-interest-calculator.html">Simple Interest Calculator</a> · <a href="sql-formatter.html">SQL Formatter</a> · <a href="word-frequency-counter.html">Word Frequency Counter</a> · <a href="quadratic-equation-solver.html">Quadratic Equation Solver</a> · <a href="hex-to-rgb.html">Hex to RGB converter</a> · <a href="subnet-calculator.html">IP Subnet Calculator</a> · <a href="reading-time-calculator.html">Reading Time Calculator</a> · <a href="markup-calculator.html">Markup Calculator</a> · <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="mortgage-calculator.html">Mortgage Calculator</a> · <a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a> · <a href="protein-intake-calculator.html">Protein Intake Calculator</a> · <a href="electricity-cost-calculator.html">Electricity Cost Calculator</a> · <a href="week-number-calculator.html">Week Number Calculator</a> · <a href="dice-roller.html">Dice Roller</a> · <a href="coin-flip.html">Coin Flip</a> · <a href="countdown-timer.html">Countdown Timer</a> · <a href="average-calculator.html">Average Calculator</a> · <a href="random-color-generator.html">Random Color Generator</a> · <a href="tally-counter.html">Tally Counter</a> · <a href="hex-to-ascii.html">Hex to ASCII Converter</a> · <a href="csv-to-tsv.html">CSV to TSV Converter</a> · <a href="word-to-number.html">Word to Number Converter</a> · <a href="decimal-to-fraction.html">Decimal to Fraction Converter</a> · <a href="data-storage-converter.html">Data Storage</a> · <a href="speed-converter.html">Speed</a> · <a href="volume-converter.html">Volume</a> · <a href="angle-converter.html">Angle</a> · <a href="download-time-calculator.html">Download Time Calculator - How Long to Download</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="totp-generator.html">TOTP Code Generator (2FA)</a> &middot; <a href="mac-address-lookup.html">MAC Address Lookup &amp; Formatter</a> &middot; <a href="color-contrast-checker.html">Color Contrast Checker (WCAG)</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="url-encode-decode.html">URL Encoder / Decoder</a> &middot; <a href="html-entities.html">HTML Escape / Unescape</a> &middot; <a href="sha1-hash-generator.html">SHA-1 Hash Generator</a> &middot; <a href="yaml-validator.html">YAML Validator</a></p>
+    <a class="home-card" href="favicon-generator.html"><div class="hc-icon">🎨</div><div class="hc-title">Favicon Generator</div><div class="hc-desc">Make a favicon from text or image, download 16-512px PNG</div></a>
+    <a class="home-card" href="image-watermark.html"><div class="hc-icon">💧</div><div class="hc-title">Image Watermark</div><div class="hc-desc">Add a text watermark to photos, download as PNG</div></a>
+    <a class="home-card" href="http-status-codes.html"><div class="hc-icon">🌐</div><div class="hc-title">HTTP Status Codes</div><div class="hc-desc">Searchable reference of all 1xx-5xx codes</div></a>
+    <a class="home-card" href="json-path-evaluator.html"><div class="hc-icon">{ }</div><div class="hc-title">JSONPath Evaluator</div><div class="hc-desc">Query JSON with JSONPath expressions</div></a>
+    <a class="home-card" href="onclick-generator.html"><div class="hc-icon">&lt;/&gt;</div><div class="hc-title">Onclick Generator</div><div class="hc-desc">Build onclick JavaScript handlers</div></a>
+    <a class="home-card" href="phone-number-formatter.html"><div class="hc-icon">☎</div><div class="hc-title">Phone Number Formatter</div><div class="hc-desc">Normalize numbers to E.164</div></a>
+    <a class="home-card" href="url-slug-generator.html"><div class="hc-icon">/#</div><div class="hc-title">URL Slug Generator</div><div class="hc-desc">Title to clean SEO slug</div></a>
+    <a class="home-card" href="csv-to-json-converter.html"><div class="hc-icon">{,}</div><div class="hc-title">CSV to JSON Converter</div><div class="hc-desc">Spreadsheet to JSON array</div></a>
+    <a class="home-card" href="lorem-ipsum-generator.html"><div class="hc-icon">Li</div><div class="hc-title">Lorem Ipsum Generator</div><div class="hc-desc">Placeholder dummy text</div></a>
+    <a class="home-card" href="unicode-text-converter.html"><div class="hc-icon">U+</div><div class="hc-title">Unicode Text Converter</div><div class="hc-desc">Escape to \u, HTML & UTF-8</div></a>
+    <a class="home-card" href="html-entity-encoder.html"><div class="hc-icon">&amp;</div><div class="hc-title">HTML Entity Encoder</div><div class="hc-desc">Escape & decode HTML entities</div></a>
+    <a class="home-card" href="gitignore-generator.html"><div class="hc-icon">git</div><div class="hc-title">Gitignore Generator</div><div class="hc-desc">Create .gitignore files fast</div></a>
+    <h3 style="margin-top:24px">All tool pages</h3><p style="margin-bottom:10px"><a class="btn btn-outline" href="all-tools.html">All tools</a> · <a href="fahrenheit-to-celsius.html">Fahrenheit to Celsius</a> · <a href="base58-encoder-decoder.html">Base58 Encoder/Decoder</a> · <a href="rounding-calculator.html">Rounding Calculator</a> · <a href="mean-median-mode-calculator.html">Mean Median Mode</a> · <a href="cm-to-inches.html">Cm to Inches</a></p><p class="footer-links" style="line-height:2"><a href="json-formatter.html">JSON Formatter</a> · <a href="base64.html">Base64 encode/decode</a> · <a href="url-encode-decode.html">URL encode/decode</a> · <a href="qr-code-generator.html">QR code generator</a> · <a href="password-generator.html">Password generator</a> · <a href="timestamp-converter.html">Timestamp converter</a> · <a href="color-converter.html">Color converter</a> · <a href="markdown-editor.html">Markdown editor</a> · <a href="word-counter.html">Word counter</a> · <a href="md5-generator.html">Hash generator</a> · <a href="ip-lookup.html">IP lookup</a> · <a href="number-converter.html">Base converter</a> · <a href="unit-converter.html">Unit converter</a> · <a href="case-converter.html">Case converter</a> · <a href="text-sort.html">Text sorter</a> · <a href="csv-to-json.html">CSV to JSON</a> · <a href="uuid-generator.html">UUID generator</a> · <a href="url-encode-decode.html">URL encode/decode</a> · <a href="json-to-csv-converter.html">JSON to CSV converter</a> · <a href="uuid-generator.html">UUID generator</a> · <a href="jwt-decoder.html">JWT decoder</a> · <a href="lorem-ipsum-generator.html">Lorem ipsum</a> · <a href="cron-parser.html">Cron parser</a> · <a href="text-diff.html">Text diff</a> · <a href="html-entities.html">HTML entities</a> · <a href="slug-generator.html">Slug generator</a> · <a href="password-strength.html">Password strength</a> · <a href="image-to-base64.html">Image to Base64</a> · <a href="url-parser.html">URL parser</a> · <a href="color-picker.html">Color picker</a> · <a href="text-to-binary.html">Text to binary</a> · <a href="json-to-csv.html">JSON to CSV</a> · <a href="sha256-hash-generator.html">SHA-256 generator</a> · <a href="remove-duplicate-lines.html">Remove duplicate lines</a> · <a href="css-minifier.html">CSS minifier</a> · <a href="xml-formatter.html">XML formatter</a> · <a href="date-difference-calculator.html">Date Difference Calculator</a> · <a href="roman-numeral-converter.html">Roman Numeral Converter</a> · <a href="tip-calculator.html">Tip Calculator</a> · <a href="vat-calculator.html">VAT Calculator</a> · <a href="pace-calculator.html">Pace Calculator</a> · <a href="text-reverser.html">Text Reverser</a> · <a href="json-to-yaml.html">JSON to YAML</a> · <a href="js-minifier.html">JS Minifier</a> · <a href="gpa-calculator.html">GPA Calculator</a> · <a href="random-letter-generator.html">Random Letter</a> · <a href="binary-to-text.html">Binary to Text Converter</a> · <a href="simple-interest-calculator.html">Simple Interest Calculator</a> · <a href="sql-formatter.html">SQL Formatter</a> · <a href="word-frequency-counter.html">Word Frequency Counter</a> · <a href="quadratic-equation-solver.html">Quadratic Equation Solver</a> · <a href="hex-to-rgb.html">Hex to RGB converter</a> · <a href="subnet-calculator.html">IP Subnet Calculator</a> · <a href="reading-time-calculator.html">Reading Time Calculator</a> · <a href="markup-calculator.html">Markup Calculator</a> · <a href="fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="mortgage-calculator.html">Mortgage Calculator</a> · <a href="calorie-deficit-calculator.html">Calorie Deficit Calculator</a> · <a href="protein-intake-calculator.html">Protein Intake Calculator</a> · <a href="electricity-cost-calculator.html">Electricity Cost Calculator</a> · <a href="week-number-calculator.html">Week Number Calculator</a> · <a href="dice-roller.html">Dice Roller</a> · <a href="coin-flip.html">Coin Flip</a> · <a href="countdown-timer.html">Countdown Timer</a> · <a href="average-calculator.html">Average Calculator</a> · <a href="random-color-generator.html">Random Color Generator</a> · <a href="tally-counter.html">Tally Counter</a> · <a href="hex-to-ascii.html">Hex to ASCII Converter</a> · <a href="csv-to-tsv.html">CSV to TSV Converter</a> · <a href="word-to-number.html">Word to Number Converter</a> · <a href="decimal-to-fraction.html">Decimal to Fraction Converter</a> · <a href="data-storage-converter.html">Data Storage</a> · <a href="speed-converter.html">Speed</a> · <a href="volume-converter.html">Volume</a> · <a href="angle-converter.html">Angle</a> · <a href="download-time-calculator.html">Download Time Calculator - How Long to Download</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="totp-generator.html">TOTP Code Generator (2FA)</a> &middot; <a href="mac-address-lookup.html">MAC Address Lookup &amp; Formatter</a> &middot; <a href="color-contrast-checker.html">Color Contrast Checker (WCAG)</a> &middot; <a href="time-zone-converter.html">Time Zone Converter</a> &middot; <a href="online-calculator.html">Online Calculator</a> &middot; <a href="remove-line-breaks.html">Remove Line Breaks</a> &middot; <a href="credit-card-validator.html">Credit Card Validator</a> &middot; <a href="ratio-calculator.html">Ratio Calculator</a> &middot; <a href="url-encode-decode.html">URL Encoder / Decoder</a> &middot; <a href="html-entities.html">HTML Escape / Unescape</a> &middot; <a href="sha1-hash-generator.html">SHA-1 Hash Generator</a> &middot; <a href="yaml-validator.html">YAML Validator</a></p>
 </main>
 
-  <!-- ===== 侧边栏广告位 ===== -->
-  <aside class="sidebar">
-    <div class="ad-sidebar" id="ad-side">
-      <div class="ad-placeholder-text">Ad slot (300x250)<br>AdSense code goes here</div>
-    </div>
-    <div class="side-card">
-      <h3>Privacy</h3>
-      <p>All tools run locally in your browser. No data is uploaded to any server.</p>
-    </div>
-    <div class="side-card">
-      <h3>All Tools</h3>
-      <ul class="side-list">
-        <li><a href="#tool-json">JSON Formatter</a></li>
-        <li><a href="#tool-base64">Base64</a></li>
-        <li><a href="#tool-url">URL Encode</a></li>
-        <li><a href="#tool-qrcode">QR Code</a></li>
-        <li><a href="#tool-password">Password Gen</a></li>
-        <li><a href="#tool-timestamp">Timestamp</a></li>
-        <li><a href="#tool-color">Colors</a></li>
-        <li><a href="#tool-markdown">Markdown</a></li>
-        <li><a href="#tool-counter">Word Count</a></li>
-        <li><a href="#tool-hash">Hash</a></li>
-        <li><a href="#tool-ip">IP Lookup</a></li>
-        <li><a href="#tool-radix">Radix</a></li>
-        <li><a href="#tool-unit">Units</a></li>
-        <li><a href="#tool-case">Case</a></li>
-        <li><a href="#tool-textsort">文本Dedup/排序</a></li>
-        <li><a href="#tool-csv">CSV→JSON</a></li>
-        <li><a href="#tool-uuid">UUID</a></li>
-        <li><a href="#tool-jwt">JWT</a></li>
-      </ul>
-    </div>
-    <!-- ===== 底部矩形广告位（第二广告位） ===== -->
-    <div class="ad-sidebar ad-rect" id="ad-side-2">
-      <div class="ad-placeholder-text">Ad slot (300x600)</div>
-    </div>
-  </aside>
+ <!-- ===== 侧边栏广告位 ===== -->
+ <aside class="sidebar">
+  <div class="ad-sidebar" id="ad-side">
+   <div class="ad-placeholder-text">Ad slot (300x250)<br>AdSense code goes here</div>
+  </div>
+  <div class="side-card">
+   <h3>Privacy</h3>
+   <p>All tools run locally in your browser. No data is uploaded to any server.</p>
+  </div>
+  <div class="side-card">
+   <h3>All Tools</h3>
+   <ul class="side-list">
+    <li><a href="#tool-json">JSON Formatter</a></li>
+    <li><a href="#tool-base64">Base64</a></li>
+    <li><a href="#tool-url">URL Encode</a></li>
+    <li><a href="#tool-qrcode">QR Code</a></li>
+    <li><a href="#tool-password">Password Gen</a></li>
+    <li><a href="#tool-timestamp">Timestamp</a></li>
+    <li><a href="#tool-color">Colors</a></li>
+    <li><a href="#tool-markdown">Markdown</a></li>
+    <li><a href="#tool-counter">Word Count</a></li>
+    <li><a href="#tool-hash">Hash</a></li>
+    <li><a href="#tool-ip">IP Lookup</a></li>
+    <li><a href="#tool-radix">Radix</a></li>
+    <li><a href="#tool-unit">Units</a></li>
+    <li><a href="#tool-case">Case</a></li>
+    <li><a href="#tool-textsort">textDedup/Sort</a></li>
+    <li><a href="#tool-csv">CSV→JSON</a></li>
+    <li><a href="#tool-uuid">UUID</a></li>
+    <li><a href="#tool-jwt">JWT</a></li>
+   </ul>
+  </div>
+  <!-- ===== 底部矩形广告位（第二广告位） ===== -->
+  <div class="ad-sidebar ad-rect" id="ad-side-2">
+   <div class="ad-placeholder-text">Ad slot (300x600)</div>
+  </div>
+ </aside>
 </div>
 
 <footer class="site-footer">
-  <div class="container">
-    <p>© 2025 ToolBox · Runs 100% client-side · No data uploaded</p>
-    <p class="footer-links"><a href="#tool-json">JSON</a> · <a href="#tool-base64">Base64</a> · <a href="#tool-qrcode">二维码</a> · <a href="#tool-password">密码</a></p>
-  </div>
+ <div class="container">
+  <p>© 2025 ToolBox · Runs 100% client-side · No data uploaded</p>
+  <p class="footer-links"><a href="#tool-json">JSON</a> · <a href="#tool-base64">Base64</a> · <a href="#tool-qrcode">QR Code</a> · <a href="#tool-password">Password</a></p>
+ </div>
 </footer>
 
 <!-- ===== 底部广告位 ===== -->
 <div class="ad-banner" id="ad-bottom">
-  <div class="ad-placeholder-text">Ad slot (responsive banner) — AdSense code goes here</div>
+ <div class="ad-placeholder-text">Ad slot (responsive banner) — AdSense code goes here</div>
 </div>
 
 <script src="app.js"></script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

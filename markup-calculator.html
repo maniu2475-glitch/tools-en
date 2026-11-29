@@ -22,14 +22,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Markup Calculator</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Markup Calculator</h1>
 <div class="grid-2">
 <div><h3>Input</h3>
 <label>Cost<br><input type="number" id="mk-cost" value="80" step="any" oninput="mkCalc()"></label>
@@ -39,11 +39,11 @@
 <div><h3>Result</h3>
 <div class="result-box" id="mk-out"></div></div>
 </div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">Markup and margin describe the same profit from two different angles, and confusing them is one of the most common mistakes in small-business pricing. Markup is profit expressed as a percentage of cost: buy for $80 and sell for $100 and the markup is 25%. Margin is profit as a percentage of the selling price — in that same example, $20 on $100, so the margin is only 20%. That means a 25% markup is a 20% margin, a 100% markup is a 50% margin, and so on. This calculator accepts any two of cost, selling price, markup or margin and fills in the rest instantly, so you can move between wholesale cost sheets, retail price tags and financial statements without doing the algebra by hand. Everything is computed in your browser.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">Markup and margin describe the same profit from two different angles, and confusing them is one of the most common mistakes in small-business pricing. Markup is profit expressed as a percentage of cost: buy for $80 and sell for $100 and the markup is 25%. Margin is profit as a percentage of the selling price — in that same example, $20 on $100, so the margin is only 20%. That means a 25% markup is a 20% margin, a 100% markup is a 50% margin, and so on. This calculator accepts any two of cost, selling price, markup or margin and fills in the rest instantly, so you can move between wholesale cost sheets, retail price tags and financial statements without doing the algebra by hand. Everything is computed in your browser.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
 <a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
@@ -54,40 +54,40 @@
 <a class="btn btn-outline" href="number-converter.html">Base converter</a>
 <a class="btn btn-outline" href="unit-converter.html">Unit converter</a>
 <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
-      </div>
-      <hr>
-      <p><a href="index.html">← Back to all tools</a></p>
-  </section>
+   </div>
+   <hr>
+   <p><a href="index.html">← Back to all tools</a></p>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>Online Toolbox — free browser-side tools. Your data never leaves your device.</p></div></footer>
 <script>
 function mkCalc(){
-  const c=parseFloat(document.getElementById('mk-cost').value);
-  const pEl=document.getElementById('mk-price');
-  const m=parseFloat(document.getElementById('mk-markup').value);
-  let p=parseFloat(pEl.value);
-  if(isNaN(c)){document.getElementById('mk-out').textContent='Enter a cost.';return;}
-  if(isNaN(p)&&isFinite(m))p=c*(1+m/100);
-  if(!isFinite(p)){document.getElementById('mk-out').textContent='Enter a price or markup %.';return;}
-  pEl.value=p;
-  const profit=p-c, markup=(profit/c)*100, margin=(profit/p)*100;
-  document.getElementById('mk-out').innerHTML='Selling price: <b>'+p.toFixed(2)+'</b><br>Profit per unit: <b>'+profit.toFixed(2)+'</b><br>Markup on cost: <b>'+markup.toFixed(2)+'%</b><br>Profit margin: <b>'+margin.toFixed(2)+'%</b>';
+ const c=parseFloat(document.getElementById('mk-cost').value);
+ const pEl=document.getElementById('mk-price');
+ const m=parseFloat(document.getElementById('mk-markup').value);
+ let p=parseFloat(pEl.value);
+ if(isNaN(c)){document.getElementById('mk-out').textContent='Enter a cost.';return;}
+ if(isNaN(p)&&isFinite(m))p=c*(1+m/100);
+ if(!isFinite(p)){document.getElementById('mk-out').textContent='Enter a price or markup %.';return;}
+ pEl.value=p;
+ const profit=p-c, markup=(profit/c)*100, margin=(profit/p)*100;
+ document.getElementById('mk-out').innerHTML='Selling price: <b>'+p.toFixed(2)+'</b><br>Profit per unit: <b>'+profit.toFixed(2)+'</b><br>Markup on cost: <b>'+markup.toFixed(2)+'%</b><br>Profit margin: <b>'+margin.toFixed(2)+'%</b>';
 }
 mkCalc();
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>

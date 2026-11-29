@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Fraction Calculator</h1>
 <p class="lead">Add, subtract, multiply or divide two fractions (or mixed numbers) and get the answer simplified to lowest terms, with the decimal equivalent.</p>
 <div class="grid-2">
@@ -65,7 +65,7 @@
 <details><summary><strong>Can I use mixed numbers like 2 1/2?</strong></summary><p>Convert to an improper fraction first (2 1/2 = 5/2), then enter 5 and 2. The result box also shows the mixed-number form when the fraction is improper.</p></details>
 <details><summary><strong>What about division by zero?</strong></summary><p>The tool warns you if any denominator or the divisor fraction is zero, since those fractions are undefined.</p></details>
 </div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -74,35 +74,35 @@
 function fcGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;}
 function fcRead(n,d){const num=parseInt(document.getElementById(n).value,10);const den=parseInt(document.getElementById(d).value,10);return {num,den:isNaN(den)?1:den};}
 function fcOp(op){
-  const a=fcRead('fa-num','fa-den'), b=fcRead('fb-num','fb-den'), out=document.getElementById('fc-out');
-  if(isNaN(a.num)||isNaN(b.num)){out.textContent='Please enter numerators for both fractions.';return;}
-  if(a.den===0||b.den===0){out.textContent='Denominators cannot be zero.';return;}
-  let num,den;
-  if(op==='+'){num=a.num*b.den+b.num*a.den;den=a.den*b.den;}
-  else if(op==='-'){num=a.num*b.den-b.num*a.den;den=a.den*b.den;}
-  else if(op==='*'){num=a.num*b.num;den=a.den*b.den;}
-  else{if(b.num===0){out.textContent='Cannot divide by the fraction 0.';return;}num=a.num*b.den;den=a.den*b.num;}
-  const g=fcGcd(num,den); num/=g; den/=g;
-  if(den<0){num=-num;den=-den;}
-  let s='<strong>'+num+'/'+den+'</strong>';
-  if(Math.abs(num)>den){const w=Math.trunc(num/den); s+=' &nbsp;(= '+w+' '+Math.abs(num%den)+'/'+den+')';}
-  s+='<br><strong>Decimal:</strong> '+(num/den).toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
-  out.innerHTML=s;
+ const a=fcRead('fa-num','fa-den'), b=fcRead('fb-num','fb-den'), out=document.getElementById('fc-out');
+ if(isNaN(a.num)||isNaN(b.num)){out.textContent='Please enter numerators for both fractions.';return;}
+ if(a.den===0||b.den===0){out.textContent='Denominators cannot be zero.';return;}
+ let num,den;
+ if(op==='+'){num=a.num*b.den+b.num*a.den;den=a.den*b.den;}
+ else if(op==='-'){num=a.num*b.den-b.num*a.den;den=a.den*b.den;}
+ else if(op==='*'){num=a.num*b.num;den=a.den*b.den;}
+ else{if(b.num===0){out.textContent='Cannot divide by the fraction 0.';return;}num=a.num*b.den;den=a.den*b.num;}
+ const g=fcGcd(num,den); num/=g; den/=g;
+ if(den<0){num=-num;den=-den;}
+ let s='<strong>'+num+'/'+den+'</strong>';
+ if(Math.abs(num)>den){const w=Math.trunc(num/den); s+=' &nbsp;(= '+w+' '+Math.abs(num%den)+'/'+den+')';}
+ s+='<br><strong>Decimal:</strong> '+(num/den).toFixed(6).replace(/0+$/,'').replace(/\.$/,'');
+ out.innerHTML=s;
 }
 </script>
 <!-- OUTBOUND-BEGIN -->
 <section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
-  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
-    <p style="margin:0 0 10px;color:#4b5563;">
-      Every tool here runs entirely in your browser — your text, files and
-      numbers stay on your device. Browse the
-      <a href="all-tools.html">full tool directory</a> to find the rest.
-    </p>
-    <p style="margin:0;color:#6b7280;font-size:13px;">
-      No account. No upload. No tracking pixels.
-    </p>
-  </div>
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
 </section>
 <!-- OUTBOUND-END -->
 </body>
