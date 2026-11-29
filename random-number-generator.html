@@ -51,5 +51,20 @@ function rnd(min,max){var a=Math.ceil(min),b=Math.floor(max);var range=b-a+1;if(
 function rn(){var min=+document.getElementById('rn-min').value,max=+document.getElementById('rn-max').value,n=+document.getElementById('rn-n').value,u=document.getElementById('rn-u').checked;var out=document.getElementById('rn-out');if(isNaN(min)||isNaN(max)||isNaN(n)||n<1||min>max){out.textContent='Invalid input';return;}var res=[];if(u){if(max-min+1<n){out.textContent='Range too small for '+n+' unique numbers';return;}var seen={};while(res.length<n){var x=rnd(min,max);if(!seen[x]){seen[x]=1;res.push(x);}}}else{for(var i=0;i<n;i++)res.push(rnd(min,max));}out.textContent=res.join(', ');}
 document.addEventListener('DOMContentLoaded',rn);
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+  <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+    <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+    <p style="margin:0 0 10px;color:#4b5563;">
+      Every tool here runs entirely in your browser — your text, files and
+      numbers stay on your device. Browse the
+      <a href="all-tools.html">full tool directory</a> to find the rest.
+    </p>
+    <p style="margin:0;color:#6b7280;font-size:13px;">
+      No account. No upload. No tracking pixels.
+    </p>
+  </div>
+</section>
+<!-- OUTBOUND-END -->
 </body>
 </html>
