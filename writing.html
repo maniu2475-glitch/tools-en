@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writing - Technical Articles on Browser-Side Data Processing</title>
+<meta name="description" content="Technical writing samples: streaming CSV parsing, the quote-boundary bug that silently corrupts data, and large-file handling in the browser.">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/writing.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Writing - Technical Articles">
+<meta property="og:description" content="Technical writing samples on streaming parsers and browser-side data processing.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Writing", "url": "https://maniu2475-glitch.github.io/tools-en/writing.html", "description": "Technical writing samples on streaming parsers and browser-side data processing.", "isPartOf": {"@type": "WebSite", "name": "Online Toolbox", "url": "https://maniu2475-glitch.github.io/tools-en/"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#tool-json" data-tool="json">JSON</a>
+      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+      <a href="index.html#tool-url" data-tool="url">URL</a>
+      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+      <a href="index.html#tool-password" data-tool="password">Password</a>
+      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+      <a href="index.html#tool-color" data-tool="color">Color</a>
+      <a href="index.html#tool-markdown" data-tool="markdown">Markdown</a>
+      <a href="index.html#tool-counter" data-tool="counter">Word Count</a>
+      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+      <a href="index.html#tool-radix" data-tool="radix">Radix</a>
+      <a href="index.html#tool-unit" data-tool="unit">Units</a>
+      <a href="index.html#tool-case" data-tool="case">Case</a>
+      <a href="index.html#tool-textsort" data-tool="textsort">Text Tools</a>
+      <a href="index.html#tool-csv" data-tool="csv">CSV to JSON</a>
+      <a href="index.html#tool-uuid" data-tool="uuid">UUID</a>
+      <a href="index.html#tool-jwt" data-tool="jwt">JWT Decode</a>
+    </nav>
+  </div>
+</header>
+<main class="content" id="content">
+  <article class="guide">
+
+    <h1>Writing</h1>
+    <p class="guide-lead">Technical articles about problems I hit while building the tools on this site. Each one is written from measurements rather than general knowledge, and each ships with a script that reproduces its numbers.</p>
+
+    <h2>Articles</h2>
+
+    <h3><a href="writing-streaming-csv-quote-boundary.html">Why your streaming CSV parser silently corrupts data</a></h3>
+    <p>A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly — no exception, valid-looking JSON, wrong values. This article shows the failure at every chunk size from 1 to 20 bytes, explains the second boolean flag that most implementations are missing, and gives the test harness that catches the whole class of bugs.</p>
+    <p class="guide-src">Covers: RFC 4180 quoted fields, <code>quotePending</code> state, <code>\r\n</code> split across chunks, UTF-8 BOM, unterminated quotes. Reproducible with one dependency-free Node script.</p>
+
+    <h2>What these are not</h2>
+    <p>None of these are rewritten documentation or summaries of other people's blog posts. Every one starts from something that broke in code I wrote, and the numbers in the text are printed by a script included alongside it. Where a measurement has a limitation, the text says so instead of rounding it into a nicer claim.</p>
+
+    <h2>Related</h2>
+    <p>The tools these articles describe are on this site: the <a href="large-csv-to-json.html">large CSV to JSON converter</a> and the <a href="large-json-validator.html">large JSON validator</a>. For a user-facing explanation of why big files break editors in the first place, see <a href="guide-large-json-files.html">how to open a large JSON file</a>.</p>
+
+    <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="about.html">About</a>
+      <a class="btn btn-outline" href="all-tools.html">All tools</a>
+      <a class="btn btn-outline" href="guide-large-json-files.html">Large JSON guide</a>
+    </div>
+
+  </article>
+</main>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
+</body>
+</html>
