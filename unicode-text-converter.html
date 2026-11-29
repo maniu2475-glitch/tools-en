@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unicode Text Converter - Escape \u, HTML and UTF-8 Bytes</title>
-<meta name="description" content="Convert text to JavaScript \u escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.">
+<meta name="description" content="Convert text to JavaScript Unicode escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.">
 <meta name="keywords" content="unicode converter, unicode escape, \u escape, utf-8 bytes, percent encode unicode, unicode to text, decode unicode">
 <meta name="author" content="ToolBox">
 <meta name="robots" content="index,follow">
@@ -15,17 +15,17 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Unicode Text Converter - Escape \u, HTML and UTF-8 Bytes">
-<meta property="og:description" content="Convert text to JavaScript \u escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.">
+<meta property="og:description" content="Convert text to JavaScript Unicode escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unicode Text Converter", "url": "https://maniu2475-glitch.github.io/tools-en/unicode-text-converter.html", "description": "Convert text to JavaScript \u escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unicode Text Converter", "url": "https://maniu2475-glitch.github.io/tools-en/unicode-text-converter.html", "description": "Convert text to JavaScript Unicode escapes, HTML numeric entities, percent-encoded UTF-8 or raw hex bytes, and decode any of them back to plain Unicode text - free and offline.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
 </head>
 <body>
 <header><a href="index.html">&larr; All Tools</a> <span class="brand">ToolBox</span></header>
 <main>
 <h1>Unicode Text Converter</h1>
-<p class="lead">See exactly how your text is represented as JavaScript \u escapes, HTML entities, percent-encoded UTF-8 or raw bytes - and convert back with one click.</p>
+<p class="lead">See exactly how your text is represented as JavaScript Unicode escapes, HTML entities, percent-encoded UTF-8 or raw bytes - and convert back with one click.</p>
 <div class="row"><label>Output format</label><select id="fmt" onchange="run()"><option value="js" selected>JavaScript \uXXXX</option><option value="html">HTML &amp;#NNNN;</option><option value="pct">Percent-encoded UTF-8</option><option value="hex">UTF-8 hex bytes</option><option value="uplus">Unicode U+XXXX names</option></select></div>
 <label>Input</label>
 <textarea id="inp" rows="6" oninput="run()" spellcheck="false">Café — Hello World 🚀</textarea>
@@ -63,7 +63,7 @@ function uplus(s){var a=[];for(var c of s){var k=c.codePointAt(0).toString(16).t
 function run(){var f=document.getElementById('fmt').value,i=document.getElementById('inp').value,o='';if(f==='js')o=js(i);else if(f==='html')o=html(i);else if(f==='pct')o=pct(i);else if(f==='hex')o=hex(i);else o=uplus(i);document.getElementById('out').value=o;document.getElementById('msg').textContent='Input '+[...i].length+' code points, output '+o.length+' chars.';}
 function decMode(){document.getElementById('din').value=document.getElementById('out').value;decr();}
 function decr(){var s=document.getElementById('din').value,t=s,how=[];
- if(/\\u[0-9a-fA-F]{4}/.test(t)){t=t.replace(/\\u([0-9a-fA-F]{4})/g,function(m,h){return String.fromCharCode(parseInt(h,16));});how.push('\\u escapes');}
+ if(/\\u[0-9a-fA-F]{4}/.test(t)){t=t.replace(/\\u([0-9a-fA-F]{4})/g,function(m,h){return String.fromCharCode(parseInt(h,16));});how.push('Unicode escapes');}
  if(/&#x?[0-9a-fA-F]+;/.test(t)){t=t.replace(/&#(x?)([0-9a-fA-F]+);/g,function(m,x,h){var n=x?parseInt(h,16):parseInt(h,10);return n>0&&n<=1114111?String.fromCodePoint(n):m;});how.push('HTML entities');}
  if(/%[0-9A-Fa-f]{2}/.test(t)){try{t=decodeURIComponent(t);how.push('percent-encoding');}catch(e){}}
  if(/^(\s*[0-9a-fA-F]{2}\s*)+$/.test(t.trim())){try{var by=t.trim().split(/\s+/).map(function(h){return parseInt(h,16);});t=new TextDecoder().decode(new Uint8Array(by));how.push('UTF-8 bytes');}catch(e){}}
