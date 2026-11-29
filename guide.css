@@ -1,0 +1,122 @@
+/* 指南页样式：长文可读性优先，不引入新设计语言 */
+
+.guide {
+  background: var(--card, #fff);
+  border-radius: var(--radius, 12px);
+  padding: 28px 30px 36px;
+  box-shadow: var(--shadow, 0 2px 12px rgba(20, 30, 60, .06));
+  margin-bottom: 24px;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.guide h1 {
+  font-size: 28px;
+  line-height: 1.32;
+  margin-bottom: 14px;
+  letter-spacing: -.2px;
+}
+
+.guide-lead {
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: var(--text-light, #4a5568);
+  margin-bottom: 26px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eef1f8;
+}
+
+.guide h2 {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 34px 0 12px;
+  letter-spacing: -.1px;
+}
+
+.guide h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 24px 0 8px;
+  color: var(--text, #1d2433);
+}
+
+.guide p {
+  font-size: 15.5px;
+  line-height: 1.82;
+  margin-bottom: 14px;
+  color: #333c4e;
+}
+
+.guide ul,
+.guide ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.guide li {
+  font-size: 15.5px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+  color: #333c4e;
+}
+
+.guide code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: #f1f4fb;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  color: #2f3d5c;
+}
+
+.guide pre {
+  background: #1e2534;
+  color: #e6ebf5;
+  padding: 14px 16px;
+  border-radius: 9px;
+  overflow-x: auto;
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.guide pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.guide a {
+  color: var(--primary, #4f6ef7);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(79, 110, 247, .3);
+}
+
+.guide a:hover {
+  border-bottom-color: var(--primary, #4f6ef7);
+}
+
+.guide strong {
+  font-weight: 650;
+  color: var(--text, #1d2433);
+}
+
+@media (max-width: 640px) {
+  .guide { padding: 20px 16px 26px; }
+  .guide h1 { font-size: 23px; }
+  .guide-lead { font-size: 15.5px; }
+  .guide h2 { font-size: 19px; }
+  .guide p, .guide li { font-size: 15px; }
+}
+
+.guide-src {
+  font-size: 13px !important;
+  color: #7a8599 !important;
+  line-height: 1.7 !important;
+  margin: -4px 0 20px !important;
+  padding-left: 10px;
+  border-left: 2px solid #e2e8f4;
+}
+.guide-src a { color: #6b7a99; }
