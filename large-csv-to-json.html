@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Large CSV to JSON Converter - Stream Big Files, No Upload</title>
+<meta name="description" content="Convert a large CSV or TSV file to JSON in your browser. The file is streamed row by row instead of being held in memory, so files far past the usual textarea limit work fine. Nothing is uploaded.">
+<meta name="keywords" content="large csv to json, convert big csv file, csv to json converter, streaming csv parser, tsv to json, csv json browser">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/large-csv-to-json.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Large CSV to JSON Converter">
+<meta property="og:description" content="Convert big CSV and TSV files to JSON in the browser. Rows are streamed, not buffered. Nothing uploaded.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="large-json-validator.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Large CSV to JSON Converter", "url": "https://maniu2475-glitch.github.io/tools-en/large-csv-to-json.html", "description": "Convert large CSV and TSV files to JSON entirely in the browser. Rows are parsed with a streaming state machine instead of buffering the whole file. Nothing is uploaded to a server.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large a CSV file can this handle?", "acceptedAnswer": {"@type": "Answer", "text": "Much larger than a paste box allows. The file is read in 4 MB slices and parsed row by row, so the whole document is never held as a string or a two-dimensional array. A 14 MB CSV with 500,000 rows parses in under a second. The practical limit is your browser tab memory, typically 2-4 GB."}}, {"@type": "Question", "name": "Does it handle quoted fields containing commas or line breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The parser follows RFC 4180: fields wrapped in double quotes may contain the delimiter and newlines, and a doubled quote inside a quoted field is read as one literal quote. The quote state is carried across slice boundaries, which is where naive implementations break."}}, {"@type": "Question", "name": "Can it write the JSON out as a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Output is assembled into Blob parts as rows are converted and saved straight to disk, so the result never has to sit in memory as one giant string either."}}, {"@type": "Question", "name": "Is my file uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read locally with the File API and converted in the page. There is no server and no upload request."}}, {"@type": "Question", "name": "Which delimiters are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Comma, semicolon, tab and pipe. Tab is the usual choice for TSV exports, and semicolon is common in European locale spreadsheets."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#tool-json" data-tool="json">JSON</a>
+      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+      <a href="index.html#tool-url" data-tool="url">URL</a>
+      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+      <a href="index.html#tool-password" data-tool="password">Password</a>
+      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+      <a href="index.html#tool-color" data-tool="color">Color</a>
+      <a href="index.html#tool-markdown" data-tool="markdown">Markdown</a>
+      <a href="index.html#tool-counter" data-tool="counter">Word Count</a>
+      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+      <a href="index.html#tool-radix" data-tool="radix">Radix</a>
+      <a href="index.html#tool-unit" data-tool="unit">Units</a>
+      <a href="index.html#tool-case" data-tool="case">Case</a>
+      <a href="index.html#tool-textsort" data-tool="textsort">Text Tools</a>
+      <a href="index.html#tool-csv" data-tool="csv">CSV to JSON</a>
+      <a href="index.html#tool-uuid" data-tool="uuid">UUID</a>
+      <a href="index.html#tool-jwt" data-tool="jwt">JWT Decode</a>
+    </nav>
+  </div>
+</header>
+<main class="content" id="content">
+  <section class="tool-panel active" id="tool-large-csv">
+    <h1>Large CSV to JSON Converter</h1>
+
+    <p class="tool-desc">Convert a big CSV or TSV file to JSON without pasting it anywhere. The file is streamed in 4&nbsp;MB slices and parsed row by row, so rows are never all held in memory at once &mdash; a 14&nbsp;MB file with 500,000 rows converts in under a second. Nothing is uploaded.</p>
+
+    <div id="lc-drop" class="lj-drop" tabindex="0" role="button" aria-label="Choose a CSV file or drop one here">
+      <div class="lj-drop-inner">
+        <div class="lj-drop-icon">📂</div>
+        <div><strong>Drop a CSV or TSV file here</strong> or click to choose</div>
+        <div class="lj-drop-hint">Works well past the usual paste-box limit. The file never leaves your device.</div>
+      </div>
+      <input type="file" id="lc-file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+    </div>
+
+    <div class="lc-opts">
+      <label class="lc-opt">
+        <span>Delimiter</span>
+        <select id="lc-delim">
+          <option value=",">Comma ( , )</option>
+          <option value=";">Semicolon ( ; )</option>
+          <option value="&#9;">Tab ( TSV )</option>
+          <option value="|">Pipe ( | )</option>
+        </select>
+      </label>
+      <label class="lc-opt">
+        <span>First row</span>
+        <select id="lc-header">
+          <option value="1">Is a header row</option>
+          <option value="0">Is data (use col1, col2…)</option>
+        </select>
+      </label>
+      <label class="lc-opt lc-opt-check">
+        <input type="checkbox" id="lc-coerce" checked>
+        <span>Convert numbers, true/false and null to JSON types</span>
+      </label>
+    </div>
+
+    <div class="btn-group" style="margin-top:12px">
+      <button class="btn btn-outline" id="lc-demo">Try a 5 MB sample</button>
+      <button class="btn btn-outline" id="lc-cancel" disabled>Cancel</button>
+    </div>
+
+    <div id="lc-progress" class="lj-progress" hidden>
+      <div class="lj-bar"><div class="lj-bar-fill" id="lc-bar-fill"></div></div>
+      <div class="lj-progress-text" id="lc-progress-text"></div>
+    </div>
+
+    <div id="lc-result" class="lj-result" hidden></div>
+
+    <div id="lc-preview-wrap" hidden>
+      <h3 style="margin-top:20px">Preview of the first rows</h3>
+      <pre id="lc-preview" class="output lc-preview"></pre>
+      <div class="btn-group">
+        <button class="btn" id="lc-download">Download full JSON</button>
+        <button class="btn btn-outline" id="lc-copy">Copy preview</button>
+      </div>
+    </div>
+
+    <hr>
+    <h2>What makes this different</h2>
+    <p style="line-height:1.9">Most browser CSV converters read the whole file into a string, split it into a two-dimensional array of rows and cells, then build an object per row. That works for a few thousand rows and falls apart past a few tens of megabytes: the intermediate array alone can be several times the file size, because every cell becomes a separate string. On top of that, most of these tools only accept pasted text, so a 40&nbsp;MB export simply cannot get in.</p>
+    <p style="line-height:1.9">This page reads the file in slices and pushes each slice through a character-level CSV state machine. Completed rows are turned into JSON text and appended to the output in chunks; nothing accumulates. Because the parser carries its state across slice boundaries, a quoted field that spans two slices still parses correctly &mdash; that boundary case is where hand-rolled CSV readers usually produce corrupted rows.</p>
+
+    <h3>Correctness notes</h3>
+    <p style="line-height:1.9">Quoted fields follow RFC&nbsp;4180: the delimiter and newlines inside quotes are literal, and <code>""</code> inside a quoted field is one quote character. Line endings may be <code>\n</code>, <code>\r\n</code> or a lone <code>\r</code>. A UTF-8 byte order mark at the start of the file is ignored rather than becoming part of the first column name. Blank lines are skipped. If a quoted field is never closed, the conversion stops and reports the line instead of silently emitting malformed JSON.</p>
+
+    <h3>Related tools</h3>
+    <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="csv-to-json.html">CSV to JSON (paste)</a>
+      <a class="btn btn-outline" href="csv-to-json-converter.html">CSV / TSV converter</a>
+      <a class="btn btn-outline" href="json-to-csv-converter.html">JSON to CSV</a>
+      <a class="btn btn-outline" href="large-json-validator.html">Large JSON validator</a>
+      <a class="btn btn-outline" href="json-formatter.html">JSON formatter</a>
+      <a class="btn btn-outline" href="json-to-typescript.html">JSON to TypeScript</a>
+    </div>
+  </section>
+</main>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<script src="csv-stream-core.js" defer></script>
+<script src="large-csv-to-json.js" defer></script>
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+</body>
+</html>

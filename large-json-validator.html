@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Large JSON Validator - Check Huge JSON Files Without Uploading</title>
-<meta name="description" content="Validate and inspect JSON files of any size, entirely in your browser. Streams the file instead of loading it into memory - a 34 MB file validates in about 2 seconds using under 1 MB of RAM. Nothing is uploaded.">
+<title>Large JSON Validator - Stream Big Files in Your Browser</title>
+<meta name="description" content="Validate and inspect large JSON files entirely in your browser. The file is streamed in 4 MB slices instead of being loaded into memory, so a 34 MB file validates in about 2 seconds using under 1 MB of RAM. Practical ceiling is your browser tab memory, typically 2-4 GB. Nothing is uploaded.">
 <meta name="keywords" content="large json validator, check big json file, json syntax checker, validate json online, streaming json parser, json file size limit">
 <meta name="author" content="ToolBox">
 <meta name="robots" content="index,follow">
@@ -15,13 +15,13 @@
 <!-- Open Graph / SEO -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Large JSON Validator">
-<meta property="og:description" content="Validate JSON files of any size in your browser. Streams instead of parsing into memory. Nothing uploaded.">
+<meta property="og:description" content="Validate large JSON files in your browser. Streams in 4 MB slices instead of parsing into memory. Nothing uploaded.">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="large-json-validator.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Large JSON Validator", "url": "https://maniu2475-glitch.github.io/tools-en/large-json-validator.html", "description": "Validate and inspect JSON files of any size entirely in the browser using a streaming parser. Nothing is uploaded to a server.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large a JSON file can this handle?", "acceptedAnswer": {"@type": "Answer", "text": "There is no hard limit imposed by the page. The file is streamed in 4 MB slices and fed to a streaming parser, so memory use stays flat instead of growing with file size. A 34 MB file with 500,000 objects validates in about 2 seconds using under 1 MB of additional memory. Multi-hundred-megabyte files work the same way, limited only by your disk and patience."}}, {"@type": "Question", "name": "Why does this work when JSON.parse freezes my browser?", "acceptedAnswer": {"@type": "Answer", "text": "JSON.parse builds a complete object tree in memory, which for a 100 MB file can require roughly 10 times that in RAM and will lock up the main thread. This page never builds the tree. It feeds characters into a streaming state machine that only tracks nesting depth and counters, so memory stays constant regardless of file size."}}, {"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read by your browser with the File API and processed locally. There is no server component, no upload endpoint and no network request carrying your data."}}, {"@type": "Question", "name": "Does it tell me where the error is?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a syntax error the page reports the line number and the error description from the streaming parser, so you can locate the problem in a large file without opening it in an editor."}}, {"@type": "Question", "name": "Can it format the file too?", "acceptedAnswer": {"@type": "Answer", "text": "This page focuses on validation and inspection, not reformatting. Pretty-printing a very large file requires buffering the output, which defeats the point of streaming. For files that fit comfortably in memory, use the JSON Formatter."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Large JSON Validator", "url": "https://maniu2475-glitch.github.io/tools-en/large-json-validator.html", "description": "Validate and inspect large JSON files entirely in the browser using a streaming parser. Nothing is uploaded to a server.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large a JSON file can this handle?", "acceptedAnswer": {"@type": "Answer", "text": "The page itself imposes no size limit. Files are read in 4 MB slices and passed to a streaming parser, so memory use stays flat rather than growing with file size: a 34 MB file with 500,000 objects validates in about 2 seconds using under 1 MB of extra memory. The real ceiling is your browser tab memory, which is typically 2-4 GB per tab. In practice files of several hundred megabytes are comfortable."}}, {"@type": "Question", "name": "Why does this work when JSON.parse freezes my browser?", "acceptedAnswer": {"@type": "Answer", "text": "JSON.parse builds a complete object tree in memory, which for a 100 MB file can require roughly 10 times that in RAM and will lock up the main thread. This page never builds the tree. It feeds characters into a streaming state machine that only tracks nesting depth and counters, so memory stays constant regardless of file size."}}, {"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read by your browser with the File API and processed locally. There is no server component, no upload endpoint and no network request carrying your data."}}, {"@type": "Question", "name": "Does it tell me where the error is?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a syntax error the page reports the line number and the error description from the streaming parser, so you can locate the problem in a large file without opening it in an editor."}}, {"@type": "Question", "name": "Can it format the file too?", "acceptedAnswer": {"@type": "Answer", "text": "This page focuses on validation and inspection, not reformatting. Pretty-printing a very large file requires buffering the output, which defeats the point of streaming. For files that fit comfortably in memory, use the JSON Formatter."}}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -54,13 +54,13 @@
   <section class="tool-panel active" id="tool-large-json">
     <h1>Large JSON Validator</h1>
 
-    <p class="tool-desc">Check a JSON file of any size without uploading it. The file is streamed in 4&nbsp;MB slices into a streaming parser, so memory stays flat instead of growing with the file &mdash; a 34&nbsp;MB file with 500,000 objects validates in about 2 seconds using under 1&nbsp;MB of extra RAM.</p>
+    <p class="tool-desc">Check a large JSON file without uploading it. The file is streamed in 4&nbsp;MB slices into a streaming parser, so memory stays flat instead of growing with the file &mdash; a 34&nbsp;MB file with 500,000 objects validates in about 2 seconds using under 1&nbsp;MB of extra RAM.</p>
 
     <div id="lj-drop" class="lj-drop" tabindex="0" role="button" aria-label="Choose a JSON file or drop one here">
       <div class="lj-drop-inner">
         <div class="lj-drop-icon">📂</div>
         <div><strong>Drop a JSON file here</strong> or click to choose</div>
-        <div class="lj-drop-hint">Any size. The file never leaves your device.</div>
+        <div class="lj-drop-hint">Works past the usual 1-10 MB textarea limit. The file never leaves your device.</div>
       </div>
       <input type="file" id="lj-file" accept=".json,application/json,text/plain" hidden>
     </div>
@@ -87,6 +87,7 @@
 
     <h3>Related tools</h3>
     <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
       <a class="btn btn-outline" href="json-formatter.html">JSON formatter</a>
       <a class="btn btn-outline" href="json-path-evaluator.html">JSONPath evaluator</a>
       <a class="btn btn-outline" href="json-to-csv-converter.html">JSON to CSV</a>
