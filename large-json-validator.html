@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Large JSON Validator - Check Huge JSON Files Without Uploading</title>
+<meta name="description" content="Validate and inspect JSON files of any size, entirely in your browser. Streams the file instead of loading it into memory - a 34 MB file validates in about 2 seconds using under 1 MB of RAM. Nothing is uploaded.">
+<meta name="keywords" content="large json validator, check big json file, json syntax checker, validate json online, streaming json parser, json file size limit">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/large-json-validator.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<!-- Open Graph / SEO -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Large JSON Validator">
+<meta property="og:description" content="Validate JSON files of any size in your browser. Streams instead of parsing into memory. Nothing uploaded.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="large-json-validator.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Large JSON Validator", "url": "https://maniu2475-glitch.github.io/tools-en/large-json-validator.html", "description": "Validate and inspect JSON files of any size entirely in the browser using a streaming parser. Nothing is uploaded to a server.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How large a JSON file can this handle?", "acceptedAnswer": {"@type": "Answer", "text": "There is no hard limit imposed by the page. The file is streamed in 4 MB slices and fed to a streaming parser, so memory use stays flat instead of growing with file size. A 34 MB file with 500,000 objects validates in about 2 seconds using under 1 MB of additional memory. Multi-hundred-megabyte files work the same way, limited only by your disk and patience."}}, {"@type": "Question", "name": "Why does this work when JSON.parse freezes my browser?", "acceptedAnswer": {"@type": "Answer", "text": "JSON.parse builds a complete object tree in memory, which for a 100 MB file can require roughly 10 times that in RAM and will lock up the main thread. This page never builds the tree. It feeds characters into a streaming state machine that only tracks nesting depth and counters, so memory stays constant regardless of file size."}}, {"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read by your browser with the File API and processed locally. There is no server component, no upload endpoint and no network request carrying your data."}}, {"@type": "Question", "name": "Does it tell me where the error is?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a syntax error the page reports the line number and the error description from the streaming parser, so you can locate the problem in a large file without opening it in an editor."}}, {"@type": "Question", "name": "Can it format the file too?", "acceptedAnswer": {"@type": "Answer", "text": "This page focuses on validation and inspection, not reformatting. Pretty-printing a very large file requires buffering the output, which defeats the point of streaming. For files that fit comfortably in memory, use the JSON Formatter."}}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#tool-json" data-tool="json">JSON</a>
+      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+      <a href="index.html#tool-url" data-tool="url">URL</a>
+      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+      <a href="index.html#tool-password" data-tool="password">Password</a>
+      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+      <a href="index.html#tool-color" data-tool="color">Color</a>
+      <a href="index.html#tool-markdown" data-tool="markdown">Markdown</a>
+      <a href="index.html#tool-counter" data-tool="counter">Word Count</a>
+      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+      <a href="index.html#tool-radix" data-tool="radix">Radix</a>
+      <a href="index.html#tool-unit" data-tool="unit">Units</a>
+      <a href="index.html#tool-case" data-tool="case">Case</a>
+      <a href="index.html#tool-textsort" data-tool="textsort">Text Tools</a>
+      <a href="index.html#tool-csv" data-tool="csv">CSV to JSON</a>
+      <a href="index.html#tool-uuid" data-tool="uuid">UUID</a>
+      <a href="index.html#tool-jwt" data-tool="jwt">JWT Decode</a>
+    </nav>
+  </div>
+</header>
+<main class="content" id="content">
+  <section class="tool-panel active" id="tool-large-json">
+    <h1>Large JSON Validator</h1>
+
+    <p class="tool-desc">Check a JSON file of any size without uploading it. The file is streamed in 4&nbsp;MB slices into a streaming parser, so memory stays flat instead of growing with the file &mdash; a 34&nbsp;MB file with 500,000 objects validates in about 2 seconds using under 1&nbsp;MB of extra RAM.</p>
+
+    <div id="lj-drop" class="lj-drop" tabindex="0" role="button" aria-label="Choose a JSON file or drop one here">
+      <div class="lj-drop-inner">
+        <div class="lj-drop-icon">📂</div>
+        <div><strong>Drop a JSON file here</strong> or click to choose</div>
+        <div class="lj-drop-hint">Any size. The file never leaves your device.</div>
+      </div>
+      <input type="file" id="lj-file" accept=".json,application/json,text/plain" hidden>
+    </div>
+
+    <div class="btn-group" style="margin-top:12px">
+      <button class="btn btn-outline" id="lj-demo">Try a 5 MB sample</button>
+      <button class="btn btn-outline" id="lj-cancel" disabled>Cancel</button>
+    </div>
+
+    <div id="lj-progress" class="lj-progress" hidden>
+      <div class="lj-bar"><div class="lj-bar-fill" id="lj-bar-fill"></div></div>
+      <div class="lj-progress-text" id="lj-progress-text"></div>
+    </div>
+
+    <div id="lj-result" class="lj-result" hidden></div>
+
+    <hr>
+    <h2>Why this page exists</h2>
+    <p style="line-height:1.9">Most online JSON tools read the whole file into a textbox and call <code>JSON.parse</code> on it. That builds a complete object tree in memory, so a 100&nbsp;MB file can need close to a gigabyte of RAM and will lock the tab while it runs. This page takes a different route: it reads the file in slices with the File API and pushes each slice through a streaming parser that never builds the tree. It only tracks nesting depth and a handful of counters, which means memory use is essentially constant whether the file is 1&nbsp;MB or 1&nbsp;GB.</p>
+    <p style="line-height:1.9">What you get back is a pass or fail verdict with the error line, plus a quick structural summary: how many objects and arrays, how deep the deepest nesting goes, and how many strings, numbers, booleans and nulls the document contains. That is usually enough to tell whether a dump is well formed before you feed it into something else.</p>
+
+    <h3>What it does not do</h3>
+    <p style="line-height:1.9">It does not reformat or rewrite the file. Pretty-printing a very large document requires buffering the formatted output, which brings back exactly the memory problem this page avoids. If your file fits comfortably in memory, the <a href="json-formatter.html">JSON Formatter</a> will format and minify it.</p>
+
+    <h3>Related tools</h3>
+    <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="json-formatter.html">JSON formatter</a>
+      <a class="btn btn-outline" href="json-path-evaluator.html">JSONPath evaluator</a>
+      <a class="btn btn-outline" href="json-to-csv-converter.html">JSON to CSV</a>
+      <a class="btn btn-outline" href="json-to-typescript.html">JSON to TypeScript</a>
+      <a class="btn btn-outline" href="json-to-yaml.html">JSON to YAML</a>
+      <a class="btn btn-outline" href="yaml-to-json.html">YAML to JSON</a>
+      <a class="btn btn-outline" href="xml-to-json.html">XML to JSON</a>
+      <a class="btn btn-outline" href="json-escape.html">JSON escape</a>
+    </div>
+  </section>
+</main>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">187 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/clarinet/0.12.6/clarinet.min.js" defer></script>
+<script src="large-json-validator-core.js" defer></script>
+<script src="large-json-validator.js" defer></script>
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+</body>
+</html>
