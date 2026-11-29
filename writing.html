@@ -59,6 +59,11 @@
     <p>A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly — no exception, valid-looking JSON, wrong values. This article shows the failure at every chunk size from 1 to 20 bytes, explains the second boolean flag that most implementations are missing, and gives the test harness that catches the whole class of bugs.</p>
     <p class="guide-src">Covers: RFC 4180 quoted fields, <code>quotePending</code> state, <code>\r\n</code> split across chunks, UTF-8 BOM, unterminated quotes. Reproducible with one dependency-free Node script.</p>
 
+    
+    <h3><a href=writing-clarinet-gotchas.html>Two clarinet gotchas that will corrupt your JSON stats</a></h3>
+    <p>A streaming JSON parser that silently stops parsing partway through a document, and a key counter that is off by exactly one per object. Neither throws an error you would notice. Includes the exact buffer-size threshold, which turns out to depend on where in a chunk a value starts, and a bisection that shows it.</p>
+    <p class=guide-src>Covers: <code>onopenobject(firstKey)</code> vs <code>onkey</code>, <code>MAX_BUFFER_LENGTH</code> at 65536, slice size as a correctness knob, top-level scalar rejection. 61 assertions, all reproducible.</p>
+
     <h2>What these are not</h2>
     <p>None of these are rewritten documentation or summaries of other people's blog posts. Every one starts from something that broke in code I wrote, and the numbers in the text are printed by a script included alongside it. Where a measurement has a limitation, the text says so instead of rounding it into a nicer claim.</p>
 

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two clarinet gotchas that will corrupt your JSON stats</title>
+<meta name="description" content="A streaming JSON parser that silently stops parsing, a key counter that is off by exactly one per object, and neither throws an error you would notice in your output.">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/writing-clarinet-gotchas.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two clarinet gotchas that will corrupt your JSON stats">
+<meta property="og:description" content="A streaming JSON parser that silently stops parsing, a key counter that is off by exactly one per object, and neither throws an error you would notice in your output.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Two clarinet gotchas that will corrupt your JSON stats", "url": "https://maniu2475-glitch.github.io/tools-en/writing-clarinet-gotchas.html", "description": "A streaming JSON parser that silently stops parsing, a key counter that is off by exactly one per object, and neither throws an error you would notice in your output.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Two clarinet gotchas that will corrupt your JSON stats", "item": "https://maniu2475-glitch.github.io/tools-en/writing-clarinet-gotchas.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#tool-json" data-tool="json">JSON</a>
+      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+      <a href="index.html#tool-url" data-tool="url">URL</a>
+      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+      <a href="index.html#tool-password" data-tool="password">Password</a>
+      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+      <a href="index.html#tool-color" data-tool="color">Color</a>
+      <a href="index.html#tool-markdown" data-tool="markdown">Markdown</a>
+      <a href="index.html#tool-counter" data-tool="counter">Word Count</a>
+      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+      <a href="index.html#tool-radix" data-tool="radix">Radix</a>
+      <a href="index.html#tool-unit" data-tool="unit">Units</a>
+      <a href="index.html#tool-case" data-tool="case">Case</a>
+      <a href="index.html#tool-textsort" data-tool="textsort">Text Tools</a>
+      <a href="index.html#tool-csv" data-tool="csv">CSV to JSON</a>
+      <a href="index.html#tool-uuid" data-tool="uuid">UUID</a>
+      <a href="index.html#tool-jwt" data-tool="jwt">JWT Decode</a>
+    </nav>
+  </div>
+</header>
+<main class="content" id="content">
+  <article class="guide writing-article">
+<h1>Two clarinet gotchas that will corrupt your JSON stats</h1>
+    <blockquote>
+    <p>A streaming JSON parser that silently stops parsing, a key counter that is off by exactly one per object, and neither of them throws an error you would notice in your output.</p>
+    </blockquote>
+    <p>I built a browser-side JSON validator that handles files too big for <code>JSON.parse</code>. It reads the file in slices and feeds them to <a href="https://github.com/dscape/clarinet">clarinet</a>, a streaming parser with a long track record. After shipping it I found two behaviours in clarinet that produced wrong numbers in my own UI, and both were invisible until I compared against a reference.</p>
+    <p>This post documents both, with a reproduction for each. If you use clarinet for anything other than pass/fail validation, both will bite you.</p>
+    <hr>
+    <h2>Setup</h2>
+    <p>Clarinet 0.12.6, the version on cdnjs, loaded into a Node sandbox. All numbers below are printed by two scripts at the end of this post.</p>
+    <p>The pattern is the one you would write for a browser file reader: create a parser, attach handlers, feed it slices.</p>
+    <pre><code class="lang-js">const p = clarinet.parser();
+p.onopenobject = function (firstKey) { /* ... */ };
+p.onkey = function (k) { /* ... */ };
+p.onvalue = function (v) { /* ... */ };
+p.onerror = function (e) { /* ... */ };
+
+for (let i = 0; i &lt; text.length; i += SLICE) {
+  p.write(text.slice(i, i + SLICE));
+}
+p.close();</code></pre>
+    <p>That looks complete. It is not.</p>
+    <hr>
+    <h2>Gotcha 1: the first key of every object never fires <code>onkey</code></h2>
+    <p>If you count keys with <code>onkey</code>, your count is wrong, and the error is not noise — it is systematically off by exactly one per object.</p>
+    <pre><code class="lang-js">function countKeys(input) {
+  const p = clarinet.parser();
+  const onkey = [], openArgs = [];
+  p.onopenobject = (fk) =&gt; openArgs.push(fk === undefined ? &#x27;&lt;undefined&gt;&#x27; : fk);
+  p.onkey = (k) =&gt; onkey.push(k);
+  p.onerror = () =&gt; {};
+  p.write(input); p.close();
+  return { onkey, openArgs };
+}</code></pre>
+    <p>Results:</p>
+    <table>
+    <thead><tr><th>input</th><th><code>onkey</code> fired</th><th><code>onopenobject</code> argument</th></tr></thead>
+    <tbody>
+    <tr><td><code>{}</code></td><td><code>[]</code></td><td><code>[&quot;&lt;undefined&gt;&quot;]</code></td></tr>
+    <tr><td><code>{&quot;a&quot;:1}</code></td><td><code>[]</code></td><td><code>[&quot;a&quot;]</code></td></tr>
+    <tr><td><code>{&quot;a&quot;:1,&quot;b&quot;:2}</code></td><td><code>[&quot;b&quot;]</code></td><td><code>[&quot;a&quot;]</code></td></tr>
+    <tr><td><code>{&quot;a&quot;:1,&quot;b&quot;:2,&quot;c&quot;:3}</code></td><td><code>[&quot;b&quot;,&quot;c&quot;]</code></td><td><code>[&quot;a&quot;]</code></td></tr>
+    <tr><td><code>[{&quot;x&quot;:1},{&quot;y&quot;:2}]</code></td><td><code>[]</code></td><td><code>[&quot;x&quot;,&quot;y&quot;]</code></td></tr>
+    <tr><td><code>{&quot;outer&quot;:{&quot;inner&quot;:1}}</code></td><td><code>[]</code></td><td><code>[&quot;outer&quot;,&quot;inner&quot;]</code></td></tr>
+    </tbody></table>
+    <p><code>{&quot;a&quot;:1,&quot;b&quot;:2}</code> has two keys. <code>onkey</code> fires once. The first key arrives as the <em>argument to <code>onopenobject</code></em> instead, because clarinet opens the object and reports the first key in the same callback.</p>
+    <p>The fix is to count both:</p>
+    <pre><code class="lang-js">p.onopenobject = function (firstKey) {
+  state.objects++;
+  if (typeof firstKey === &#x27;string&#x27;) state.keys++;   // ← the missed one
+};
+p.onkey = function () { state.keys++; };</code></pre>
+    <p>The <code>typeof === &#x27;string&#x27;</code> check matters: an empty object <code>{}</code> calls <code>onopenobject</code> with <code>undefined</code>, and counting that as a key would inflate the count for every empty object in the file.</p>
+    <h3>Why this is easy to miss</h3>
+    <p>The counter looks right on small tests. A document with 500,000 objects and three keys each should have 1,500,001 keys (500,000 × 3, plus the single top-level <code>items</code> key). Counting only <code>onkey</code> gives 1,500,000 minus 500,000 — a 33% undercount that still looks like a plausible number.</p>
+    <p>Verifying with five objects:</p>
+    <pre><code>input:  {&quot;items&quot;:[ ...5 objects, 3 keys each... ]}
+true key count:          1 (items) + 5 x 3  =  16
+onkey fired:             10
+onopenobject(firstKey):   6
+total:                   16   OK</code></pre>
+    <p>The collected key sequence confirms nothing is double-counted: <code>[&quot;items&quot;,&quot;id&quot;,&quot;name&quot;,&quot;ok&quot;,&quot;id&quot;,&quot;name&quot;,&quot;ok&quot;,...]</code>.</p>
+    <hr>
+    <h2>Gotcha 2: <code>MAX_BUFFER_LENGTH</code> depends on how you slice</h2>
+    <p><code>clarinet.MAX_BUFFER_LENGTH</code> is 65536. The documentation-level understanding is &quot;single tokens over 64 KB get split&quot;. That is not what happens, and the real behaviour is more dangerous.</p>
+    <h3>What actually triggers it</h3>
+    <p>Feed a 200,000-character string value, varying only the slice size:</p>
+    <table>
+    <thead><tr><th>slice size</th><th>result</th></tr></thead>
+    <tbody>
+    <tr><td>1,000,000</td><td>ok, 200,000 chars back</td></tr>
+    <tr><td>200,001</td><td><strong>ERR: Max buffer length exceeded: textNode</strong></td></tr>
+    <tr><td>200,000</td><td>ERR</td></tr>
+    <tr><td>150,000</td><td>ERR</td></tr>
+    <tr><td>100,000</td><td>ERR</td></tr>
+    <tr><td>70,000</td><td>ERR</td></tr>
+    <tr><td>65,536</td><td>ERR</td></tr>
+    <tr><td>32,768</td><td>ERR</td></tr>
+    <tr><td>4,096</td><td>ERR</td></tr>
+    <tr><td>1,000</td><td>ERR</td></tr>
+    </tbody></table>
+    <p>The 1,000,000 case is the tell. When the entire string arrives in a <strong>single</strong> <code>write()</code> call, clarinet does not check the buffer at all — a 1 MB string passes. The moment the string spans two or more <code>write()</code> calls and its accumulated length exceeds the threshold, it throws.</p>
+    <p>Binary-searching the exact limit with 4 KB slices, on the document <code>{&quot;big&quot;:&quot;xxx…&quot;}</code>:</p>
+    <pre><code>largest safe length:   69,622 chars
+first failing length:  69,623 chars
+MAX_BUFFER_LENGTH = 65,536   difference = 4,087 (~ slice size)</code></pre>
+    <p>Test the same value under a shorter key — <code>{&quot;k&quot;:&quot;xxx…&quot;}</code> — and the boundary moves to 69,624 / 69,625. The two characters saved by the shorter key name become two extra characters of headroom, exactly:</p>
+    <pre><code>key=&quot;big&quot; → largest safe 69,622   first failing 69,623   (diff from 65,536: 4,087)
+key=&quot;k&quot;   → largest safe 69,624   first failing 69,625   (diff from 65,536: 4,089)</code></pre>
+    <p>So the threshold is not a property of the string alone. It is <code>MAX_BUFFER_LENGTH + sliceSize</code> minus however many characters of the current chunk were already consumed before the string began. The safe limit depends on where in a chunk a value happens to start.</p>
+    <p>That is a strange contract to rely on, and it means the same file validates or fails depending on a buffer size you picked for unrelated reasons.</p>
+    <h3>What happens when it throws</h3>
+    <p>This is the part that matters more than the error itself.</p>
+    <p>Json under test: <code>{&quot;before&quot;:&quot;ok&quot;,&quot;big&quot;:&quot;y…y (200,000)&quot;,&quot;after&quot;:&quot;ok2&quot;}</code> fed in 4 KB slices.</p>
+    <pre><code>err       : Max buffer length exceeded: textNode
+keys seen : [&quot;big&quot;]
+values    : [&quot;ok&quot;, &quot;yyyy…yyy (69,610)&quot;]
+root object closed: false</code></pre>
+    <p>Three things to notice:</p>
+    <ol>
+    <li>The key <code>&quot;before&quot;</code> was never reported through <code>onkey</code> — it was the first</li>
+    </ol>
+    <p>key, so it only appeared as the <code>onopenobject</code> argument (gotcha 1 again).</p>
+    <ol>
+    <li>The big string was delivered <strong>truncated at 69,610 characters</strong>, silently.</li>
+    <li><strong><code>&quot;after&quot;</code> never appeared at all.</strong> The root object never closed. After</li>
+    </ol>
+    <p>the buffer error the parser&#x27;s state is broken and it stops producing events for the rest of the document.</p>
+    <p>If your error handler just records the message and carries on — which is what I did — you get a <code>valid: false</code> verdict, which happens to be correct here by accident. But if the tool reports statistics alongside the verdict, those statistics describe an arbitrary prefix of the file.</p>
+    <h3>It fires even if you never read the values</h3>
+    <p>I assumed the buffer existed to hold token content for <code>onvalue</code>. It does not matter whether you register a handler:</p>
+    <pre><code>accumulate in onvalue / count only / register no handler at all
+-&gt; all three throw Max buffer length exceeded: textNode at the same point</code></pre>
+    <p>The buffer is filled by the parser&#x27;s internal token accumulation, not by your callback. You cannot opt out of the check by ignoring the values.</p>
+    <h3>Why my tool does not hit it</h3>
+    <p>The validator slices at 4 MB. At that size a string value would have to be larger than 4 MB to span two writes, and typical JSON exports have no single value anywhere near that. Measured at the real slice size:</p>
+    <pre><code>len=  100,000  4MB slice -&gt; ok
+len=  500,000  4MB slice -&gt; ok
+len=1,000,000  4MB slice -&gt; ok
+len=2,000,000  4MB slice -&gt; ok
+len=4,000,000  4MB slice -&gt; ok</code></pre>
+    <p>Versus 4 KB slices, where 69,625 characters already fails.</p>
+    <p><strong>The slice size is not a performance knob. It is a correctness knob.</strong> A 4 KB slice looks like a reasonable choice for streaming — small memory footprint, responsive progress updates — and it makes the parser fail on files that would otherwise validate fine.</p>
+    <hr>
+    <h2>The third thing, which is not a gotcha but worth knowing</h2>
+    <p>Top-level scalars are rejected outright:</p>
+    <pre><code>42                → Non-whitespace before {[.
+&quot;hello&quot;           → Non-whitespace before {[.
+true              → Non-whitespace before {[.
+null              → Non-whitespace before {[.
+-17.5             → Non-whitespace before {[.
+  &quot;padded&quot;        → Non-whitespace before {[.</code></pre>
+    <p>And it is thrown from <strong>both</strong> <code>write()</code> and <code>close()</code>, so wrapping only one in a <code>try</code> does not help. A JSON document is allowed to be a bare scalar per the spec, so a validator that reports these as invalid is wrong.</p>
+    <p>My first fix was to catch the error and buffer the input for a fallback parse. That failed, because the buffer never received the characters — the write threw before appending anything. The fix that works is to decide the route before feeding anything:</p>
+    <pre><code class="lang-js">// Look at the first non-whitespace character.
+// Only { and [ go to clarinet. Everything else is a scalar,
+// and scalars are small enough to hand to JSON.parse.
+if (c !== 123 /* { */ &amp;&amp; c !== 91 /* [ */) state.scalarOnly = true;</code></pre>
+    <p>Routing on the first character rather than reacting to the error is the only version that does not lose input.</p>
+    <hr>
+    <h2>Verification</h2>
+    <p>Both scripts are dependency-free. <code>exp_clarinet_limits.js</code> prints the tables above, and <code>verify_article2.js</code> asserts <strong>61 properties</strong> covering every number in this post.</p>
+    <pre><code class="lang-bash">node verify_article2.js      # PASS 61 / FAIL 0
+node exp_buffer_repro.js     # bisects the limit, shows what is dropped</code></pre>
+    <p>Two things worth reporting about the process itself, because they show how easy this class of bug is to get wrong:</p>
+    <p>The first run of my checks reported <code>FAIL 3</code>. All three were <strong>my</strong> test bugs, not library bugs: I asserted <code>objects === 500000</code> when the correct count is 500,001 (the top-level object), and I asserted <code>keys === objects*3</code> when the correct formula for that document is <code>1 + objects*3</code>. I left the correction in the history rather than quietly editing the assertions, because a verification script that turns green by weakening its own claims is not verification.</p>
+    <p>The second run still reported <code>FAIL 3</code>, this time on the buffer threshold: I had hard-coded 69,624 from one experiment and a differently-shaped input produced 69,622. That discrepancy turned out to be the most interesting finding in the post — the threshold is context-dependent, so there is no single number to write down. The article now states the formula and shows that changing the key name by two characters moves the boundary by exactly two.</p>
+    <h2>What to do if you use clarinet</h2>
+    <ol>
+    <li>Count keys from <strong>both</strong> <code>onopenobject(firstKey)</code> and <code>onkey</code>, guarding</li>
+    </ol>
+    <p>the former with <code>typeof firstKey === &#x27;string&#x27;</code>.</p>
+    <ol>
+    <li>Choose your slice size knowing it sets the maximum single-token length</li>
+    </ol>
+    <p>that will not throw. Larger slices are safer, not just faster.</p>
+    <ol>
+    <li>Treat <code>onerror</code> as terminal for that document. After a buffer error the</li>
+    </ol>
+    <p>parser produces no further events; any statistics you report describe a prefix.</p>
+    <ol>
+    <li>Route top-level scalars away from clarinet before writing anything.</li>
+    </ol>
+    <p>None of these are clarinet&#x27;s fault exactly — it is a mature library that parses correctly. But &quot;parses correctly&quot; and &quot;reports correct statistics&quot; are different promises, and the gap between them produced two wrong numbers in my shipped UI.</p>
+    <hr>
+    <p class="guide-src">Reproduce every number in this article: <code>node exp_clarinet_limits.js</code> and <code>node verify_article2.js</code>, both dependency-free. The parser is <code>large-json-validator-core.js</code>, 198 lines.</p>
+    <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="writing.html">All writing</a>
+      <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
+      <a class="btn btn-outline" href="guide-large-json-files.html">Large JSON guide</a>
+    </div>
+  </article>
+</main>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
+</body>
+</html>
