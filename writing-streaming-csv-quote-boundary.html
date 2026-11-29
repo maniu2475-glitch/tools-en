@@ -61,8 +61,8 @@
     <p>RFC 4180 allows a quoted field to contain the delimiter:</p>
     <pre><code>id,name,note
 1,Alice,&quot;says hi, ok&quot;</code></pre>
-    <p>Three fields in row 2, because the comma is inside quotes. Every CSV parser handles this correctly when it sees the string in one piece.</p>
-    <p>Now feed the same data to the parser in 10-byte chunks, which is what happens when you read a file with <code>FileReader</code> or a Node stream:</p>
+    <p>Three fields in row 2, because the comma is inside quotes — <a href="https://www.rfc-editor.org/rfc/rfc4180#section-2">RFC 4180 section 2</a> defines quoted fields specifically to allow delimiters and line breaks inside them. (RFC <a href="https://www.rfc-editor.org/rfc/rfc7111">7111</a> updates 4180, but only to add URI fragment identifiers for the media type; the format definition is unchanged.) Every CSV parser handles this correctly when it sees the string in one piece.</p>
+    <p>Now feed the same data to the parser in 10-byte chunks, which is what happens when you read a file with <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader"><code>FileReader</code></a> or a <a href="https://nodejs.org/api/stream.html#readable-streams">Node readable stream</a>:</p>
     <pre><code>line 1:  &quot;id,name,no&quot;    &quot;te\n1,Alice&quot;   ...</code></pre>
     <p>The chunk boundary landed in the middle of <code>note</code>. A parser that treats each chunk as independent text produces this:</p>
     <pre><code class="lang-json">[&quot;id&quot;,&quot;name&quot;,&quot;no&quot;]
@@ -106,7 +106,7 @@
     <p>Set <code>quotePending = true</code>.</p>
     <ol>
     <li><strong>← chunk boundary here ←</strong></li>
-    <li><code>&quot;</code> → we now know: it was an escape pair. Append one literal <code>&quot;</code> and</li>
+    <li><code>&quot;</code> → the parser now knows: it was an escape pair. Append one literal <code>&quot;</code> and</li>
     </ol>
     <p>clear <code>quotePending</code>.</p>
     <ol>
@@ -202,19 +202,6 @@ for (let cs = 1; cs &lt;= 20; cs++) {
   </article>
 </main>
 <!-- OUTBOUND-BEGIN -->
-<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
- <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
-  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
-  <p style="margin:0 0 10px;color:#4b5563;">
-   Every tool here runs entirely in your browser — your text, files and
-   numbers stay on your device. Browse the
-   <a href="all-tools.html">full tool directory</a> to find the rest.
-  </p>
-  <p style="margin:0;color:#6b7280;font-size:13px;">
-   No account. No upload. No tracking pixels.
-  </p>
- </div>
-</section>
 <!-- OUTBOUND-END -->
 <script src="app.js" defer></script>
 <script src="extra.js" defer></script>
