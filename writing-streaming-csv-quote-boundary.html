@@ -194,6 +194,7 @@ for (let cs = 1; cs &lt;= 20; cs++) {
     <p>The parser itself is <code>csv-stream-core.js</code> — 198 lines, no dependencies, exported both as a CommonJS module and as a browser global so the same code runs in Node tests and in the page.</p>
     <hr>
     <p class="guide-src">Reproduce every number in this article: <code>node exp_quote_boundary.js</code> and <code>node verify_article.js</code>, both dependency-free. The parser is <code>csv-stream-core.js</code>, 198 lines.</p>
+    <p class="guide-src">The method in this post is packaged as a zero-dependency tool: <a href="https://github.com/maniu2475-glitch/chunk-probe">chunk-probe</a> &mdash; it runs the same input at every chunk size from 1 to N and reports every case where the answer changes.</p>
     <div class="btn-group" style="flex-wrap:wrap">
       <a class="btn btn-outline" href="writing.html">All writing</a>
       <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>

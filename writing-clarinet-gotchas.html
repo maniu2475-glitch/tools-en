@@ -215,6 +215,7 @@ node exp_buffer_repro.js     # bisects the limit, shows what is dropped</code></
     <p>None of these are clarinet&#x27;s fault exactly — it is a mature library that parses correctly. But &quot;parses correctly&quot; and &quot;reports correct statistics&quot; are different promises, and the gap between them produced two wrong numbers in my shipped UI.</p>
     <hr>
     <p class="guide-src">Reproduce every number in this article: <code>node exp_clarinet_limits.js</code> and <code>node verify_article2.js</code>, both dependency-free. The parser is <code>large-json-validator-core.js</code>, 198 lines.</p>
+    <p class="guide-src">The method in this post is packaged as a zero-dependency tool: <a href="https://github.com/maniu2475-glitch/chunk-probe">chunk-probe</a> &mdash; it runs the same input at every chunk size from 1 to N and reports every case where the answer changes.</p>
     <div class="btn-group" style="flex-wrap:wrap">
       <a class="btn btn-outline" href="writing.html">All writing</a>
       <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
