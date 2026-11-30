@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Why Your Streaming CSV Parser Silently Corrupts Data</title>
-<meta name="description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and whether mature libraries handle it.">
+<meta name="description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.">
 <meta name="author" content="ToolBox">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4f6ef7">
@@ -13,12 +13,12 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why Your Streaming CSV Parser Silently Corrupts Data">
-<meta property="og:description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and whether mature libraries handle it.">
+<meta property="og:description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="guide.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Your Streaming CSV Parser Silently Corrupts Data", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and whether mature libraries handle it.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Your Streaming CSV Parser Silently Corrupts Data", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Why Your Streaming CSV Parser Silently Corrupts Data", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
 </head>
 <body>
@@ -226,6 +226,37 @@ actual:   [{&quot;id&quot;:&quot;\n1&quot;,&quot;name&quot;:&quot;Alice&quot;},{
     <pre><code>htmlparser2  18 fixtures, 0 differences
 sax          18 fixtures, 0 differences</code></pre>
     <p>No failures at any chunk size. The boundary traps described here are traps for code you write, not for code you depend on. I got this wrong in my first pass: I compared the raw event stream and flagged seven &quot;bugs&quot;, but <code>ontext</code> fires once per arrived slice by design, so <code>&lt;div&gt;hello&lt;/div&gt;</code> at 1-byte chunks legitimately produces five <code>ontext</code> calls whose concatenation is still <code>hello</code>. Comparing concatenated text instead of event counts turned the seven failures into zero. A parser that batches text into fewer callbacks is not more correct; it is just less chunky about reporting.</p>
+    <p>Four CSV libraries are a different story. Same method, same 15-byte input (<code>&quot;foo\r\nbar\r\nbaz\r\n&quot;</code>), every chunk size from 1 to 15:</p>
+    <table>
+    <thead><tr><th>library</th><th>version</th><th>result</th></tr></thead>
+    <tbody>
+    <tr><td><code>csv-parse</code></td><td>7.0.3</td><td>15/15 chunk sizes identical</td></tr>
+    <tr><td><code>fast-csv</code></td><td>5.0.8</td><td>15/15 chunk sizes identical</td></tr>
+    <tr><td><code>papaparse</code></td><td>5.7.1</td><td><strong>5/15 differ</strong> (sizes 1, 2, 3, 4, 9)</td></tr>
+    <tr><td><code>csv-parser</code></td><td>3.2.1</td><td><strong>3/15 differ</strong> (sizes 1, 2, 4)</td></tr>
+    </tbody></table>
+    <p>Two of the four, together about 27 million downloads a week, return different rows for identical bytes. <code>papaparse</code> keeps the <code>\r</code> on the end of every field:</p>
+    <pre><code>whole input: [[&quot;foo&quot;],[&quot;bar&quot;],[&quot;baz&quot;]]
+1-byte chunks: [[&quot;foo\r&quot;],[&quot;bar\r&quot;],[&quot;baz\r&quot;]]</code></pre>
+    <p>The row count is right and nothing is reported, which is why this survives in production. <code>papaparse</code> is worse when the separator is a lone <code>\r</code> (old-Mac line endings) rather than <code>\r\n</code>:</p>
+    <pre><code>whole input:   [[&quot;foo&quot;],[&quot;bar&quot;],[&quot;baz&quot;]]   + 1 reported error
+1-byte chunks: [[&quot;foo\rbar\rbaz\r&quot;]]       0 reported errors</code></pre>
+    <p>Three rows become one merged row, and the chunked path reports <em>fewer</em> errors than the whole-string path on the same bytes. With <code>\n</code> separators I could not reproduce it at any chunk size, so the trigger is specifically <code>\r</code>.</p>
+    <p>None of this is a discovery. All of it is already filed:</p>
+    <ul>
+    <li><code>csv-parser</code> <a href="https://github.com/mafintosh/csv-parser/issues/234">#234</a>, open</li>
+    </ul>
+    <p>since 2023-09, names <code>nextChr</code> being <code>null</code> while <code>state.first</code> is <code>true</code> — the same line I traced here.</p>
+    <ul>
+    <li><code>csv-parser</code> <a href="https://github.com/mafintosh/csv-parser/issues/159">#159</a>, open</li>
+    </ul>
+    <p>since 2020-03, is titled &quot;Invalid row produced when input data is differently chunked&quot;.</p>
+    <ul>
+    <li><code>papaparse</code> <a href="https://github.com/mholt/PapaParse/issues/1132">#1132</a>, open</li>
+    </ul>
+    <p>since 2026-07, describes the cached line-ending guess at <code>papaparse.js:1091</code>. A fix exists as PR #1134 with a regression test, and has been sitting on <code>action_required</code> since it was opened.</p>
+    <p>That last point is the useful one for anyone reading this as advice. The bug is findable in a 200-line parser in an afternoon, and it has been findable in a 24-million-download library for months, with a patch already written. Filing it did not fix it. The library that does handle every chunk size correctly — <code>csv-parse</code> and <code>fast-csv</code> here — is not more popular because it handles it.</p>
+    <p>If you are parsing CSV on a server, use one of those two.</p>
     <p>I wrote this one because the tool needed a parser that (a) carries state across <code>FileReader</code> slices, (b) emits rows as callbacks without holding them, and (c) ships as a single file with no build step. That is a narrower requirement than a general-purpose CSV library serves.</p>
     <p>If you are parsing CSV on a server, use a library. If you are hand-rolling a parser for a browser tool, the state above is the minimum you need, and the only way to know you have it right is to vary the boundary and compare.</p>
     <hr>
