@@ -285,16 +285,16 @@ sax          18 fixtures, 0 differences</code></pre>
     <ul>
     <li><code>papaparse</code> <a href="https://github.com/mholt/PapaParse/issues/1132">#1132</a>, open</li>
     </ul>
-    <p>since 2026-07, describes the cached line-ending guess at <code>papaparse.js:1091</code>. A fix exists as PR #1134 with a regression test, and has been sitting on <code>action_required</code> since it was opened.</p>
+    <p>since 2026-07, describes the cached line-ending guess. In 5.7.1 that guess is <code>guessLineEndings</code>, defined at <code>papaparse.js:1103</code>; the call site that reuses a guess across chunks is in <code>parseChunk</code> at <code>papaparse.js:441</code>. A fix exists as PR #1134 with a regression test, and has been sitting on <code>action_required</code> since it was opened.</p>
     <p>That last point is the useful one for anyone reading this as advice. The bug is findable in a 200-line parser in an afternoon, and it has been findable in a 24-million-download library for months, with a patch already written. Filing it did not fix it. The library that does handle every chunk size correctly — <code>csv-parse</code> and <code>fast-csv</code> here — is not more popular because it handles it.</p>
     <p>If you are parsing CSV on a server, use one of those two.</p>
     <p>I wrote this one because the tool needed a parser that (a) carries state across <code>FileReader</code> slices, (b) emits rows as callbacks without holding them, and (c) ships as a single file with no build step. That is a narrower requirement than a general-purpose CSV library serves.</p>
     <p>If you are parsing CSV on a server, use a library. If you are hand-rolling a parser for a browser tool, the state above is the minimum you need, and the only way to know you have it right is to vary the boundary and compare.</p>
     <hr>
     <h2>Reproducing this</h2>
-    <p>The experiment is one file, no dependencies, and runs in about two seconds:</p>
+    <p>The experiment is two files, no dependencies, and runs in about two seconds:</p>
     <pre><code class="lang-bash">node exp_quote_boundary.js</code></pre>
-    <p>It loads the real parser from the tool source, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script.</p>
+    <p>It loads the real parser from <code>csv-stream-core.js</code> sitting next to it, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script. If you keep the parser somewhere else, pass its path: <code>node exp_quote_boundary.js path/to/csv-stream-core.js</code>.</p>
     <p>The parser itself is <code>csv-stream-core.js</code> — 198 lines, no dependencies, exported both as a CommonJS module and as a browser global so the same code runs in Node tests and in the page.</p>
     <hr>
     <p class="guide-src">Reproduce every number in this article: <code>node chunk-probe.js</code> and <code>node audit-fuzz.js</code>, both dependency-free. The parser is <code>csv</code>, 198 lines.</p>
