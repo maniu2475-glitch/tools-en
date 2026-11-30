@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Random Name Generator</h1>
 <p class="lead">Generate realistic random names in one click. Choose male, female or mixed, pick how many you need, and copy the results instantly.</p>
 <div class="grid-2">
@@ -55,7 +55,7 @@ How many: <input type="number" id="rng-count" value="5" min="1" max="50" style="
 <details><summary><strong>Are the generated names real people?</strong></summary><p>No. The names are random combinations of common first and last names. Any match with a real person is coincidental — use them only as placeholders, not for impersonation.</p></details>
 <details><summary><strong>Can I get names in other languages?</strong></summary><p>This version uses common English names. For other scripts, combine our random letter generator with your own list.</p></details>
 <details><summary><strong>How random is it?</strong></summary><p>It uses the browser's built-in crypto-grade randomness when available, which is far more than enough for picking placeholder names.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -68,21 +68,37 @@ const RNG_LAST="Smith,Johnson,Williams,Brown,Jones,Garcia,Miller,Davis,Rodriguez
 const RNG_M=RNG_FIRST_M.split(','), RNG_F=RNG_FIRST_F.split(','), RNG_L=RNG_LAST.split(',');
 function rngPick(a){ return a[Math.floor(Math.random()*a.length)]; }
 function rngGen(){
-  const g=document.querySelector('input[name="rn-g"]:checked').value;
-  const count=Math.min(50,Math.max(1,parseInt(document.getElementById('rng-count').value,10)||1));
-  const full=document.getElementById('rng-full').checked;
-  const out=document.getElementById('rng-out');
-  const lines=[];
-  for(let i=0;i<count;i++){
-    let first;
-    if(g==='m') first=rngPick(RNG_M);
-    else if(g==='f') first=rngPick(RNG_F);
-    else first=rngPick(Math.random()<0.5?RNG_M:RNG_F);
-    lines.push(full?(first+' '+rngPick(RNG_L)):first);
-  }
-  out.innerHTML=lines.join('<br>');
+ const g=document.querySelector('input[name="rn-g"]:checked').value;
+ const count=Math.min(50,Math.max(1,parseInt(document.getElementById('rng-count').value,10)||1));
+ const full=document.getElementById('rng-full').checked;
+ const out=document.getElementById('rng-out');
+ const lines=[];
+ for(let i=0;i<count;i++){
+  let first;
+  if(g==='m') first=rngPick(RNG_M);
+  else if(g==='f') first=rngPick(RNG_F);
+  else first=rngPick(Math.random()<0.5?RNG_M:RNG_F);
+  lines.push(full?(first+' '+rngPick(RNG_L)):first);
+ }
+ out.innerHTML=lines.join('<br>');
 }
 
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

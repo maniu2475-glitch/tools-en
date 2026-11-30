@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Heart Rate Zone Calculator</h1>
 <p class="lead">Enter your age and resting heart rate to map your five training zones — from easy fat-burning effort to all-out maximum — using the Karvonen heart-rate-reserve method.</p>
 <div class="grid-2">
@@ -59,34 +59,50 @@
 <details><summary><strong>Which max HR formula should I pick?</strong></summary><p>Tanaka (208 − 0.7 × age) is generally more accurate, especially over 40; the classic 220 − age is simpler but tends to overestimate for younger and underestimate for older people.</p></details>
 <details><summary><strong>How do I measure my resting heart rate?</strong></summary><p>Count your pulse for 60 seconds right after waking, before coffee or movement. Average it over a few days for a stable number.</p></details>
 <details><summary><strong>Is the fat-burning zone a myth?</strong></summary><p>You burn a higher fat percentage in Zone 2 but more total calories in higher zones. For fat loss, total energy balance matters more than which zone you sit in.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
 <script>
 function hrCalc(){
-  const age=parseFloat(document.getElementById('hr-age').value);
-  const rest=parseFloat(document.getElementById('hr-rest').value);
-  const f=document.getElementById('hr-formula').value;
-  const out=document.getElementById('out');
-  if(isNaN(age)||age<10||age>100||isNaN(rest)||rest<30||rest>110){ out.textContent='Enter a valid age and resting heart rate.'; return; }
-  const mhr=f==='208'?208-0.7*age:220-age;
-  const hrr=mhr-rest;
-  if(hrr<=0){ out.textContent='Resting HR too close to max HR — check your inputs.'; return; }
-  const Z=[[50,60,'Zone 1 — Very light: recovery, warm-up'],
-           [60,70,'Zone 2 — Light: fat burn, base endurance'],
-           [70,80,'Zone 3 — Moderate: aerobic fitness'],
-           [80,90,'Zone 4 — Hard: threshold, tempo'],
-           [90,100,'Zone 5 — Maximum: intervals, sprints']];
-  let html='<strong>Max HR: '+Math.round(mhr)+' bpm · Heart rate reserve: '+Math.round(hrr)+' bpm</strong><br><br>';
-  for(const [a,b,label] of Z){
-    const lo=Math.round(rest+a/100*hrr), hi=Math.round(rest+b/100*hrr);
-    html+='<strong>'+label+'</strong><br>'+lo+'–'+hi+' bpm<br><br>';
-  }
-  html+='<strong>Common fat-burning zone (Karvonen 60–70%):</strong> '+Math.round(rest+0.6*hrr)+'–'+Math.round(rest+0.7*hrr)+' bpm';
-  out.innerHTML=html;
+ const age=parseFloat(document.getElementById('hr-age').value);
+ const rest=parseFloat(document.getElementById('hr-rest').value);
+ const f=document.getElementById('hr-formula').value;
+ const out=document.getElementById('out');
+ if(isNaN(age)||age<10||age>100||isNaN(rest)||rest<30||rest>110){ out.textContent='Enter a valid age and resting heart rate.'; return; }
+ const mhr=f==='208'?208-0.7*age:220-age;
+ const hrr=mhr-rest;
+ if(hrr<=0){ out.textContent='Resting HR too close to max HR — check your inputs.'; return; }
+ const Z=[[50,60,'Zone 1 — Very light: recovery, warm-up'],
+      [60,70,'Zone 2 — Light: fat burn, base endurance'],
+      [70,80,'Zone 3 — Moderate: aerobic fitness'],
+      [80,90,'Zone 4 — Hard: threshold, tempo'],
+      [90,100,'Zone 5 — Maximum: intervals, sprints']];
+ let html='<strong>Max HR: '+Math.round(mhr)+' bpm · Heart rate reserve: '+Math.round(hrr)+' bpm</strong><br><br>';
+ for(const [a,b,label] of Z){
+  const lo=Math.round(rest+a/100*hrr), hi=Math.round(rest+b/100*hrr);
+  html+='<strong>'+label+'</strong><br>'+lo+'–'+hi+' bpm<br><br>';
+ }
+ html+='<strong>Common fat-burning zone (Karvonen 60–70%):</strong> '+Math.round(rest+0.6*hrr)+'–'+Math.round(rest+0.7*hrr)+' bpm';
+ out.innerHTML=html;
 }
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

@@ -25,14 +25,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>ROT13 &amp; Caesar Cipher</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>ROT13 &amp; Caesar Cipher</h1>
 <h3>ROT13 / Caesar cipher</h3>
 <textarea id="c-in" rows="6" placeholder="Enter text to encode or decode…"></textarea>
 <div class="btn-group">
@@ -45,8 +45,8 @@
 <div class="result-box" id="c-out" style="word-break:break-all"></div>
 <p class="tool-desc">ROT13 (rotate by 13 places) is a simple letter substitution cipher that replaces each letter with the letter 13 positions after it in the alphabet. Since the English alphabet has 26 letters, applying ROT13 twice returns the original text, which makes it its own inverse - the same function encodes and decodes. This classic cipher appears everywhere from newsgroups hiding spoilers to programming puzzles and CTF challenges. Because A maps to N, B to O, and so on, the result looks like scrambled nonsense to a casual reader while remaining trivially reversible.</p>
 <p class="tool-desc">This tool also implements the general <strong>Caesar cipher</strong> with any shift value from 1 to 25, so you can try ROT1, ROT5, ROT13, ROT18 and every other rotation. Type or paste text, choose a shift, and see the encrypted (or decrypted) result instantly. Case is preserved, digits and punctuation are left untouched. Everything runs client-side in JavaScript - no data is ever sent to a server - making it safe for any content. Useful for decoding hidden messages, obfuscating puzzle answers, teaching classical cryptography, or verifying ROT13 text found in documentation and forum posts.</p>
-      <h3>Related tools</h3>
-      <div class="related-tools">
+   <h3>Related tools</h3>
+   <div class="related-tools">
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="base32.html">Base32 encode/decode</a>
 <a class="btn btn-outline" href="text-to-binary.html">Text to binary</a>
@@ -62,11 +62,11 @@
 <a class="btn btn-outline" href="qr-code-generator.html">QR code generator</a>
 <a class="btn btn-outline" href="word-counter.html">Word counter</a>
 <a class="btn btn-outline" href="timestamp-converter.html">Timestamp converter</a></div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -78,5 +78,21 @@ function cRun(){var s=document.getElementById('c-in').value,k=parseInt(document.
 document.getElementById('c-out').textContent=o;}
 document.getElementById('c-in').addEventListener('input',cRun);
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

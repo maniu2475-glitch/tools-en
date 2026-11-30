@@ -22,14 +22,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Hex to RGB converter</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Hex to RGB converter</h1>
 <div class="grid-2">
 <div><h3>Hex → RGB</h3>
 <label>Hex color<br><input type="text" id="hx-in" value="#FF6600" oninput="hexToRgb()"></label>
@@ -41,11 +41,11 @@
 <div class="result-box" id="rgb-out"></div></div>
 </div>
 <div id="hx-swatch" style="width:120px;height:60px;border-radius:8px;border:1px solid #ccc;margin:16px 0"></div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">Hexadecimal color codes are the standard way to describe colors on the web: #FF6600 means 255 parts red, 102 parts green and 0 parts blue, each channel ranging from 0 to 255. This converter works in both directions — paste a hex code to get the RGB triplet, or enter red, green and blue values to get the hex string back — and it also shows the CSS rgb() notation and the HSL equivalent, which is often easier when you want to lighten or darken a color while keeping its hue. Typing #FFF or even FFF works too, since three-digit shorthand expands automatically. Everything is computed locally in your browser, so you can paste any brand color without it ever being sent anywhere.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">Hexadecimal color codes are the standard way to describe colors on the web: #FF6600 means 255 parts red, 102 parts green and 0 parts blue, each channel ranging from 0 to 255. This converter works in both directions — paste a hex code to get the RGB triplet, or enter red, green and blue values to get the hex string back — and it also shows the CSS rgb() notation and the HSL equivalent, which is often easier when you want to lighten or darken a color while keeping its hue. Typing #FFF or even FFF works too, since three-digit shorthand expands automatically. Everything is computed locally in your browser, so you can paste any brand color without it ever being sent anywhere.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
 <a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
@@ -56,34 +56,50 @@
 <a class="btn btn-outline" href="number-converter.html">Base converter</a>
 <a class="btn btn-outline" href="unit-converter.html">Unit converter</a>
 <a class="btn btn-outline" href="percentage-calculator.html">Percentage calculator</a>
-      </div>
-      <hr>
-      <p><a href="index.html">← Back to all tools</a></p>
-  </section>
+   </div>
+   <hr>
+   <p><a href="index.html">← Back to all tools</a></p>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>Online Toolbox — free browser-side tools. Your data never leaves your device.</p></div></footer>
 <script>
 function hexToRgb(){
-  let v=document.getElementById('hx-in').value.trim().replace(/^#/,'');
-  if(v.length===3)v=v.split('').map(c=>c+c).join('');
-  if(!/^[0-9a-fA-F]{6}$/.test(v)){document.getElementById('hx-out').textContent='Invalid hex color';return;}
-  const r=parseInt(v.slice(0,2),16),g=parseInt(v.slice(2,4),16),b=parseInt(v.slice(4,6),16);
-  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2/255*100;
-  const s=mx===mn?0:((mx-mn)/(255-Math.abs(mx+mn-255)))*100;
-  const h=mx===mn?0:(mx===r?((g-b)/(mx-mn)+(g<b?6:0)):mx===g?((b-r)/(mx-mn)+2):((r-g)/(mx-mn)+4))*60;
-  document.getElementById('hx-out').innerHTML='RGB: <b>'+r+', '+g+', '+b+'</b><br>rgb('+r+', '+g+', '+b+')<br>HSL ≈ '+Math.round(h)+'°, '+Math.round(s)+'%, '+Math.round(l)+'%';
-  document.getElementById('hx-swatch').style.background='#'+v.toLowerCase();
+ let v=document.getElementById('hx-in').value.trim().replace(/^#/,'');
+ if(v.length===3)v=v.split('').map(c=>c+c).join('');
+ if(!/^[0-9a-fA-F]{6}$/.test(v)){document.getElementById('hx-out').textContent='Invalid hex color';return;}
+ const r=parseInt(v.slice(0,2),16),g=parseInt(v.slice(2,4),16),b=parseInt(v.slice(4,6),16);
+ const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2/255*100;
+ const s=mx===mn?0:((mx-mn)/(255-Math.abs(mx+mn-255)))*100;
+ const h=mx===mn?0:(mx===r?((g-b)/(mx-mn)+(g<b?6:0)):mx===g?((b-r)/(mx-mn)+2):((r-g)/(mx-mn)+4))*60;
+ document.getElementById('hx-out').innerHTML='RGB: <b>'+r+', '+g+', '+b+'</b><br>rgb('+r+', '+g+', '+b+')<br>HSL ≈ '+Math.round(h)+'°, '+Math.round(s)+'%, '+Math.round(l)+'%';
+ document.getElementById('hx-swatch').style.background='#'+v.toLowerCase();
 }
 function rgbToHex(){
-  const raw=[document.getElementById('r-in').value,document.getElementById('g-in').value,document.getElementById('b-in').value];
-  const vals=raw.map(s=>String(s).trim());
-  if(vals.some(s=>!/^\d+$/.test(s))||vals.some(s=>+s<0||+s>255)){document.getElementById('rgb-out').textContent='Values must be 0-255';return;}
-  const r=+vals[0],g=+vals[1],b=+vals[2];
-  const h='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
-  document.getElementById('rgb-out').innerHTML='Hex: <b>'+h+'</b>';
-  document.getElementById('hx-swatch').style.background=h;
+ const raw=[document.getElementById('r-in').value,document.getElementById('g-in').value,document.getElementById('b-in').value];
+ const vals=raw.map(s=>String(s).trim());
+ if(vals.some(s=>!/^\d+$/.test(s))||vals.some(s=>+s<0||+s>255)){document.getElementById('rgb-out').textContent='Values must be 0-255';return;}
+ const r=+vals[0],g=+vals[1],b=+vals[2];
+ const h='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+ document.getElementById('rgb-out').innerHTML='Hex: <b>'+h+'</b>';
+ document.getElementById('hx-swatch').style.background=h;
 }
 hexToRgb();rgbToHex();
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

@@ -25,14 +25,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Morse Code Translator</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Morse Code Translator</h1>
 <h3>Text → Morse</h3>
 <textarea id="m-in" rows="5" placeholder="Enter text, e.g. HELLO WORLD" oninput="mEnc()"></textarea>
 <div class="result-box" id="m-enc-out" style="word-break:break-all"></div>
@@ -42,8 +42,8 @@
 <div class="btn-group"><button class="btn" onclick="mPlay()">▶ Play Morse audio</button><button class="btn" onclick="mSwap()">⇅ Move result up</button></div>
 <p class="tool-desc">Morse code is a time-honored encoding system that represents letters, digits and punctuation as sequences of dots (short signals) and dashes (long signals), invented for telegraphy in the 1830s and still used today by amateur radio operators, aviation beacons, and in emergency situations - the famous SOS distress signal is Morse code. Each letter maps to a unique pattern, for example A is <code>.-</code>, B is <code>-...</code>, and numbers each use five symbols.</p>
 <p class="tool-desc">This translator works in both directions: paste plain text and get International Morse code, or paste Morse (separate letters with spaces, words with <code>/</code>) and get readable text back. Type your message in the box and the conversion happens instantly as you type. You can also play the Morse audio using your browser's built-in sound synthesis, which is handy for learning or signaling practice. All conversion happens locally in JavaScript, so nothing is uploaded anywhere and the tool works offline once loaded.</p>
-      <h3>Related tools</h3>
-      <div class="related-tools">
+   <h3>Related tools</h3>
+   <div class="related-tools">
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="base32.html">Base32 encode/decode</a>
 <a class="btn btn-outline" href="text-to-binary.html">Text to binary</a>
@@ -59,11 +59,11 @@
 <a class="btn btn-outline" href="qr-code-generator.html">QR code generator</a>
 <a class="btn btn-outline" href="word-counter.html">Word counter</a>
 <a class="btn btn-outline" href="timestamp-converter.html">Timestamp converter</a></div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -78,5 +78,21 @@ function mPlay(){var s=document.getElementById('m-enc-out').textContent;if(!s){a
 var t=ctx.currentTime,u=0.07;function beep(d){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=600;o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d);t+=d+u;}
 for(var i=0;i<s.length;i++){var c=s[i];if(c==='.'){beep(u);}else if(c==='-'){beep(u*3);}else if(c===' '){t+=u*3;}else if(c==='/'){t+=u*5;}}}
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

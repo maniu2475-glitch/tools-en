@@ -52,7 +52,6 @@
 <li><a href="js-minifier.html">JavaScript Minifier</a></li>
 <li><a href="regex-tester.html">Regex Tester</a></li>
 <li><a href="html-minifier.html">HTML Minifier</a></li>
-<li><a href="url-encoder.html">URL Encoder / Decoder</a></li>
 </ul>
 </section>
 </main>
@@ -63,21 +62,37 @@ function q(s){return "'"+String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'"
 function aq(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function run(){var el=document.getElementById('el').value,act=document.getElementById('act').value,v=document.getElementById('val').value,tid=document.getElementById('tid').value.trim(),lab=document.getElementById('lab').value||'Click me',code='',attr='';
  switch(act){
-  case 'alert':code='alert('+q(v)+');';break;
-  case 'confirm':code='if(confirm('+q(v)+')){alert(\'OK pressed\');}else{alert(\'Cancel pressed\');}';break;
-  case 'href':code='location.href='+q(v)+';return false;';attr=' href="'+aq(v)+'"';break;
-  case 'newtab':code='window.open('+q(v)+',\'_blank\',\'noopener\');return false;';attr=' href="'+aq(v)+'" target="_blank" rel="noopener"';break;
-  case 'copy':code='navigator.clipboard.writeText('+q(v)+').then(function(){alert(\'Copied!\');},function(){alert(\'Copy failed\');});return false;';break;
-  case 'scroll':code='document.getElementById('+q(tid)+').scrollIntoView({behavior:\'smooth\'});return false;';break;
-  case 'toggle':code='var e=document.getElementById('+q(tid)+');e.style.display=(e.style.display===\'none\')?\'block\':\'none\';return false;';break;
-  case 'style':code='document.getElementById('+q(tid)+').style.cssText='+q(v)+';return false;';break;
-  case 'log':code='console.log('+q(v)+');';break;
-  default:code=v;}
- var tag='<'+el+attr+' onclick="'+aq(code)+'"'+(el==='img'?' alt="'+aq(lab)+'" src="image.png"':'')+(el==='div'||el==='span'?'':' style="padding:8px 14px"')+'>'+(el==='img'?'':'\n  '+aq(lab)+'\n</'+el+'>');
+ case 'alert':code='alert('+q(v)+');';break;
+ case 'confirm':code='if(confirm('+q(v)+')){alert(\'OK pressed\');}else{alert(\'Cancel pressed\');}';break;
+ case 'href':code='location.href='+q(v)+';return false;';attr=' href="'+aq(v)+'"';break;
+ case 'newtab':code='window.open('+q(v)+',\'_blank\',\'noopener\');return false;';attr=' href="'+aq(v)+'" target="_blank" rel="noopener"';break;
+ case 'copy':code='navigator.clipboard.writeText('+q(v)+').then(function(){alert(\'Copied!\');},function(){alert(\'Copy failed\');});return false;';break;
+ case 'scroll':code='document.getElementById('+q(tid)+').scrollIntoView({behavior:\'smooth\'});return false;';break;
+ case 'toggle':code='var e=document.getElementById('+q(tid)+');e.style.display=(e.style.display===\'none\')?\'block\':\'none\';return false;';break;
+ case 'style':code='document.getElementById('+q(tid)+').style.cssText='+q(v)+';return false;';break;
+ case 'log':code='console.log('+q(v)+');';break;
+ default:code=v;}
+ var tag='<'+el+attr+' onclick="'+aq(code)+'"'+(el==='img'?' alt="'+aq(lab)+'" src="image.png"':'')+(el==='div'||el==='span'?'':' style="padding:8px 14px"')+'>'+(el==='img'?'':'\n '+aq(lab)+'\n</'+el+'>');
  document.getElementById('out').value=tag;
  document.getElementById('msg').textContent='Result: '+code;}
 function copyOut(){var t=document.getElementById('out');t.select();try{document.execCommand('copy');}catch(e){}}
 run();
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

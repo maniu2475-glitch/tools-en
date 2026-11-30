@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Date Difference Calculator</h1>
 <p class="lead">Enter a start date and an end date to instantly see the exact duration between them: total days, weeks, months, years, and working (business) days.</p>
 <div class="grid-2">
@@ -56,7 +56,7 @@
 <details><summary><strong>How are business days counted?</strong></summary><p>Business days are Monday through Friday. Public holidays are not excluded because they vary by country, so add them manually if needed.</p></details>
 <details><summary><strong>Does it count leap years?</strong></summary><p>Yes. The calculation uses real calendar rules, so February 29 and leap years are fully accounted for.</p></details>
 <details><summary><strong>What if the end date is before the start date?</strong></summary><p>The tool swaps them automatically and always returns a positive duration.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -64,34 +64,50 @@
 <script>
 
 function ddCalc(){
-  const s=document.getElementById('dd-start').value, e=document.getElementById('dd-end').value;
-  if(!s||!e){ document.getElementById('dd-out').textContent='Please pick both dates.'; return; }
-  let d1=new Date(s+'T00:00:00'), d2=new Date(e+'T00:00:00');
-  if(d2<d1){ const t=d1; d1=d2; d2=t; }
-  const msDay=86400000;
-  let total=Math.round((d2-d1)/msDay);
-  const biz=document.getElementById('dd-biz').checked;
-  let bdays=0;
-  if(biz){
-    let d=new Date(d1);
-    for(let i=0;i<total;i++){ const w=d.getDay(); if(w!==0&&w!==6) bdays++; d=new Date(d.getTime()+msDay); }
-  }
-  // calendar breakdown: anchor on d1, add whole months, count remaining days
-  const addMonths=(base,n)=>{const last=new Date(base.getFullYear(),base.getMonth()+n+1,0).getDate();
-    return new Date(base.getFullYear(),base.getMonth()+n,Math.min(base.getDate(),last));};
-  const monthsBetween=(a,b)=>(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
-  let m=monthsBetween(d1,d2), anchor=addMonths(d1,m);
-  if(anchor>d2){ m--; anchor=addMonths(d1,m); }
-  let y=Math.floor(m/12), rem=m-y*12, day=Math.round((d2-anchor)/msDay);
-  const weeks=(total/7).toFixed(1);
-  document.getElementById('dd-out').innerHTML=
-   '<strong>Total days:</strong> '+total+'<br>'+
-   '<strong>Total weeks:</strong> '+weeks+'<br>'+
-   '<strong>Calendar:</strong> '+y+' years, '+rem+' months, '+day+' days<br>'+
-   (biz?('<strong>Business days (Mon–Fri):</strong> '+bdays+'<br><strong>Weekend days:</strong> '+(total-bdays)):'')+
-   '<br><span style="opacity:.7;font-size:.9em">From '+d1.toDateString()+' to '+d2.toDateString()+'</span>';
+ const s=document.getElementById('dd-start').value, e=document.getElementById('dd-end').value;
+ if(!s||!e){ document.getElementById('dd-out').textContent='Please pick both dates.'; return; }
+ let d1=new Date(s+'T00:00:00'), d2=new Date(e+'T00:00:00');
+ if(d2<d1){ const t=d1; d1=d2; d2=t; }
+ const msDay=86400000;
+ let total=Math.round((d2-d1)/msDay);
+ const biz=document.getElementById('dd-biz').checked;
+ let bdays=0;
+ if(biz){
+  let d=new Date(d1);
+  for(let i=0;i<total;i++){ const w=d.getDay(); if(w!==0&&w!==6) bdays++; d=new Date(d.getTime()+msDay); }
+ }
+ // calendar breakdown: anchor on d1, add whole months, count remaining days
+ const addMonths=(base,n)=>{const last=new Date(base.getFullYear(),base.getMonth()+n+1,0).getDate();
+  return new Date(base.getFullYear(),base.getMonth()+n,Math.min(base.getDate(),last));};
+ const monthsBetween=(a,b)=>(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());
+ let m=monthsBetween(d1,d2), anchor=addMonths(d1,m);
+ if(anchor>d2){ m--; anchor=addMonths(d1,m); }
+ let y=Math.floor(m/12), rem=m-y*12, day=Math.round((d2-anchor)/msDay);
+ const weeks=(total/7).toFixed(1);
+ document.getElementById('dd-out').innerHTML=
+  '<strong>Total days:</strong> '+total+'<br>'+
+  '<strong>Total weeks:</strong> '+weeks+'<br>'+
+  '<strong>Calendar:</strong> '+y+' years, '+rem+' months, '+day+' days<br>'+
+  (biz?('<strong>Business days (Mon–Fri):</strong> '+bdays+'<br><strong>Weekend days:</strong> '+(total-bdays)):'')+
+  '<br><span style="opacity:.7;font-size:.9em">From '+d1.toDateString()+' to '+d2.toDateString()+'</span>';
 }
 
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

@@ -27,14 +27,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive)</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">&#129520;</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free &bull; Private &bull; Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">&#129520;</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free &bull; Private &bull; Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>URL Encode / Decode</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>URL Encode / Decode</h1>
 <p style="line-height:1.9">Percent-encode text for safe use in URLs and query strings &mdash; or decode an existing encoded URL back to readable text.</p>
 <div class="grid-2">
 <div><h3>Raw text</h3>
@@ -50,11 +50,11 @@
 <div class="btn-group"><button class="btn btn-outline" onclick="ueSwap()">Use result as input</button>
 <button class="btn btn-outline" onclick="ueCopy()">Copy</button></div></div>
 </div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">URLs may only contain a small set of unreserved ASCII characters. Everything else &mdash; spaces, non-Latin letters, emoji, <code>?</code>, <code>&amp;</code>, <code>#</code> &mdash; must be <strong>percent-encoded</strong>: each byte of the UTF-8 representation becomes a <code>%</code> followed by two hex digits. The space character can be written as <code>%20</code> or, in form submissions, as <code>+</code>. JavaScript exposes two encoding functions with subtly different rules. <code>encodeURIComponent()</code> escapes everything except <code>A-Z a-z 0-9 - _ . ! ~ * ' ( )</code>, so it is the correct choice for encoding a single query-string value. <code>encodeURI()</code> leaves <code>; / ? : @ &amp; = + $ , #</code> intact, so it is used when normalising a complete URL where the structural characters must survive. Using the wrong one is the most common cause of double-encoding bugs and broken redirect parameters. On the decode side, <code>decodeURIComponent()</code> throws a <code>URIError</code> on malformed input such as a lone <code>%</code> or invalid UTF-8 sequences, which this tool catches and reports instead of silently mangling your data.</p>
-      <h3>Common uses</h3>
-      <p style="line-height:1.9">Build <code>?utm_source=</code> tracking links, embed a full URL inside another URL's query parameter (a &quot;redirect&quot; or <code>?next=</code> parameter), percent-encode an email subject for a <code>mailto:</code> link, escape search terms for an API call, or decode a messy copied link from an analytics dashboard. Because everything runs locally, credentials and tokens inside the URL you are debugging are never sent to any third-party service.</p>
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">URLs may only contain a small set of unreserved ASCII characters. Everything else &mdash; spaces, non-Latin letters, emoji, <code>?</code>, <code>&amp;</code>, <code>#</code> &mdash; must be <strong>percent-encoded</strong>: each byte of the UTF-8 representation becomes a <code>%</code> followed by two hex digits. The space character can be written as <code>%20</code> or, in form submissions, as <code>+</code>. JavaScript exposes two encoding functions with subtly different rules. <code>encodeURIComponent()</code> escapes everything except <code>A-Z a-z 0-9 - _ . ! ~ * ' ( )</code>, so it is the correct choice for encoding a single query-string value. <code>encodeURI()</code> leaves <code>; / ? : @ &amp; = + $ , #</code> intact, so it is used when normalising a complete URL where the structural characters must survive. Using the wrong one is the most common cause of double-encoding bugs and broken redirect parameters. On the decode side, <code>decodeURIComponent()</code> throws a <code>URIError</code> on malformed input such as a lone <code>%</code> or invalid UTF-8 sequences, which this tool catches and reports instead of silently mangling your data.</p>
+   <h3>Common uses</h3>
+   <p style="line-height:1.9">Build <code>?utm_source=</code> tracking links, embed a full URL inside another URL's query parameter (a &quot;redirect&quot; or <code>?next=</code> parameter), percent-encode an email subject for a <code>mailto:</code> link, escape search terms for an API call, or decode a messy copied link from an analytics dashboard. Because everything runs locally, credentials and tokens inside the URL you are debugging are never sent to any third-party service.</p>
 
 <h3>Related tools</h3>
 <div class="btn-group" style="flex-wrap:wrap"><a class="btn btn-outline" href="json-formatter.html">Json Formatter</a>
@@ -92,7 +92,7 @@
 <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes &mdash; completely free, no signup, no login, no usage limits.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. Everything is computed locally in your browser with JavaScript. Nothing is transmitted anywhere.</p></details>
 <details><summary><strong>Does it work offline / on mobile?</strong></summary><p>Yes. Once the page loads it works on any modern browser, desktop or mobile, even without a connection.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>&copy; 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">&#129520; Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -100,34 +100,50 @@
 <script>
 function ueSetOut(v){document.getElementById('ue-out').value=v;}
 function ueEnc(mode){
-  var s=document.getElementById('ue-in').value;
-  try{
-    var r;
-    if(mode==='component') r=encodeURIComponent(s);
-    else if(mode==='uri') r=encodeURI(s);
-    else r=encodeURIComponent(s).replace(/%20/g,'+').replace(/[!'()~]/g,function(c){return '%'+c.charCodeAt(0).toString(16).toUpperCase();});
-    ueSetOut(r);
-    document.getElementById('ue-status').textContent='Encoded '+s.length+' chars to '+r.length+' chars ('+mode+').';
-  }catch(e){document.getElementById('ue-status').textContent='Error: '+e.message;}
+ var s=document.getElementById('ue-in').value;
+ try{
+  var r;
+  if(mode==='component') r=encodeURIComponent(s);
+  else if(mode==='uri') r=encodeURI(s);
+  else r=encodeURIComponent(s).replace(/%20/g,'+').replace(/[!'()~]/g,function(c){return '%'+c.charCodeAt(0).toString(16).toUpperCase();});
+  ueSetOut(r);
+  document.getElementById('ue-status').textContent='Encoded '+s.length+' chars to '+r.length+' chars ('+mode+').';
+ }catch(e){document.getElementById('ue-status').textContent='Error: '+e.message;}
 }
 function ueDecode(formMode){
-  var s=document.getElementById('ue-out').value||document.getElementById('ue-in').value;
+ var s=document.getElementById('ue-out').value||document.getElementById('ue-in').value;
+ try{
+  var src=formMode? s.replace(/\+/g,' ') : s;
+  var r=decodeURIComponent(src);
+  document.getElementById('ue-out').value=r;
+  document.getElementById('ue-status').textContent='Decoded successfully.';
+ }catch(e){
   try{
-    var src=formMode? s.replace(/\+/g,' ') : s;
-    var r=decodeURIComponent(src);
-    document.getElementById('ue-out').value=r;
-    document.getElementById('ue-status').textContent='Decoded successfully.';
-  }catch(e){
-    try{
-      var r2=unescape(decodeURIComponent(encodeURI(s)));
-      document.getElementById('ue-out').value=r2;
-      document.getElementById('ue-status').textContent='Decoded with fallback (input had malformed sequences).';
-    }catch(e2){ document.getElementById('ue-status').textContent='Error: '+e.message+' - the input contains a malformed percent sequence.'; }
-  }
+   var r2=unescape(decodeURIComponent(encodeURI(s)));
+   document.getElementById('ue-out').value=r2;
+   document.getElementById('ue-status').textContent='Decoded with fallback (input had malformed sequences).';
+  }catch(e2){ document.getElementById('ue-status').textContent='Error: '+e.message+' - the input contains a malformed percent sequence.'; }
+ }
 }
 function ueSwap(){var i=document.getElementById('ue-in'),o=document.getElementById('ue-out');var t=i.value;i.value=o.value;o.value=t;}
 function ueCopy(){var o=document.getElementById('ue-out');o.select();o.setSelectionRange(0,999999);try{document.execCommand('copy');document.getElementById('ue-status').textContent='Copied.';}catch(e){}}
 
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

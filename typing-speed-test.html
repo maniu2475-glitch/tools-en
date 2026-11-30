@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Typing Speed Test</h1>
 <p class="lead">Press start and type the sample text for 60 seconds — get your gross WPM, net WPM and accuracy percentage at the finish line.</p>
 <div class="result-box" id="ts-sample" style="min-height:60px">Press Start to load a text.</div>
@@ -56,7 +56,7 @@
 <details><summary><strong>Gross vs net WPM?</strong></summary><p>Gross WPM counts every word typed; net WPM subtracts incorrect words. Net WPM is the honest number employers look at.</p></details>
 <details><summary><strong>Why 60 seconds?</strong></summary><p>One minute is long enough to smooth out bursts while staying focused; it's also the most common standardized test duration.</p></details>
 </div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -70,38 +70,54 @@ const TS_TEXTS=[
  "Coffee brews slowly in the morning kitchen as sunlight creeps across the floor and the city outside begins to hum with buses, bicycles and the first footsteps of the day."];
 let tsTimer=null, tsLeft=60, tsTarget='', tsStarted=false;
 function tsStart(){
-  clearInterval(tsTimer); tsLeft=60; tsStarted=false;
-  tsTarget=TS_TEXTS[Math.floor(Math.random()*TS_TEXTS.length)];
-  document.getElementById('ts-sample').textContent=tsTarget;
-  const inp=document.getElementById('ts-input'); inp.value=''; inp.disabled=false; inp.placeholder='Start typing — the clock starts with your first keypress.'; inp.focus();
-  document.getElementById('ts-btn').textContent='Restart test';
-  document.getElementById('ts-out').textContent='Time: 60s remaining | Progress: 0%';
+ clearInterval(tsTimer); tsLeft=60; tsStarted=false;
+ tsTarget=TS_TEXTS[Math.floor(Math.random()*TS_TEXTS.length)];
+ document.getElementById('ts-sample').textContent=tsTarget;
+ const inp=document.getElementById('ts-input'); inp.value=''; inp.disabled=false; inp.placeholder='Start typing — the clock starts with your first keypress.'; inp.focus();
+ document.getElementById('ts-btn').textContent='Restart test';
+ document.getElementById('ts-out').textContent='Time: 60s remaining | Progress: 0%';
 }
 document.addEventListener('DOMContentLoaded',function(){
-  const inp=document.getElementById('ts-input');
-  inp.addEventListener('input',function(){
-    if(!tsStarted){tsStarted=true;tsTimer=setInterval(tsTick,1000);}
-    const typed=inp.value, n=typed.length;
-    const prog=Math.min(100,Math.round(n/tsTarget.length*100));
-    document.getElementById('ts-out').textContent='Time: '+tsLeft+'s remaining | Progress: '+prog+'%';
-  });
+ const inp=document.getElementById('ts-input');
+ inp.addEventListener('input',function(){
+  if(!tsStarted){tsStarted=true;tsTimer=setInterval(tsTick,1000);}
+  const typed=inp.value, n=typed.length;
+  const prog=Math.min(100,Math.round(n/tsTarget.length*100));
+  document.getElementById('ts-out').textContent='Time: '+tsLeft+'s remaining | Progress: '+prog+'%';
+ });
 });
 function tsTick(){
-  tsLeft--;
-  if(tsLeft<=0){clearInterval(tsTimer);tsFinish();return;}
-  document.getElementById('ts-out').textContent=document.getElementById('ts-out').textContent.replace(/Time: \d+s/, 'Time: '+tsLeft+'s');
+ tsLeft--;
+ if(tsLeft<=0){clearInterval(tsTimer);tsFinish();return;}
+ document.getElementById('ts-out').textContent=document.getElementById('ts-out').textContent.replace(/Time: \d+s/, 'Time: '+tsLeft+'s');
 }
 function tsFinish(){
-  const inp=document.getElementById('ts-input'); inp.disabled=true;
-  const typed=inp.value.trim();
-  const typedWords=typed?typed.split(/\s+/).length:0;
-  const targetWords=tsTarget.trim().split(/\s+/).length;
-  let correct=0;
-  for(let i=0;i<typed.length;i++){ if(typed[i]===tsTarget[i]) correct++; }
-  const acc=typed.length?Math.round(correct/typed.length*100):0;
-  const net=Math.max(0,Math.round(typedWords*(acc/100)));
-  document.getElementById('ts-out').innerHTML='<strong>Time!</strong> Gross WPM: <strong>'+typedWords+'</strong> &nbsp;|&nbsp; Net WPM: <strong>'+net+'</strong> &nbsp;|&nbsp; Accuracy: <strong>'+acc+'%</strong> &nbsp;|&nbsp; ('+typedWords+'/'+targetWords+' words typed)';
+ const inp=document.getElementById('ts-input'); inp.disabled=true;
+ const typed=inp.value.trim();
+ const typedWords=typed?typed.split(/\s+/).length:0;
+ const targetWords=tsTarget.trim().split(/\s+/).length;
+ let correct=0;
+ for(let i=0;i<typed.length;i++){ if(typed[i]===tsTarget[i]) correct++; }
+ const acc=typed.length?Math.round(correct/typed.length*100):0;
+ const net=Math.max(0,Math.round(typedWords*(acc/100)));
+ document.getElementById('ts-out').innerHTML='<strong>Time!</strong> Gross WPM: <strong>'+typedWords+'</strong> &nbsp;|&nbsp; Net WPM: <strong>'+net+'</strong> &nbsp;|&nbsp; Accuracy: <strong>'+acc+'%</strong> &nbsp;|&nbsp; ('+typedWords+'/'+targetWords+' words typed)';
 }
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

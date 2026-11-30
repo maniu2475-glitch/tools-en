@@ -22,13 +22,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) &mdash; AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">&#128736;</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free &bull; Private &bull; Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">&#128736;</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free &bull; Private &bull; Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Area Converter (sqft, m², acres…)</h1>
 <p class="lead">Enter an area in any unit and see it converted to every other common area unit at once.</p>
 
@@ -71,8 +71,8 @@ function acCalc(){
  if(isNaN(v)){o.textContent='Enter a valid number.';return;}
  var base=v*AC_BASE[AC_UNIT], rows='';
  for(var k in AC_BASE){
-  var x=base/AC_BASE[k];
-  rows+=(k===AC_UNIT?'<strong>':'')+AC_NAME[k]+': '+(x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:2}):x.toPrecision(6))+(k===AC_UNIT?'</strong>':'')+'<br>';
+ var x=base/AC_BASE[k];
+ rows+=(k===AC_UNIT?'<strong>':'')+AC_NAME[k]+': '+(x>=1000?x.toLocaleString('en-US',{maximumFractionDigits:2}):x.toPrecision(6))+(k===AC_UNIT?'</strong>':'')+'<br>';
  }
  o.innerHTML='<strong>'+v+' '+AC_NAME[AC_UNIT]+'</strong> equals:<br>'+rows;
 }
@@ -80,5 +80,21 @@ document.getElementById('ac-val').addEventListener('input',function(){if(AC_UNIT
 acSet('m2');
 
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

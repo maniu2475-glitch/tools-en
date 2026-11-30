@@ -25,29 +25,29 @@
 </head>
 <body>
 <header class="site-header">
-  <div class="container header-inner">
-    <button class="menu-toggle" id="menuToggle" aria-label="menu">☰</button>
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
-    <nav class="main-nav" id="mainNav">
-      <a href="index.html#tool-json" data-tool="json">JSON</a>
-      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
-      <a href="index.html#tool-url" data-tool="url">URL</a>
-      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
-      <a href="index.html#tool-password" data-tool="password">Password</a>
-      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
-      <a href="index.html#tool-color" data-tool="color">Color</a>
-      <a href="index.html#tool-counter" data-tool="counter">Counter</a>
-      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
-      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
-      <a href="index.html#tool-unit" data-tool="unit">Units</a>
-      <a href="index.html#tool-case" data-tool="case">Case</a>
-      <a href="all-tools.html">All Tools</a>
-    </nav>
-  </div>
+ <div class="container header-inner">
+  <button class="menu-toggle" id="menuToggle" aria-label="menu">☰</button>
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+  <nav class="main-nav" id="mainNav">
+   <a href="index.html#tool-json" data-tool="json">JSON</a>
+   <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+   <a href="index.html#tool-url" data-tool="url">URL</a>
+   <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+   <a href="index.html#tool-password" data-tool="password">Password</a>
+   <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+   <a href="index.html#tool-color" data-tool="color">Color</a>
+   <a href="index.html#tool-counter" data-tool="counter">Counter</a>
+   <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+   <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+   <a href="index.html#tool-unit" data-tool="unit">Units</a>
+   <a href="index.html#tool-case" data-tool="case">Case</a>
+   <a href="all-tools.html">All Tools</a>
+  </nav>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-volumeconverter">
-      <h1>Volume Converter (liters · gallons · cups · ml · fl oz · quarts · pints)</h1>
+ <section class="tool-panel active" id="tool-volumeconverter">
+   <h1>Volume Converter (liters · gallons · cups · ml · fl oz · quarts · pints)</h1>
 <div class="opt-group"><select id="vol-from" class="wide"></select><label> to </label><select id="vol-to" class="wide"></select></div>
 <div class="opt-group"><input type="number" id="vol-input" value="1" step="any" style="width:100%" placeholder="Enter volume"></div>
 <div class="btn-group"><button class="btn" onclick="volConv()">Convert</button></div>
@@ -64,11 +64,11 @@ var base=v*volUnits[fi][1], r=base/volUnits[ti][1];
 document.getElementById('vol-out').innerHTML='<strong>'+v+' '+volUnits[fi][0]+' = '+(+r.toFixed(6))+' '+volUnits[ti][0]+'</strong>';}
 volFill();volConv();
 </script>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">Cooking recipes, chemistry labs, aquariums and fuel economy all measure volume, but they use wildly different units. This converter covers metric units (millilitres, litres, cubic metres), US customary units (teaspoons, tablespoons, fluid ounces, cups, pints, quarts, gallons), imperial units (imperial fluid ounces, pints, gallons) and cubic feet / cubic inches. All factors are exact legal definitions: 1 US gallon = 3.785411784 litres, 1 imperial gallon = 4.54609 litres, 1 US cup = 236.5882365 ml. Note that US and imperial cups, pints and gallons differ - a US gallon is about 0.83 imperial gallons - which is why British and American recipes never quite match. Use this tool to scale a recipe, convert a car's fuel tank size, check a drink label, or convert lab quantities. Everything is calculated in your browser with no signup, no ads inside the tool, and your input never leaves your device.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap">
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">Cooking recipes, chemistry labs, aquariums and fuel economy all measure volume, but they use wildly different units. This converter covers metric units (millilitres, litres, cubic metres), US customary units (teaspoons, tablespoons, fluid ounces, cups, pints, quarts, gallons), imperial units (imperial fluid ounces, pints, gallons) and cubic feet / cubic inches. All factors are exact legal definitions: 1 US gallon = 3.785411784 litres, 1 imperial gallon = 4.54609 litres, 1 US cup = 236.5882365 ml. Note that US and imperial cups, pints and gallons differ - a US gallon is about 0.83 imperial gallons - which is why British and American recipes never quite match. Use this tool to scale a recipe, convert a car's fuel tank size, check a drink label, or convert lab quantities. Everything is calculated in your browser with no signup, no ads inside the tool, and your input never leaves your device.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap">
 <a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
@@ -87,15 +87,31 @@ volFill();volConv();
 <a class="btn btn-outline" href="random-string-generator.html">Random string generator</a>
 <a class="btn btn-outline" href="chmod-calculator.html">Chmod calculator</a>
 <a class="btn btn-outline" href="regex-tester.html">Regex tester</a>
-      </div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   </div>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

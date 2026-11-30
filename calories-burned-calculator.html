@@ -24,13 +24,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Calories Burned Calculator</h1>
 <p class="lead">Choose an activity, enter your weight and how long you exercised — this calculator uses standard MET values to estimate the calories you burned.</p>
 <div class="grid-2">
@@ -73,25 +73,41 @@
 <details><summary><strong>What is a MET?</strong></summary><p>A Metabolic Equivalent of Task. 1 MET ≈ 1 kcal per kg per hour at rest. An activity rated 8 METs burns about 8× your resting rate.</p></details>
 <details><summary><strong>How accurate is this?</strong></summary><p>Typically within 10–20% for steady activities. Intervals, hills and fitness level cause real burn to vary.</p></details>
 <details><summary><strong>Why does weight matter?</strong></summary><p>Moving more mass costs more energy, so a 100 kg runner burns about 43% more calories than a 70 kg runner over the same session.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
 <script>
 function cbCalc(){
-  const met=parseFloat(document.getElementById('cb-act').value);
-  const w=parseFloat(document.getElementById('cb-w').value);
-  const min=parseFloat(document.getElementById('cb-min').value);
-  const out=document.getElementById('out');
-  if(isNaN(w)||w<=0||isNaN(min)||min<=0){ out.textContent='Enter a valid weight and duration.'; return; }
-  const kcal=met*3.5*w/200*min;
-  const act=document.getElementById('cb-act');
-  const name=act.options[act.selectedIndex].text;
-  out.innerHTML='<strong>'+kcal.toFixed(0)+' kcal</strong> burned<br><br>'+
-    'Activity: '+name+'<br>MET value: '+met+'<br>Weight: '+w+' kg · Duration: '+min+' min<br><br>'+
-    'Formula: kcal = MET × 3.5 × weight(kg) ÷ 200 × minutes';
+ const met=parseFloat(document.getElementById('cb-act').value);
+ const w=parseFloat(document.getElementById('cb-w').value);
+ const min=parseFloat(document.getElementById('cb-min').value);
+ const out=document.getElementById('out');
+ if(isNaN(w)||w<=0||isNaN(min)||min<=0){ out.textContent='Enter a valid weight and duration.'; return; }
+ const kcal=met*3.5*w/200*min;
+ const act=document.getElementById('cb-act');
+ const name=act.options[act.selectedIndex].text;
+ out.innerHTML='<strong>'+kcal.toFixed(0)+' kcal</strong> burned<br><br>'+
+  'Activity: '+name+'<br>MET value: '+met+'<br>Weight: '+w+' kg · Duration: '+min+' min<br><br>'+
+  'Formula: kcal = MET × 3.5 × weight(kg) ÷ 200 × minutes';
 }
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

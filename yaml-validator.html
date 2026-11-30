@@ -23,15 +23,15 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) &mdash; AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">&#128295;</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free &bull; Private &bull; Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">&#128295;</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free &bull; Private &bull; Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>YAML Validator & Formatter</h1>
-      <p class="tool-desc">Find YAML syntax errors with line numbers and preview the parsed structure.</p>
+ <section class="tool-panel active" id="tool-main">
+   <h1>YAML Validator & Formatter</h1>
+   <p class="tool-desc">Find YAML syntax errors with line numbers and preview the parsed structure.</p>
 <label>YAML input</label>
 <textarea id="yv-in" rows="14" placeholder="Paste YAML here..."></textarea>
 <div class="btn-group">
@@ -48,17 +48,17 @@
 <p class="footer-links" style="line-height:2"><a href="json-formatter.html">JSON Formatter</a> &middot; <a href="json-to-yaml.html">JSON to YAML</a> &middot; <a href="xml-formatter.html">XML Formatter</a> &middot; <a href="sql-formatter.html">SQL Formatter</a></p>
 <script>
 /* Minimal YAML parser good enough for config files: mappings, sequences,
-   scalars with quoting, comments, nested indentation, inline [] and {}. */
+  scalars with quoting, comments, nested indentation, inline [] and {}. */
 function yvLines(text){
  return text.replace(/\r\n?/g,'\n').split('\n');
 }
 function yvStripComment(s){
  var q=null;
  for(var i=0;i<s.length;i++){
-  var c=s[i];
-  if(q){ if(c===q&&s[i-1]!=='\\')q=null; }
-  else if(c==='"'||c==="'"){q=c;}
-  else if(c==='#'&&(i===0||/\s/.test(s[i-1]))){return s.slice(0,i);}
+ var c=s[i];
+ if(q){ if(c===q&&s[i-1]!=='\\')q=null; }
+ else if(c==='"'||c==="'"){q=c;}
+ else if(c==='#'&&(i===0||/\s/.test(s[i-1]))){return s.slice(0,i);}
  }
  return s;
 }
@@ -74,67 +74,67 @@ function yvScalar(v){
  if(v[0]==="'"&&v[v.length-1]==="'")return v.slice(1,-1).replace(/''/g,"'");
  if(v[0]==='['&&v[v.length-1]===']'){var inner=v.slice(1,-1).trim();if(!inner)return [];return inner.split(',').map(yvScalar);}
  if(v[0]==='{'&&v[v.length-1]==='}'){var o={};var body=v.slice(1,-1).trim();if(!body)return o;
-  body.split(',').forEach(function(p){var ix=p.indexOf(':');if(ix>0){o[p.slice(0,ix).trim()]=yvScalar(p.slice(ix+1));}});return o;}
+ body.split(',').forEach(function(p){var ix=p.indexOf(':');if(ix>0){o[p.slice(0,ix).trim()]=yvScalar(p.slice(ix+1));}});return o;}
  return v;
 }
 function yvParse(text){
  var raw=yvLines(text), lines=[], tabs=[];
  raw.forEach(function(l,i){
-  var indent=0;
-  for(var k=0;k<l.length;k++){var c=l[k];if(c===' '){indent++;}else if(c==='\t'){tabs.push(i+1);indent++;}else break;}
-  var body=yvStripComment(l).trim();
-  if(body!=='')lines.push({n:i+1,i:indent,t:body});
+ var indent=0;
+ for(var k=0;k<l.length;k++){var c=l[k];if(c===' '){indent++;}else if(c==='\t'){tabs.push(i+1);indent++;}else break;}
+ var body=yvStripComment(l).trim();
+ if(body!=='')lines.push({n:i+1,i:indent,t:body});
  });
  if(tabs.length)throw {line:tabs[0],msg:'Tab character found in indentation - YAML only allows spaces.'};
  if(!lines.length)return undefined;
  var pos=0;
  function block(ind){
-  if(pos>=lines.length)return null;
-  var isSeq=lines[pos].t==='-'||lines[pos].t.indexOf('- ' )===0;
-  var out= isSeq?[]:{};
-  var seen={};
-  while(pos<lines.length){
-   var L=lines[pos];
-   if(L.i<ind)break;
-   if(L.i>ind)throw {line:L.n,msg:'Unexpected indentation (line '+L.n+' is indented deeper than its parent).'};
-   if(isSeq){
-    if(!(L.t==='-'||L.t.indexOf('- ')===0))break;
-    var rest=L.t==='-'?'':L.t.slice(2).trim();
-    if(rest===''){pos++;out.push(block(nextIndent(ind)));}
-    else if(/^[^\s:]+\s*:/.test(rest)&&!/^["'].*["']\s*:/.test(rest===undefined?'':rest)===false||/^[A-Za-z0-9_.-]+\s*:/.test(rest)){
-     /* "- key: value" starts an inline mapping */
-     var mm=rest.match(/^([^:]+):\s*(.*)$/);
-     if(mm){
-      var o={};o[mm[1].trim()]=mm[2].trim()===''?null:yvScalar(mm[2]);
-      pos++;
-      while(pos<lines.length&&lines[pos].i>ind&&lines[pos].t.indexOf('- ')!==0){
-       var sub=lines[pos],sm=sub.t.match(/^([^:]+):\s*(.*)$/);
-       if(!sm)throw {line:sub.n,msg:'Expected "key: value" but found: '+sub.t};
-       var key=sm[1].trim();
-       if(key in o)throw {line:sub.n,msg:'Duplicate key "'+key+'".'};
-       o[key]= sm[2].trim()===''?block(nextIndent(sub.i)):yvScalar(sm[2]);
-       pos++;
-      }
-      out.push(o);
-     }else{
-      out.push(yvScalar(rest));pos++;
-     }
-    }else{out.push(yvScalar(rest));pos++;}
-   }else{
-    var m=L.t.match(/^([^:]+):(\s*(.*))?$/);
-    if(!m)throw {line:L.n,msg:'Expected "key: value" but found: '+L.t};
-    var k2=m[1].trim();
-    if(k2 in out)throw {line:L.n,msg:'Duplicate key "'+k2+'" in the same mapping.'};
-    var val=(m[3]||'').trim();
+ if(pos>=lines.length)return null;
+ var isSeq=lines[pos].t==='-'||lines[pos].t.indexOf('- ' )===0;
+ var out= isSeq?[]:{};
+ var seen={};
+ while(pos<lines.length){
+  var L=lines[pos];
+  if(L.i<ind)break;
+  if(L.i>ind)throw {line:L.n,msg:'Unexpected indentation (line '+L.n+' is indented deeper than its parent).'};
+  if(isSeq){
+  if(!(L.t==='-'||L.t.indexOf('- ')===0))break;
+  var rest=L.t==='-'?'':L.t.slice(2).trim();
+  if(rest===''){pos++;out.push(block(nextIndent(ind)));}
+  else if(/^[^\s:]+\s*:/.test(rest)&&!/^["'].*["']\s*:/.test(rest===undefined?'':rest)===false||/^[A-Za-z0-9_.-]+\s*:/.test(rest)){
+   /* "- key: value" starts an inline mapping */
+   var mm=rest.match(/^([^:]+):\s*(.*)$/);
+   if(mm){
+   var o={};o[mm[1].trim()]=mm[2].trim()===''?null:yvScalar(mm[2]);
+   pos++;
+   while(pos<lines.length&&lines[pos].i>ind&&lines[pos].t.indexOf('- ')!==0){
+    var sub=lines[pos],sm=sub.t.match(/^([^:]+):\s*(.*)$/);
+    if(!sm)throw {line:sub.n,msg:'Expected "key: value" but found: '+sub.t};
+    var key=sm[1].trim();
+    if(key in o)throw {line:sub.n,msg:'Duplicate key "'+key+'".'};
+    o[key]= sm[2].trim()===''?block(nextIndent(sub.i)):yvScalar(sm[2]);
     pos++;
-    out[k2]= val===''? block(nextIndent(ind)) : yvScalar(val);
    }
+   out.push(o);
+   }else{
+   out.push(yvScalar(rest));pos++;
+   }
+  }else{out.push(yvScalar(rest));pos++;}
+  }else{
+  var m=L.t.match(/^([^:]+):(\s*(.*))?$/);
+  if(!m)throw {line:L.n,msg:'Expected "key: value" but found: '+L.t};
+  var k2=m[1].trim();
+  if(k2 in out)throw {line:L.n,msg:'Duplicate key "'+k2+'" in the same mapping.'};
+  var val=(m[3]||'').trim();
+  pos++;
+  out[k2]= val===''? block(nextIndent(ind)) : yvScalar(val);
   }
-  return out;
+ }
+ return out;
  }
  function nextIndent(cur){
-  if(pos<lines.length&&lines[pos].i>cur)return lines[pos].i;
-  return cur+1;
+ if(pos<lines.length&&lines[pos].i>cur)return lines[pos].i;
+ return cur+1;
  }
  var res=block(lines[0].i);
  if(pos<lines.length)throw {line:lines[pos].n,msg:'Could not parse the rest of the document starting here.'};
@@ -145,28 +145,28 @@ function yvRun(){
  var st=document.getElementById('yv-status'), js=document.getElementById('yv-json');
  js.textContent='';
  try{
-  var r=yvParse(t);
-  st.textContent='\u2714 Valid YAML. Parsed '+ (Array.isArray(r)?('an array of '+r.length+' items'):(r===null?'an empty document':('an object with '+Object.keys(r).length+' keys.')));
-  js.textContent=JSON.stringify(r,null,2);
+ var r=yvParse(t);
+ st.textContent='\u2714 Valid YAML. Parsed '+ (Array.isArray(r)?('an array of '+r.length+' items'):(r===null?'an empty document':('an object with '+Object.keys(r).length+' keys.')));
+ js.textContent=JSON.stringify(r,null,2);
  }catch(e){
-  if(e&&e.line){st.textContent='\u2716 Line '+e.line+': '+e.msg;}
-  else{st.textContent='\u2716 '+((e&&e.message)||e);}
+ if(e&&e.line){st.textContent='\u2716 Line '+e.line+': '+e.msg;}
+ else{st.textContent='\u2716 '+((e&&e.message)||e);}
  }
 }
 function yvLoad(){
  document.getElementById('yv-in').value=
 'name: nightly-build\n'+
 'on:\n'+
-'  push:\n'+
-'    branches: [ main ]\n'+
+' push:\n'+
+'  branches: [ main ]\n'+
 'jobs:\n'+
-'  test:\n'+
-'    runs-on: ubuntu-latest\n'+
-'    steps:\n'+
-'      - name: Checkout\n'+
-'        uses: actions/checkout@v4\n'+
-'      - name: Run tests\n'+
-'        run: npm test\n';
+' test:\n'+
+'  runs-on: ubuntu-latest\n'+
+'  steps:\n'+
+'   - name: Checkout\n'+
+'    uses: actions/checkout@v4\n'+
+'   - name: Run tests\n'+
+'    run: npm test\n';
  yvRun();
 }
 function yvCopy(){var t=document.getElementById('yv-json').textContent;var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);document.getElementById('yv-status').textContent='JSON copied to clipboard.';}
@@ -175,8 +175,24 @@ yvLoad();
 </section>
 </main>
 <footer class="site-footer">
-  <div class="container"><p>&copy; 2026 ToolBox &bull; Runs 100% client-side &bull; No data uploaded</p></div>
+ <div class="container"><p>&copy; 2026 ToolBox &bull; Runs 100% client-side &bull; No data uploaded</p></div>
 </footer>
 <div class="ad-banner" id="ad-bottom"><div class="ad-placeholder-text">Ad slot (responsive banner) &mdash; AdSense code goes here</div></div>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

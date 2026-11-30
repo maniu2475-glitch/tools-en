@@ -22,13 +22,13 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
+ <section class="tool-panel active" id="tool-main">
 <h1>Random Letter Generator</h1>
 <p class="lead">Generate one or many random letters from A-Z, upper or lower case, or your own custom set. Uses the browser's cryptographic random source for fair picks.</p>
 
@@ -52,7 +52,7 @@
 <div class="faq-section">
 <h2>FAQ</h2>
 <details><summary><strong>How random is it?</strong></summary><p>It uses the browser's cryptographic random number generator, giving an exactly uniform distribution.</p></details><details><summary><strong>Can I generate from vowels only?</strong></summary><p>Yes — type AEIOU into the custom set field.</p></details><details><summary><strong>Can I get letters without repeats?</strong></summary><p>Uncheck 'Allow repeats' for a fair without-replacement draw.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -60,29 +60,45 @@
 <script>
 
 function rlPool(){
-  const custom=document.getElementById('rl-custom').value.replace(/\s+/g,'');
-  if(custom) return [...custom];
-  const c=document.getElementById('rl-case').value;
-  if(c==='upper') return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-  if(c==='lower') return 'abcdefghijklmnopqrstuvwxyz'.split('');
-  return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('');
+ const custom=document.getElementById('rl-custom').value.replace(/\s+/g,'');
+ if(custom) return [...custom];
+ const c=document.getElementById('rl-case').value;
+ if(c==='upper') return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+ if(c==='lower') return 'abcdefghijklmnopqrstuvwxyz'.split('');
+ return 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('');
 }
 function rnd(n){ // crypto-based
-  const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n;
+ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n;
 }
 function rlRun(){
-  const count=Math.min(500,Math.max(1,parseInt(document.getElementById('rl-count').value,10)||1));
-  const pool=rlPool();
-  const repeat=document.getElementById('rl-repeat').checked;
-  let bag=pool.slice(), result=[];
-  for(let i=0;i<count;i++){
-    if(!repeat&&bag.length===0) break;
-    const idx=repeat?rnd(pool.length):rnd(bag.length);
-    result.push(repeat?pool[idx]:bag.splice(idx,1)[0]);
-  }
-  document.getElementById('rl-out').textContent=result.join('');
+ const count=Math.min(500,Math.max(1,parseInt(document.getElementById('rl-count').value,10)||1));
+ const pool=rlPool();
+ const repeat=document.getElementById('rl-repeat').checked;
+ let bag=pool.slice(), result=[];
+ for(let i=0;i<count;i++){
+  if(!repeat&&bag.length===0) break;
+  const idx=repeat?rnd(pool.length):rnd(bag.length);
+  result.push(repeat?pool[idx]:bag.splice(idx,1)[0]);
+ }
+ document.getElementById('rl-out').textContent=result.join('');
 }
 function rlCopy(){ navigator.clipboard.writeText(document.getElementById('rl-out').textContent); }
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

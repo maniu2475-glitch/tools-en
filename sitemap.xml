@@ -2,639 +2,1184 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/base64.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/case-converter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/color-converter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/color-picker.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/cron-parser.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/csv-to-json.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/html-entities.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/image-to-base64.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/ip-lookup.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/json-formatter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/jwt-decoder.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/lorem-ipsum-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/markdown-editor.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/md5-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/number-converter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/password-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/password-strength.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/qr-code-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/slug-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/text-diff.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/text-sort.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/text-to-binary.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/timestamp-converter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/unit-converter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/url-encode-decode.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/url-parser.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/uuid-generator.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/word-counter.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/qr-scanner.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/base32.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/cron-generator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/aspect-ratio-calculator.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/random-string-generator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/percentage-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/chmod-calculator.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/regex-tester.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/bmi-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/age-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/loan-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/temperature-converter.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/random-number-generator.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/discount-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/compound-interest-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url>
-  <loc>https://maniu2475-glitch.github.io/tools-en/all-tools.html</loc>
-  <lastmod>2026-11-08</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
-</url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/json-to-csv.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/sha256-hash-generator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/remove-duplicate-lines.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/css-minifier.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/xml-formatter.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/date-difference-calculator.html</loc><lastmod>2026-11-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/roman-numeral-converter.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/tip-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/vat-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/pace-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/barcode-generator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/rot13-caesar-cipher.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/morse-code-translator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/number-to-words.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/hex-to-text.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/text-reverser.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url><url><loc>https://maniu2475-glitch.github.io/tools-en/json-to-yaml.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url><url><loc>https://maniu2475-glitch.github.io/tools-en/js-minifier.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url><url><loc>https://maniu2475-glitch.github.io/tools-en/gpa-calculator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url><url><loc>https://maniu2475-glitch.github.io/tools-en/random-letter-generator.html</loc><lastmod>2026-10-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>  <url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/percentage-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/chmod-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/regex-tester.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/bmi-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/age-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/loan-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/temperature-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/random-number-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/discount-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/compound-interest-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/all-tools.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/json-to-csv.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/sha256-hash-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/remove-duplicate-lines.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/css-minifier.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/xml-formatter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/date-difference-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/roman-numeral-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/tip-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/vat-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/pace-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/barcode-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/rot13-caesar-cipher.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/morse-code-translator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/number-to-words.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/hex-to-text.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/text-reverser.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/json-to-yaml.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/js-minifier.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/gpa-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/random-letter-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/binary-to-text.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/simple-interest-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/sql-formatter.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/word-frequency-counter.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/quadratic-equation-solver.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/hex-to-rgb.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/subnet-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/reading-time-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/markup-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/fuel-cost-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/dice-roller.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/coin-flip.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/countdown-timer.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/average-calculator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/random-color-generator.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/sleep-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/water-intake-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/calories-burned-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/ideal-weight-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/heart-rate-zone-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/fraction-calculator.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/sales-tax-calculator.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/stopwatch.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/inches-to-cm.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/typing-speed-test.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/pomodoro-timer.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/barcode-scanner.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/binary-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/lcm-gcd-calculator.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/random-team-generator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/text-to-speech.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/online-notepad.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/screen-resolution-checker.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/prime-number-checker.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/html-table-generator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/sleep-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/water-intake-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/calories-burned-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/ideal-weight-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/heart-rate-zone-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/fraction-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/sales-tax-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/stopwatch.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/inches-to-cm.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/typing-speed-test.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/pomodoro-timer.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/barcode-scanner.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/binary-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/lcm-gcd-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/random-team-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/text-to-speech.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/online-notepad.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/screen-resolution-checker.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/prime-number-checker.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/html-table-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/mortgage-calculator.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/calorie-deficit-calculator.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/protein-intake-calculator.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/electricity-cost-calculator.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/week-number-calculator.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/bmr-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/standard-deviation-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/split-bill-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/random-name-generator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/factorial-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/cm-to-feet.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/kg-to-lbs.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/savings-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/time-card-calculator.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/area-converter.html</loc><lastmod>2026-10-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/bmr-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/standard-deviation-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/split-bill-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/random-name-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/factorial-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/cm-to-feet.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/kg-to-lbs.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/savings-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/time-card-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/area-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/hours-calculator.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/password-strength-checker.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/leap-year-checker.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/grade-calculator.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/multiplication-table-generator.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/tally-counter.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/hex-to-ascii.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/csv-to-tsv.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/word-to-number.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/decimal-to-fraction.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/data-storage-converter.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/speed-converter.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/volume-converter.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/angle-converter.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/download-time-calculator.html</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/time-zone-converter.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/online-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/remove-line-breaks.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/credit-card-validator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/ratio-calculator.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/fahrenheit-to-celsius.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/base58-encoder-decoder.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/rounding-calculator.html</loc><lastmod>2026-11-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/mean-median-mode-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/cm-to-inches.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/time-zone-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/online-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/remove-line-breaks.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/credit-card-validator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/ratio-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/fahrenheit-to-celsius.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/base58-encoder-decoder.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/rounding-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/mean-median-mode-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/cm-to-inches.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/json-to-csv-converter.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/totp-generator.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/mac-address-lookup.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/color-contrast-checker.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/byte-counter.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/html-minifier.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/json-to-typescript.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/png-to-jpg.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/sha512-hash-generator.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/unix-permissions-calculator.html</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/time-zone-converter.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/online-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/remove-line-breaks.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/credit-card-validator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/ratio-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/time-zone-converter.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/online-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/remove-line-breaks.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/credit-card-validator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/ratio-calculator.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/sha1-hash-generator.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/yaml-validator.html</loc><lastmod>2026-11-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/roi-calculator.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/retirement-calculator.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/debt-payoff-calculator.html</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/ascii-table.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/curl-to-code.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/exif-viewer.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/fancy-text-generator.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/image-compressor.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/image-resizer.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/index.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/json-escape.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/ohms-law-calculator.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/user-agent-parser.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/yaml-to-json.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/sha1-hash-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/yaml-validator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/roi-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/retirement-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/debt-payoff-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/ascii-table.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/curl-to-code.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/exif-viewer.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/fancy-text-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/image-compressor.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/image-resizer.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/index.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/json-escape.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/ohms-law-calculator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/user-agent-parser.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/yaml-to-json.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/timezone-converter.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/markdown-to-html.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/crc32-checksum.html</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/find-and-replace.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/htpasswd-generator.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/whatsapp-link-generator.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/favicon-generator.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/image-watermark.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://maniu2475-glitch.github.io/tools-en/http-status-codes.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/json-path-evaluator.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/onclick-generator.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/phone-number-formatter.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/url-slug-generator.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/csv-to-json-converter.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/lorem-ipsum-generator.html</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/unicode-text-converter.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/html-entity-encoder.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://maniu2475-glitch.github.io/tools-en/gitignore-generator.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/favicon-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/image-watermark.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/http-status-codes.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/json-path-evaluator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/onclick-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/phone-number-formatter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/url-slug-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/csv-to-json-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/unicode-text-converter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/html-entity-encoder.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/gitignore-generator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/image-to-pdf.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/svg-to-png.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://maniu2475-glitch.github.io/tools-en/anagram-solver.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/base64-to-image.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/line-counter.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/xml-to-json.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/large-json-validator.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/large-csv-to-json.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/guide-large-json-files.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/about.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/privacy.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/writing.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://maniu2475-glitch.github.io/tools-en/writing-clarinet-gotchas.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>

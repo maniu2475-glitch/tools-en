@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why your streaming CSV parser silently corrupts data</title>
+<meta name="description" content="A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why your streaming CSV parser silently corrupts data">
+<meta property="og:description" content="A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why your streaming CSV parser silently corrupts data", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Why your streaming CSV parser silently corrupts data", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span><span class="logo-text">Online Toolbox</span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html#tool-json" data-tool="json">JSON</a>
+      <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+      <a href="index.html#tool-url" data-tool="url">URL</a>
+      <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+      <a href="index.html#tool-password" data-tool="password">Password</a>
+      <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+      <a href="index.html#tool-color" data-tool="color">Color</a>
+      <a href="index.html#tool-markdown" data-tool="markdown">Markdown</a>
+      <a href="index.html#tool-counter" data-tool="counter">Word Count</a>
+      <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+      <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+      <a href="index.html#tool-radix" data-tool="radix">Radix</a>
+      <a href="index.html#tool-unit" data-tool="unit">Units</a>
+      <a href="index.html#tool-case" data-tool="case">Case</a>
+      <a href="index.html#tool-textsort" data-tool="textsort">Text Tools</a>
+      <a href="index.html#tool-csv" data-tool="csv">CSV to JSON</a>
+      <a href="index.html#tool-uuid" data-tool="uuid">UUID</a>
+      <a href="index.html#tool-jwt" data-tool="jwt">JWT Decode</a>
+    </nav>
+  </div>
+</header>
+<main class="content" id="content">
+  <article class="guide writing-article">
+<h1>Why your streaming CSV parser silently corrupts data</h1>
+    <blockquote>
+    <p>A quoted field containing a comma is the most common thing in the world. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks them quietly.</p>
+    </blockquote>
+    <p>I spent a week building a CSV-to-JSON converter that runs entirely in the browser and never loads the whole file into memory. The interesting part was not the performance work — it was discovering that my first two attempts produced wrong data without ever throwing an error.</p>
+    <p>This post is about that failure mode, why it happens, and what the state machine has to track to avoid it. Every number below comes from a script you can run yourself; it is at the bottom.</p>
+    <hr>
+    <h2>The claim, stated precisely</h2>
+    <p>RFC 4180 allows a quoted field to contain the delimiter:</p>
+    <pre><code>id,name,note
+1,Alice,&quot;says hi, ok&quot;</code></pre>
+    <p>Three fields in row 2, because the comma is inside quotes — <a href="https://www.rfc-editor.org/rfc/rfc4180#section-2">RFC 4180 section 2</a> defines quoted fields specifically to allow delimiters and line breaks inside them. (RFC <a href="https://www.rfc-editor.org/rfc/rfc7111">7111</a> updates 4180, but only to add URI fragment identifiers for the media type; the format definition is unchanged.) Every CSV parser handles this correctly when it sees the string in one piece.</p>
+    <p>Now feed the same data to the parser in 10-byte chunks, which is what happens when you read a file with <a href="https://developer.mozilla.org/en-US/docs/Web/API/FileReader"><code>FileReader</code></a> or a <a href="https://nodejs.org/api/stream.html#readable-streams">Node readable stream</a>:</p>
+    <pre><code>line 1:  &quot;id,name,no&quot;    &quot;te\n1,Alice&quot;   ...</code></pre>
+    <p>The chunk boundary landed in the middle of <code>note</code>. A parser that treats each chunk as independent text produces this:</p>
+    <pre><code class="lang-json">[&quot;id&quot;,&quot;name&quot;,&quot;no&quot;]
+[&quot;te&quot;]
+[&quot;1&quot;,&quot;Alice&quot;]
+[&quot;&quot;,&quot;\&quot;says \&quot;\&quot;h&quot;]
+[&quot;i\&quot;\&quot;&quot;,&quot; ok\&quot;&quot;]</code></pre>
+    <p>Twelve rows where there should be four, with fields sliced in half. <strong>No exception was thrown.</strong> The output is valid-looking JSON containing garbage.</p>
+    <h2>How it compares</h2>
+    <p>Running the same 79-character input through both approaches at every chunk size from 1 to 20:</p>
+    <table>
+    <thead><tr><th>chunk size</th><th>correct parser</th><th>naive per-chunk split</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td>4 rows</td><td><strong>74 rows</strong></td></tr>
+    <tr><td>2</td><td>4 rows</td><td>39 rows</td></tr>
+    <tr><td>5</td><td>4 rows</td><td>18 rows</td></tr>
+    <tr><td>10</td><td>4 rows</td><td>12 rows</td></tr>
+    <tr><td>20</td><td>4 rows</td><td>8 rows</td></tr>
+    </tbody></table>
+    <p>The correct parser returns 4 rows at every chunk size and the results are byte-identical to parsing the whole string at once. The naive version&#x27;s output depends on where the boundaries happen to fall — which means it produces different wrong answers depending on your chunk size, your file, and your buffer implementation.</p>
+    <p>That last property is the nasty one. The bug is not reproducible from the data alone. It depends on the transport.</p>
+    <hr>
+    <h2>What the parser actually has to remember</h2>
+    <p>The state you need across a chunk boundary is not just &quot;am I inside quotes&quot;. There are two independent booleans, and getting one without the other is a subtle failure.</p>
+    <pre><code class="lang-js">var state = {
+  inQuotes: false,
+  // Saw a closing quote candidate, waiting for the next char to decide
+  // whether it was an escaped quote (&quot;&quot;) or the real end of the field.
+  quotePending: false
+};</code></pre>
+    <p><code>inQuotes</code> handles the obvious case. <code>quotePending</code> handles the case that breaks parsers written by people who know about the first one.</p>
+    <p>Consider this input, with the boundary marked:</p>
+    <pre><code>&quot;says &quot;&quot;hi&quot;&quot;&quot;     ← boundary lands between the two middle quotes
+        ^||</code></pre>
+    <p>Character by character:</p>
+    <ol>
+    <li><code>&quot;</code> at field start → <code>inQuotes = true</code></li>
+    <li><code>says </code> → appended</li>
+    <li><code>&quot;</code> → could be an escaped quote or the field ending. <strong>Cannot decide yet.</strong></li>
+    </ol>
+    <p>Set <code>quotePending = true</code>.</p>
+    <ol>
+    <li><strong>← chunk boundary here ←</strong></li>
+    <li><code>&quot;</code> → the parser now knows: it was an escape pair. Append one literal <code>&quot;</code> and</li>
+    </ol>
+    <p>clear <code>quotePending</code>.</p>
+    <ol>
+    <li><code>hi</code> → appended</li>
+    <li><code>&quot;</code> → <code>quotePending = true</code> again</li>
+    <li><code>&quot;</code> → escape pair, append <code>&quot;</code></li>
+    <li><code>&quot;</code> → <code>quotePending = true</code></li>
+    <li>end of file → <code>quotePending</code> still set with no following character.</li>
+    </ol>
+    <p>That is a field terminator, not an escape.</p>
+    <p>Step 5 is where a single-boolean parser fails. It sees <code>&quot;</code>, decides the field ended at step 3, sets <code>inQuotes = false</code>, and everything after that is parsed as unquoted text. The result is wrong and the parser has no way to know.</p>
+    <p>The code that gets this right is short — from my <code>feed()</code> function:</p>
+    <pre><code class="lang-js">if (state.inQuotes) {
+  if (state.quotePending) {
+    state.quotePending = false;
+    if (c === &#x27;&quot;&#x27;) {
+      state.field += &#x27;&quot;&#x27;;   // &quot;&quot; -&gt; one literal quote
+      continue;
+    }
+    // Not an escape: the quoted field ended, and this character
+    // belongs to whatever comes after it.
+    state.inQuotes = false;
+    // fall through to normal handling
+  } else if (c === &#x27;&quot;&#x27;) {
+    state.quotePending = true;
+    continue;
+  } else {
+    // Inside quotes, delimiter and newline are just characters.
+    if (c === &#x27;\n&#x27;) state.line++;
+    state.field += c;
+    continue;
+  }
+}</code></pre>
+    <p>The <code>fall through</code> comment is load-bearing: when <code>quotePending</code> resolves to &quot;field ended&quot;, the current character still has to be processed as normal input. It might be a delimiter, a newline, or the start of the next field&#x27;s opening quote. Skipping it loses a character; processing it twice duplicates one. Both are silent.</p>
+    <h2>The other boundaries you have to survive</h2>
+    <p>Quotes get the attention because they are the hardest, but the same &quot;remember across chunks&quot; problem shows up in three more places, all of which produced bugs in my implementation:</p>
+    <p><strong><code>\r\n</code> split across a boundary.</strong> A <code>\r</code> may be followed by <code>\n</code> (one line ending) or by anything else (a lone <code>\r</code> is also a line ending, per the older Mac convention). At the end of a chunk you cannot know which. You need a <code>crPending</code> flag, and you need to resolve it at the start of the next chunk.</p>
+    <p><strong>A UTF-8 BOM at byte zero.</strong> The byte order mark arrives as <code>\uFEFF</code> in the decoded text. If your first chunk happens to be three bytes long, the BOM is its own chunk and the &quot;first character&quot; logic has to be chunk-independent, not tied to <code>i === 0</code> in a loop over the whole string.</p>
+    <p><strong>The last row with no trailing newline.</strong> If the file does not end with a line terminator, the final row only completes at <code>finish()</code>. That is not a chunk-boundary bug exactly, but it is the same class of mistake: assuming the input ends cleanly.</p>
+    <h2>What still needs a single <code>finish()</code> call</h2>
+    <p>Not everything can be decided incrementally. An unterminated quote is only provable at the end:</p>
+    <pre><code class="lang-js">if (state.inQuotes) {
+  state.error = &#x27;Unclosed quoted field starting near line &#x27; + state.line;
+  return { ok: false, error: state.error, rows: state.rows };
+}</code></pre>
+    <p>Feeding <code>id,name\n1,&quot;never closed</code> in 5-byte chunks returns:</p>
+    <pre><code class="lang-json">{&quot;ok&quot;:false,&quot;error&quot;:&quot;Unclosed quoted field starting near line 2&quot;,&quot;rows&quot;:1}</code></pre>
+    <p>The row count is honest: one row parsed successfully before the broken one. A parser that returned <code>ok: true</code> here would be worse than useless, because truncated downloads are exactly the situation where you need the verdict.</p>
+    <hr>
+    <h2>Does keeping state cost anything?</h2>
+    <p>The reason to stream in the first place is memory. A state object with eight fields does not change that, and the measurement bears it out. A 28.3 MB file with 500,000 rows:</p>
+    <pre><code>size:     28.3 MB
+rows:     500,000
+time:     1,141 ms
+finish(): {&quot;ok&quot;:true,&quot;rows&quot;:500001,&quot;bytes&quot;:29666689}</code></pre>
+    <p>Memory stays proportional to the longest single row, not to the file. The 500,001 row count is correct — 500,000 data rows plus the header.</p>
+    <p>For comparison, the non-streaming version of the same tool parsed the file into a two-dimensional array first: <code>rows[i][j]</code> with every cell a separate JS string. That is roughly the file size again in UTF-16, so a 28 MB UTF-8 file becomes ~56 MB of strings, before any JSON output exists.</p>
+    <hr>
+    <h2>How to test this properly</h2>
+    <p>The mistake I made first was testing with whole strings. Every case passed. The bugs only appear when you vary the boundary.</p>
+    <p>If you are writing a streaming parser, the test that matters looks like this:</p>
+    <pre><code class="lang-js">const baseline = parse(wholeString, { chunkSize: wholeString.length });
+for (let cs = 1; cs &lt;= 20; cs++) {
+  const actual = parse(wholeString, { chunkSize: cs });
+  assert.deepEqual(actual, baseline, `chunk size ${cs}`);
+}</code></pre>
+    <p>Feeding the same input at every chunk size from 1 up to a few tens of bytes catches the entire class of bugs, because a boundary is guaranteed to land between every pair of adjacent characters at some point. It is slow and silly and it finds things.</p>
+    <p>Two more cases worth pinning explicitly:</p>
+    <ul>
+    <li>A quoted field containing the delimiter, the escape sequence <code>&quot;&quot;</code>, <strong>and</strong></li>
+    </ul>
+    <p>a newline, all in one field.</p>
+    <ul>
+    <li>A file whose last byte is inside a quoted field.</li>
+    </ul>
+    <h2>When not to write this yourself</h2>
+    <p>Be honest about the tradeoff: there are mature libraries for this. <code>csv-parse</code>, <code>fast-csv</code> and <code>papaparse</code> each see tens of millions of weekly downloads, and they have solved problems I have not thought about.</p>
+    <p>I wrote this one because the tool needed a parser that (a) carries state across <code>FileReader</code> slices, (b) emits rows as callbacks without holding them, and (c) ships as a single file with no build step. That is a narrower requirement than a general-purpose CSV library serves.</p>
+    <p>If you are parsing CSV on a server, use a library. If you are hand-rolling a parser for a browser tool, the state above is the minimum you need, and the only way to know you have it right is to vary the boundary and compare.</p>
+    <hr>
+    <h2>Reproducing this</h2>
+    <p>The experiment is one file, no dependencies, and runs in about two seconds:</p>
+    <pre><code class="lang-bash">node exp_quote_boundary.js</code></pre>
+    <p>It loads the real parser from the tool source, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script.</p>
+    <p>The parser itself is <code>csv-stream-core.js</code> — 198 lines, no dependencies, exported both as a CommonJS module and as a browser global so the same code runs in Node tests and in the page.</p>
+    <hr>
+    <p class="guide-src">Reproduce every number in this article: <code>node exp_quote_boundary.js</code> and <code>node verify_article.js</code>, both dependency-free. The parser is <code>csv-stream-core.js</code>, 198 lines.</p>
+    <div class="btn-group" style="flex-wrap:wrap">
+      <a class="btn btn-outline" href="writing.html">All writing</a>
+      <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
+      <a class="btn btn-outline" href="guide-large-json-files.html">Large JSON guide</a>
+    </div>
+  </article>
+</main>
+<!-- OUTBOUND-BEGIN -->
+<!-- OUTBOUND-END -->
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+</body>
+</html>

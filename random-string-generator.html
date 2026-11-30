@@ -25,15 +25,15 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Random String Generator</h1>
-      <div class="form-row">
+ <section class="tool-panel active" id="tool-main">
+   <h1>Random String Generator</h1>
+   <div class="form-row">
 <label>Length</label><input type="number" id="rs-len" value="32" min="1" max="4096">
 </div>
 <p class="tool-desc">Character sets:</p>
@@ -49,11 +49,11 @@
 <button class="btn btn-outline" onclick="rsCopy()">Copy all</button>
 </div>
 <textarea id="rs-output" rows="10" style="font-family:monospace" readonly></textarea>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">Need an API key, a test fixture, a coupon code, or a one-time token? This generator produces random strings of any length using the exact character sets you choose, and it sources its randomness from the browser crypto API (crypto.getRandomValues) rather than Math.random - the same primitive used for real cryptographic key material. That makes the output suitable for session identifiers, salts, and other security-sensitive values, not just placeholder text. Generate up to 100 strings at once, mix uppercase, lowercase, digits and symbols, and copy everything with one click. For human-memorable secrets, prefer the dedicated password generator; for raw entropy, use this tool.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap"><a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">Need an API key, a test fixture, a coupon code, or a one-time token? This generator produces random strings of any length using the exact character sets you choose, and it sources its randomness from the browser crypto API (crypto.getRandomValues) rather than Math.random - the same primitive used for real cryptographic key material. That makes the output suitable for session identifiers, salts, and other security-sensitive values, not just placeholder text. Generate up to 100 strings at once, mix uppercase, lowercase, digits and symbols, and copy everything with one click. For human-memorable secrets, prefer the dedicated password generator; for raw entropy, use this tool.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap"><a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
 <a class="btn btn-outline" href="qr-code-generator.html">QR code generator</a>
@@ -85,38 +85,54 @@
 <a class="btn btn-outline" href="cron-generator.html">Cron job generator</a>
 <a class="btn btn-outline" href="aspect-ratio-calculator.html">Aspect ratio calculator</a>
 <a class="btn btn-outline" href="random-string-generator.html">Random string generator</a></div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
 <script src="extra.js"></script>
 <script>
 function rsGen(){
-  let pool='';
-  if(document.getElementById('rs-upper').checked) pool+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  if(document.getElementById('rs-lower').checked) pool+='abcdefghijklmnopqrstuvwxyz';
-  if(document.getElementById('rs-digits').checked) pool+='0123456789';
-  if(document.getElementById('rs-symbols').checked) pool+='!@#$%^&*()-_=+[]{};:,.?/';
-  const out=document.getElementById('rs-output');
-  if(!pool){ out.value='Select at least one character set.'; return; }
-  const len=Math.max(1,Math.min(4096,+document.getElementById('rs-len').value||32));
-  const count=Math.max(1,Math.min(100,+document.getElementById('rs-count').value||1));
-  const rnd=new Uint32Array(len*count);
-  crypto.getRandomValues(rnd);
-  let res=[];
-  for(let c=0;c<count;c++){
-    let s='';
-    for(let i=0;i<len;i++) s+=pool[rnd[c*len+i]%pool.length];
-    res.push(s);
-  }
-  out.value=res.join('\n');
+ let pool='';
+ if(document.getElementById('rs-upper').checked) pool+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ if(document.getElementById('rs-lower').checked) pool+='abcdefghijklmnopqrstuvwxyz';
+ if(document.getElementById('rs-digits').checked) pool+='0123456789';
+ if(document.getElementById('rs-symbols').checked) pool+='!@#$%^&*()-_=+[]{};:,.?/';
+ const out=document.getElementById('rs-output');
+ if(!pool){ out.value='Select at least one character set.'; return; }
+ const len=Math.max(1,Math.min(4096,+document.getElementById('rs-len').value||32));
+ const count=Math.max(1,Math.min(100,+document.getElementById('rs-count').value||1));
+ const rnd=new Uint32Array(len*count);
+ crypto.getRandomValues(rnd);
+ let res=[];
+ for(let c=0;c<count;c++){
+  let s='';
+  for(let i=0;i<len;i++) s+=pool[rnd[c*len+i]%pool.length];
+  res.push(s);
+ }
+ out.value=res.join('\n');
 }
 function rsCopy(){ navigator.clipboard.writeText(document.getElementById('rs-output').value).then(()=>alert('Copied!')); }
 document.addEventListener('DOMContentLoaded', rsGen);
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

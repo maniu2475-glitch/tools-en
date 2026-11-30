@@ -25,14 +25,14 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Code 128 Barcode Generator</h1>
+ <section class="tool-panel active" id="tool-main">
+   <h1>Code 128 Barcode Generator</h1>
 <h3>Code 128 barcode</h3>
 <input id="bc-in" type="text" value="Hello-123" style="width:100%;padding:10px;font-size:16px" oninput="bcDraw()">
 <div class="btn-group">
@@ -44,8 +44,8 @@
 <div id="bc-out" style="margin:16px 0"></div>
 <p class="tool-desc">Code 128 is one of the most widely used barcode symbologies in logistics, shipping and inventory management. Unlike simple numeric formats such as EAN/UPC, Code 128 can encode all 128 ASCII characters, making it suitable for serial numbers, order IDs, tracking codes and any alphanumeric label. Its compact high-density design and built-in checksum digit make scanners read it reliably even at small sizes, which is why warehouses, couriers and point-of-sale systems rely on it worldwide.</p>
 <p class="tool-desc">Enter any text and this generator draws a print-ready Code 128 barcode instantly - no accounts, no watermarks, no limits. Adjust the bar height and scale to match your printer, then download the barcode as a PNG image at 2x resolution or as a scalable SVG file for print shops. The barcode is rendered entirely by JavaScript in your browser, so the data you encode (which may include confidential order or customer IDs) is never transmitted anywhere. It is perfect for one-off shipping labels, asset tags, event tickets or classroom projects.</p>
-      <h3>Related tools</h3>
-      <div class="related-tools">
+   <h3>Related tools</h3>
+   <div class="related-tools">
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="base32.html">Base32 encode/decode</a>
 <a class="btn btn-outline" href="text-to-binary.html">Text to binary</a>
@@ -61,11 +61,11 @@
 <a class="btn btn-outline" href="qr-code-generator.html">QR code generator</a>
 <a class="btn btn-outline" href="word-counter.html">Word counter</a>
 <a class="btn btn-outline" href="timestamp-converter.html">Timestamp converter</a></div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -89,5 +89,21 @@ function bcSvg(){var svg=document.getElementById('bc-svg');if(!svg)return;var xm
 var a=document.createElement('a');a.download='barcode.svg';a.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);a.click();}
 bcDraw();
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>

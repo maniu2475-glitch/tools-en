@@ -1,0 +1,187 @@
+/* Large JSON Validator 页面样式
+   沿用 style.css 的变量与节奏，不引入新的设计语言。 */
+
+.lj-drop {
+  border: 2px dashed var(--border, #d7dbe8);
+  border-radius: var(--radius, 12px);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .18s, background .18s;
+  background: #fafbff;
+  color: var(--text-light, #667085);
+}
+.lj-drop:hover,
+.lj-drop:focus-visible {
+  border-color: var(--primary, #4f6ef7);
+  background: rgba(79, 110, 247, .045);
+  outline: none;
+}
+.lj-drop.lj-dragover {
+  border-color: var(--primary, #4f6ef7);
+  background: rgba(79, 110, 247, .09);
+}
+.lj-drop-icon {
+  font-size: 30px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.lj-drop strong { color: var(--text, #1d2433); }
+.lj-drop-hint {
+  font-size: 12.5px;
+  margin-top: 6px;
+  color: var(--text-light, #667085);
+}
+
+/* 进度 */
+.lj-progress { margin: 16px 0 4px; }
+.lj-bar {
+  height: 8px;
+  background: #e8ecf6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lj-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4f6ef7, #7b93ff);
+  border-radius: 999px;
+  transition: width .12s linear;
+}
+.lj-progress-text {
+  font-size: 13px;
+  color: var(--text-light, #667085);
+  margin-top: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 结果 */
+.lj-result { margin-top: 18px; }
+.lj-verdict {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 650;
+  padding: 14px 16px;
+  border-radius: 10px;
+}
+.lj-verdict.lj-ok { background: #e9f8ef; color: #12703a; }
+.lj-verdict.lj-bad { background: #fdecec; color: #a32020; }
+.lj-badge {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 15px;
+  flex: 0 0 auto;
+}
+.lj-ok .lj-badge { background: #12703a; color: #fff; }
+.lj-bad .lj-badge { background: #a32020; color: #fff; }
+
+.lj-meta {
+  font-size: 13px;
+  color: var(--text-light, #667085);
+  margin: 8px 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lj-stats {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.lj-stats th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-light, #667085);
+  padding: 8px 0;
+  width: 55%;
+  border-bottom: 1px solid #eef1f8;
+}
+.lj-stats td {
+  text-align: right;
+  font-weight: 600;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef1f8;
+  font-variant-numeric: tabular-nums;
+  color: var(--text, #1d2433);
+}
+
+.lj-errmsg {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #fff7f7;
+  border-left: 3px solid #d64545;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #7a1a1a;
+  overflow-wrap: anywhere;
+}
+
+.lj-note {
+  font-size: 12.5px;
+  color: var(--text-light, #667085);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .lj-drop { padding: 24px 14px; }
+  .lj-verdict { font-size: 17px; padding: 12px 13px; }
+  .lj-stats th { width: 50%; }
+}
+
+/* ── Large CSV to JSON 选项区 ── */
+.lc-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin: 16px 0 4px;
+  padding: 14px 16px;
+  background: #f7f9fe;
+  border-radius: 10px;
+  font-size: 13.5px;
+}
+.lc-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light, #667085);
+}
+.lc-opt select {
+  padding: 6px 9px;
+  border: 1px solid #d7dbe8;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text, #1d2433);
+  font-size: 13.5px;
+  font-family: inherit;
+}
+.lc-opt-check {
+  flex-basis: 100%;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.lc-opt-check input { margin-top: 2px; }
+
+.lc-preview {
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre;
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: #f7f9fe;
+  border: 1px solid #e8ecf6;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 8px 0 12px;
+  color: #2a3346;
+}
+
+@media (max-width: 560px) {
+  .lc-opts { flex-direction: column; gap: 12px; }
+}

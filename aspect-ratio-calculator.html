@@ -25,15 +25,15 @@
 <body>
 <div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
-    <span class="tagline">Free • Private • Browser-side</span>
-  </div>
+ <div class="container header-inner">
+  <a class="logo" href="index.html#home"><span class="logo-icon">🧰</span> <span>Online Toolbox</span></a>
+  <span class="tagline">Free • Private • Browser-side</span>
+ </div>
 </header>
 <main class="content" id="content">
-  <section class="tool-panel active" id="tool-main">
-      <h1>Aspect Ratio Calculator</h1>
-      <div class="grid-2">
+ <section class="tool-panel active" id="tool-main">
+   <h1>Aspect Ratio Calculator</h1>
+   <div class="grid-2">
 <div>
 <h3>Original size</h3>
 <label>Width</label><input type="number" id="ar-w1" value="1920" oninput="arCalc()">
@@ -55,11 +55,11 @@
 <button class="btn btn-outline" onclick="arSet(9,16)">9:16 vertical</button>
 <button class="btn btn-outline" onclick="arSet(2,3)">2:3 photo</button>
 </div>
-      <hr>
-      <h2>About this tool</h2>
-      <p style="line-height:1.9">Whenever you resize an image, thumbnail, or video, keeping the aspect ratio is what prevents stretched or squashed results. This calculator does the math for you: enter the original dimensions, then type either a target width or a target height, and the matching dimension appears instantly. It also reduces the ratio to its simplest form (1920x1080 becomes 16:9) so you can compare against standard formats at a glance. Designers use it to check whether footage fits a frame, developers to compute responsive image sizes, and video editors to letterbox correctly for social platforms. Quick buttons for the most common ratios - 16:9, 4:3, 1:1, 21:9 and 9:16 vertical - make one-off conversions a single click.</p>
-      <h3>Related tools</h3>
-      <div class="btn-group" style="flex-wrap:wrap"><a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
+   <hr>
+   <h2>About this tool</h2>
+   <p style="line-height:1.9">Whenever you resize an image, thumbnail, or video, keeping the aspect ratio is what prevents stretched or squashed results. This calculator does the math for you: enter the original dimensions, then type either a target width or a target height, and the matching dimension appears instantly. It also reduces the ratio to its simplest form (1920x1080 becomes 16:9) so you can compare against standard formats at a glance. Designers use it to check whether footage fits a frame, developers to compute responsive image sizes, and video editors to letterbox correctly for social platforms. Quick buttons for the most common ratios - 16:9, 4:3, 1:1, 21:9 and 9:16 vertical - make one-off conversions a single click.</p>
+   <h3>Related tools</h3>
+   <div class="btn-group" style="flex-wrap:wrap"><a class="btn btn-outline" href="json-formatter.html">JSON Formatter</a>
 <a class="btn btn-outline" href="base64.html">Base64 encode/decode</a>
 <a class="btn btn-outline" href="url-encode-decode.html">URL encode/decode</a>
 <a class="btn btn-outline" href="qr-code-generator.html">QR code generator</a>
@@ -91,11 +91,11 @@
 <a class="btn btn-outline" href="cron-generator.html">Cron job generator</a>
 <a class="btn btn-outline" href="aspect-ratio-calculator.html">Aspect ratio calculator</a>
 <a class="btn btn-outline" href="random-string-generator.html">Random string generator</a></div>
-      <h3>Frequently asked questions</h3>
-      <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
+   <h3>Frequently asked questions</h3>
+   <div style="line-height:1.9"><details><summary><strong>Is this tool really free?</strong></summary><p>Yes, completely free with no signup, no login and no usage limits. Just open the page and use it.</p></details>
 <details><summary><strong>Is my data uploaded to a server?</strong></summary><p>No. All processing happens locally in your browser - your data never leaves your device, so even sensitive content stays private.</p></details>
 <details><summary><strong>Which browsers are supported?</strong></summary><p>All modern browsers including Chrome, Edge, Firefox and Safari, on both desktop and mobile.</p></details></div>
-  </section>
+ </section>
 </main>
 <footer class="site-footer"><div class="container"><p>© 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">🧰 Online Toolbox</a></p></div></footer>
 <script src="app.js"></script>
@@ -103,21 +103,37 @@
 <script>
 function gcd(a,b){ return b? gcd(b, a%b) : a; }
 function arCalc(mode){
-  const w1=+document.getElementById('ar-w1').value, h1=+document.getElementById('ar-h1').value;
-  const w2=+document.getElementById('ar-w2').value, h2=+document.getElementById('ar-h2').value;
-  const out=document.getElementById('ar-out');
-  if(!w1||!h1){ out.textContent='Enter original width and height.'; return; }
-  const g=gcd(w1,h1), rw=w1/g, rh=h1/g;
-  let line='Ratio: '+w1+':'+h1+' = '+rw+':'+rh+' ('+(w1/h1).toFixed(4)+':1)';
-  if(mode==='w' && w2>0) line+='\nNew height for width '+w2+': '+Math.round(w2*h1/w1)+' px';
-  else if(mode==='h' && h2>0) line+='\nNew width for height '+h2+': '+Math.round(h2*w1/h1)+' px';
-  out.textContent = line;
+ const w1=+document.getElementById('ar-w1').value, h1=+document.getElementById('ar-h1').value;
+ const w2=+document.getElementById('ar-w2').value, h2=+document.getElementById('ar-h2').value;
+ const out=document.getElementById('ar-out');
+ if(!w1||!h1){ out.textContent='Enter original width and height.'; return; }
+ const g=gcd(w1,h1), rw=w1/g, rh=h1/g;
+ let line='Ratio: '+w1+':'+h1+' = '+rw+':'+rh+' ('+(w1/h1).toFixed(4)+':1)';
+ if(mode==='w' && w2>0) line+='\nNew height for width '+w2+': '+Math.round(w2*h1/w1)+' px';
+ else if(mode==='h' && h2>0) line+='\nNew width for height '+h2+': '+Math.round(h2*w1/h1)+' px';
+ out.textContent = line;
 }
 function arSet(a,b){
-  document.getElementById('ar-w1').value=a*160;
-  document.getElementById('ar-h1').value=b*160;
-  arCalc();
+ document.getElementById('ar-w1').value=a*160;
+ document.getElementById('ar-h1').value=b*160;
+ arCalc();
 }
 </script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
 </body>
 </html>
