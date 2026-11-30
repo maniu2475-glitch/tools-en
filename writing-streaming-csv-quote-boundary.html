@@ -4,22 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why Your Streaming CSV Parser Silently Corrupts Data</title>
-<meta name="description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.">
+<title>Streaming CSV parsing: the quote boundary - piknova tools</title>
+<meta name="description" content="A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.">
 <meta name="author" content="ToolBox">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4f6ef7">
 <link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why Your Streaming CSV Parser Silently Corrupts Data">
-<meta property="og:description" content="A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.">
+<meta property="og:title" content="Streaming CSV parsing: the quote boundary - piknova tools">
+<meta property="og:description" content="A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="guide.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why Your Streaming CSV Parser Silently Corrupts Data", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A quoted CSV field split across two read boundaries breaks most hand-rolled parsers silently. Measured reproduction, the state machine that fixes it, how small real chunks get, and which mature libraries actually survive it.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Why Your Streaming CSV Parser Silently Corrupts Data", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Streaming CSV parsing: the quote boundary - piknova tools", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Streaming CSV parsing: the quote boundary - piknova tools", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -182,6 +182,37 @@ for (let cs = 1; cs &lt;= 20; cs++) {
     <ul>
     <li>A file whose last byte is inside a quoted field.</li>
     </ul>
+    <h3>That test cannot tell you the parser is right</h3>
+    <p>I published the loop above, and then my own reference implementation failed it in the other direction. It passed every chunk size on every fixture I had, and it was still wrong three ways.</p>
+    <p>This is the part that took me embarrassingly long to internalise: varying the chunk size only proves the answer does not depend on how the input was sliced. An implementation that is wrong <em>identically at every offset</em> passes the whole loop. The loop has no opinion about whether the parse is correct, only about whether it is stable.</p>
+    <p>Here is the parser I had shipped as the &quot;correct&quot; one in my own test harness. Three inputs, three ways to be wrong, no error reported in any of them:</p>
+    <table>
+    <thead><tr><th>input</th><th>what it returned</th><th>what Python&#x27;s <code>csv</code> and <code>csv-parse</code> return</th></tr></thead>
+    <tbody>
+    <tr><td><code>ab\rcd,e\n</code></td><td><code>[[&quot;abcd&quot;,&quot;e&quot;]]</code> — CR silently dropped</td><td><code>[[&quot;ab&quot;],[&quot;cd&quot;,&quot;e&quot;]]</code></td></tr>
+    <tr><td><code>a,b\rc,d\r</code></td><td><code>[[&quot;a&quot;,&quot;bc&quot;,&quot;d&quot;]]</code> — lone CR not a row break</td><td><code>[[&quot;a&quot;,&quot;b&quot;],[&quot;c&quot;,&quot;d&quot;]]</code></td></tr>
+    <tr><td><code>ab&quot;cd,e\n</code></td><td><code>[[&quot;abcd,e\n&quot;]]</code> — mid-field quote ate the rest</td><td><code>[[&quot;ab&quot;cd&quot;,&quot;e&quot;]]</code></td></tr>
+    </tbody></table>
+    <p>The third one is the interesting failure. A <code>&quot;</code> that is not at the start of a field is a literal character, not the open of a quoted section. Get that wrong and the parser enters quoted mode and consumes the rest of the file as one field — silently, with a plausible-looking result. That is exactly the shape of the bug this whole article is about, committed by the article&#x27;s own reference implementation.</p>
+    <h3>The missing half: a second opinion</h3>
+    <p>So the loop needs a partner. Stability is one property; correctness is another, and correctness has to come from outside your implementation:</p>
+    <ol>
+    <li><strong>Generate inputs with a reference writer, not by hand.</strong> Hand-written cases</li>
+    </ol>
+    <p>encode your own misunderstanding of the format. <code>Python</code>&#x27;s <code>csv.writer</code> produces valid CSV by construction, so its output can be the expected value without you deciding anything.</p>
+    <ol>
+    <li><strong>Round-trip it.</strong> Writer produces text, your parser consumes it, compare</li>
+    </ol>
+    <p>against what the writer was given. Three hundred generated cases, each containing commas, quotes, CR, LF, CRLF and non-ASCII, found my three bugs in seconds.</p>
+    <ol>
+    <li><strong>Cross-check a second reader</strong> when a case is genuinely ambiguous. <code>\r</code></li>
+    </ol>
+    <p>inside an unquoted field is a good example: RFC 4180 does not spell out whether it terminates the record, and implementations disagree. Python&#x27;s <code>csv</code> with <code>newline=&#x27;&#x27;</code> treats it as a row break, and so does <code>csv-parse</code>. When two independent implementations agree, adopt their answer. When they do not, pick one, write it down, and test against your own choice.</p>
+    <p>A stability test and a differential test catch different things and neither substitutes for the other. My harness now runs both:</p>
+    <pre><code>stability:   300/300 inputs identical at every chunk size
+differential: 300/300 inputs match Python&#x27;s csv reader</code></pre>
+    <p>Before the differential half existed, the first line was fully green and the parser was broken.</p>
+    <p>Both halves are in <a href="https://github.com/maniu2475-glitch/chunk-probe">chunk-probe</a>, which is a small dependency-free Node script that runs the stability loop against a set of deliberately wrong parsers and reports which fixtures can actually distinguish right from wrong. <code>audit-fuzz.js</code> in that repo is the differential half.</p>
     <h2>How small do real chunks get?</h2>
     <p>The obvious objection: &quot;chunk size 1 to 20 is artificial. Production streams arrive in 16 KB or 64 KB pieces, so none of this happens.&quot;</p>
     <p>That is what I assumed. It is wrong, and the reason is worth knowing.</p>
@@ -266,8 +297,7 @@ sax          18 fixtures, 0 differences</code></pre>
     <p>It loads the real parser from the tool source, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script.</p>
     <p>The parser itself is <code>csv-stream-core.js</code> — 198 lines, no dependencies, exported both as a CommonJS module and as a browser global so the same code runs in Node tests and in the page.</p>
     <hr>
-    <p class="guide-src">Reproduce every number in this article: <code>node exp_quote_boundary.js</code> and <code>node exp_chunking_generality.js</code>, both dependency-free. The parser is <code>csv</code>, 198 lines.</p>
-    <p class="guide-src">The method in this post is packaged as a zero-dependency tool: <a href="https://github.com/maniu2475-glitch/chunk-probe">chunk-probe</a> &mdash; it runs the same input at every chunk size from 1 to N and reports every case where the answer changes.</p>
+    <p class="guide-src">Reproduce every number in this article: <code>node chunk-probe.js</code> and <code>node audit-fuzz.js</code>, both dependency-free. The parser is <code>csv</code>, 198 lines.</p>
     <div class="btn-group" style="flex-wrap:wrap">
       <a class="btn btn-outline" href="writing.html">All writing</a>
       <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
