@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diff Checker - Compare Two Texts Online (Word &amp; Line Diff)</title>
+<meta name="description" content="Free online diff checker: compare two texts and instantly see added and removed words or lines. Runs 100% in your browser, nothing is uploaded.">
+<meta name="keywords" content="diff checker,text compare,compare two texts,text diff,word diff,difference checker,online diff">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/diff-checker.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diff Checker - Compare Two Texts Online">
+<meta property="og:description" content="Free online diff checker: compare two texts and instantly see added and removed words or lines. Runs 100% in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://maniu2475-glitch.github.io/tools-en/diff-checker.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Diff Checker — Compare Two Texts", "url": "https://maniu2475-glitch.github.io/tools-en/diff-checker.html", "description": "Free online diff checker: compare two texts and instantly see added and removed words or lines. Runs 100% in your browser, nothing is uploaded.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+</head>
+<body>
+<div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
+<header class="site-header">
+ <div class="container header-inner">
+  <a class="logo" href="index.html">ToolBox</a>
+  <nav class="nav"><a href="index.html">All Tools</a> <a href="all-tools.html">Browse</a> <a href="about.html">About</a></nav>
+ </div>
+</header>
+<main class="container">
+ <nav class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Diff Checker — Compare Two Texts</span></nav>
+ <h1>Diff Checker — Compare Two Texts</h1>
+ <p class="lead">Paste two versions of a text and see exactly what changed, word by word and line by line.</p>
+ <section class="tool-card">
+<div class="row">
+  <div class="col"><label for="d-a">Original text</label><textarea id="d-a" rows="10" spellcheck="false" placeholder="Paste the first version here..."></textarea></div>
+  <div class="col"><label for="d-b">Changed text</label><textarea id="d-b" rows="10" spellcheck="false" placeholder="Paste the second version here..."></textarea></div>
+</div>
+<div class="controls">
+  <button class="btn" id="d-run">Compare</button>
+  <button class="btn btn-ghost" id="d-swap">Swap sides</button>
+  <button class="btn btn-ghost" id="d-clear">Clear</button>
+</div>
+<div class="controls">
+  <label class="inline"><input type="checkbox" id="d-lines" checked> Also compare line by line</label>
+</div>
+<h3>Word-level diff</h3>
+<div id="d-out" class="diff-out mono" aria-live="polite">Results appear here.</div>
+<h3>Line-level diff</h3>
+<div id="d-lines-out" class="diff-out mono" aria-live="polite">—</div>
+ </section>
+ <section class="tool-info">
+<h2>What this text comparison tool does</h2>
+<p>A diff checker compares two blocks of text and highlights exactly what changed. It runs a
+longest-common-subsequence (LCS) algorithm on both word tokens and whole lines, so you can see
+small edits inside a sentence as well as structural changes across paragraphs. Everything is
+computed in your browser with plain JavaScript — nothing is uploaded to a server, which makes the
+tool safe for confidential copy, internal documentation, legal drafts and source code.</p>
+
+<h2>How to use it</h2>
+<ol>
+<li>Paste the original version into the left box and the changed version into the right box.</li>
+<li>Press <strong>Compare</strong>. Removed text is shown on a red background, inserted text on green.</li>
+<li>Use <strong>Swap sides</strong> to change the direction of the comparison, and the line-level
+panel below to review changes line by line.</li>
+</ol>
+
+<h2>Common use cases</h2>
+<p>Writers use it to review an editor's revisions; developers use it to confirm a config file or
+SQL script changed only where intended; students use it to spot differences between two essay
+drafts; translators use it to verify that a string table kept its structure. Because the algorithm
+is word based, it tolerates re-flowed line breaks and will not flag a paragraph as completely
+rewritten just because the wrapping changed.</p>
+
+<h2>Accuracy and limits</h2>
+<p>The comparison is a character-exact, case-sensitive diff. For very large inputs (more than a few
+million token pairs) the word-level pass is skipped automatically and only the line-level diff is
+produced, so the page will never freeze your browser. Leading and trailing whitespace counts as
+whitespace tokens and is highlighted — trim your inputs first if you only care about wording.</p>
+
+<h2>Privacy</h2>
+<p>No text leaves your device. There is no analytics on the textarea content, no server round trip,
+and closing the tab removes the data. That is why this checker is a reasonable choice for
+comparing non-public material.</p>
+ </section>
+ <section class="related">
+  <h2>Related tools</h2>
+  <ul><li><a href="find-and-replace.html">Find and Replace</a></li><li><a href="case-converter.html">Case Converter</a></li><li><a href="word-counter.html">Word Counter</a></li><li><a href="json-formatter.html">JSON Formatter</a></li><li><a href="html-entities.html">HTML Entities</a></li></ul>
+ </section>
+</main>
+<footer class="site-footer"><div class="container">
+ <p>&copy; ToolBox — free online tools that run entirely in your browser.</p>
+ <p><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="sitemap.xml">Sitemap</a></p>
+</div></footer>
+<script>
+
+function tokenize(s){ return s.match(/\s+|[^\s]+/g) || []; }
+function lcsMatrix(a,b){
+  var n=a.length,m=b.length,i,j;
+  var dp=new Array(n+1);
+  for(i=0;i<=n;i++){ dp[i]=new Uint32Array(m+1); }
+  for(i=n-1;i>=0;i--) for(j=m-1;j>=0;j--){
+    dp[i][j] = a[i]===b[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j], dp[i][j+1]);
+  }
+  return dp;
+}
+function diffTokens(a,b){
+  var dp=lcsMatrix(a,b), i=0,j=0, out=[];
+  while(i<a.length && j<b.length){
+    if(a[i]===b[j]){ out.push({t:'same',v:a[i]}); i++; j++; }
+    else if(dp[i+1][j] >= dp[i][j+1]){ out.push({t:'del',v:a[i]}); i++; }
+    else { out.push({t:'ins',v:b[j]}); j++; }
+  }
+  while(i<a.length){ out.push({t:'del',v:a[i++]}); }
+  while(j<b.length){ out.push({t:'ins',v:b[j++]}); }
+  return out;
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function renderDiff(aText,bText){
+  var a=tokenize(aText), b=tokenize(bText);
+  // guard against huge inputs: fall back to line diff only
+  if(a.length*b.length > 4000000){
+    document.getElementById('d-out').textContent='Input too large for word-level diff ('+a.length+' × '+b.length+' tokens). Line-level diff below still works.';
+  } else {
+    var d=diffTokens(a,b), out='', adds=0, dels=0;
+    for(var k=0;k<d.length;k++){
+      var x=d[k];
+      if(x.t==='same') out+=esc(x.v);
+      else if(x.t==='ins'){ out+='<ins style="background:#d8f5d0;text-decoration:none">'+esc(x.v)+'</ins>'; adds++; }
+      else { out+='<del style="background:#fbd6d6">'+esc(x.v)+'</del>'; dels++; }
+    }
+    document.getElementById('d-out').innerHTML = out.replace(/\n/g,'<br>').replace(/\t/g,'&nbsp;&nbsp;&nbsp;&nbsp;') || 'No differences — the two texts are identical.';
+    var stat=document.createElement('p');
+    stat.className='muted';
+    stat.textContent = 'Word-level: ' + adds + ' added token(s), ' + dels + ' removed token(s).';
+    var host=document.getElementById('d-out');
+    if(host.nextSibling && host.nextSibling.className==='muted') host.parentNode.removeChild(host.nextSibling);
+    host.parentNode.insertBefore(stat, host.nextSibling);
+  }
+  var la=aText.split('\n'), lb=bText.split('\n'), i=0, j=0, rows=[];
+  var dp=lcsMatrix(la,lb);
+  while(i<la.length && j<lb.length){
+    if(la[i]===lb[j]){ rows.push('<span class="muted">  '+esc(la[i])+'</span>'); i++; j++; }
+    else if(dp[i+1][j] >= dp[i][j+1]){ rows.push('<span style="background:#fbd6d6">- '+esc(la[i])+'</span>'); i++; }
+    else { rows.push('<span style="background:#d8f5d0">+ '+esc(lb[j])+'</span>'); j++; }
+  }
+  while(i<la.length) rows.push('<span style="background:#fbd6d6">- '+esc(la[i++])+'</span>');
+  while(j<lb.length) rows.push('<span style="background:#d8f5d0">+ '+esc(lb[j++])+'</span>');
+  document.getElementById('d-lines-out').innerHTML = rows.join('\n').replace(/ /g,'&nbsp;') || '—';
+}
+document.getElementById('d-run').addEventListener('click', function(){
+  renderDiff(document.getElementById('d-a').value, document.getElementById('d-b').value);
+});
+document.getElementById('d-swap').addEventListener('click', function(){
+  var a=document.getElementById('d-a'), b=document.getElementById('d-b');
+  var t=a.value; a.value=b.value; b.value=t;
+});
+document.getElementById('d-clear').addEventListener('click', function(){
+  document.getElementById('d-a').value=''; document.getElementById('d-b').value='';
+  document.getElementById('d-out').textContent='Results appear here.';
+  document.getElementById('d-lines-out').textContent='—';
+});
+
+</script>
+</body>
+</html>

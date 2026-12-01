@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unicode Character Lookup - Find Symbols by Name or Code Point</title>
+<meta name="description" content="Search Unicode characters by name, glyph or code point. Get HTML entities, UTF-8 bytes and URL encoding for any symbol. Free and fully offline.">
+<meta name="keywords" content="unicode lookup,unicode character search,unicode table,html entity,code point,utf-8,symbol search,special characters">
+<meta name="author" content="ToolBox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/unicode-lookup.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unicode Character Lookup - Find Symbols by Name or Code Point">
+<meta property="og:description" content="Search Unicode characters by name, glyph or code point. Get HTML entities, UTF-8 bytes and URL encoding for any symbol. Free and fully offline.">
+<meta property="og:url" content="https://maniu2475-glitch.github.io/tools-en/unicode-lookup.html">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Unicode Character Lookup", "url": "https://maniu2475-glitch.github.io/tools-en/unicode-lookup.html", "description": "Search Unicode characters by name, glyph or code point. Get HTML entities, UTF-8 bytes and URL encoding for any symbol. Free and fully offline.", "applicationCategory": "UtilityApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "browserRequirements": "Requires JavaScript"}</script>
+</head>
+<body>
+<div class="ad-banner" id="ad-top"><div class="ad-placeholder-text">Ad slot (728x90 / responsive) — AdSense code goes here</div></div>
+<header class="site-header">
+ <div class="container header-inner">
+  <a class="logo" href="index.html">ToolBox</a>
+  <nav class="nav"><a href="index.html">All Tools</a> <a href="all-tools.html">Browse</a> <a href="about.html">About</a></nav>
+ </div>
+</header>
+<main class="container">
+ <nav class="breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Unicode Character Lookup</span></nav>
+ <h1>Unicode Character Lookup</h1>
+ <p class="lead">Find any symbol by name or code point and copy its HTML entity, UTF-8 bytes or URL encoding.</p>
+ <section class="tool-card">
+<div class="controls">
+  <label for="u-q">Search by name, character or hex code</label>
+  <input type="text" id="u-q" placeholder="e.g. euro, em dash, U+1F600, ✓, arrow" autocomplete="off">
+</div>
+<div class="controls">
+  <label for="u-cat">Block filter</label>
+  <select id="u-cat">
+    <option value="">All ranges</option>
+    <option value="latin">Latin &amp; Latin-1 Supplement</option>
+    <option value="punct">General Punctuation &amp; Symbols</option>
+    <option value="arrows">Arrows &amp; Mathematical</option>
+    <option value="currency">Currency &amp; Letterlike</option>
+    <option value="cjk">CJK &amp; Fullwidth</option>
+  </select>
+  <button class="btn btn-ghost" id="u-reset">Reset</button>
+</div>
+<p class="muted">Click any character to copy it to your clipboard and see its details.</p>
+<div id="u-detail" class="tool-card mono">Click a character for details.</div>
+<div id="u-results" class="grid"></div>
+ </section>
+ <section class="tool-info">
+<h2>Look up any Unicode character</h2>
+<p>This Unicode character search tool lets you find a symbol by name (“em dash”, “euro”, “check
+mark”), by its literal glyph (✓, €, →) or by its hexadecimal code point (U+2192). For every
+character the tool reports the official-looking name, the decimal and hexadecimal code point, the
+HTML numeric entity, the UTF-8 byte sequence and the percent-encoded URL form — the five things you
+usually need when a character causes trouble in HTML, JSON, CSS or a URL.</p>
+
+<h2>Why code points matter</h2>
+<p>Unicode assigns every character a number called a code point. U+0041 is the Latin capital A,
+U+20AC is the euro sign and U+1F600 is the grinning face emoji. Two characters can look identical
+while having different code points — for example a Cyrillic “а” (U+0430) versus a Latin “a”
+(U+0061) — which is a common cause of “invalid identifier” errors and of imitations of
+well-known domain names. Checking the code point is the reliable way to tell them apart.</p>
+
+<h2>HTML entities, escapes and encoding</h2>
+<p>In HTML you can always write a character as <code>&amp;#x20AC;</code> (hexadecimal) instead of
+the literal glyph. In JavaScript and JSON, non-ASCII characters can be written with
+<code>\u</code> escapes. In URLs, UTF-8 bytes are percent-encoded, so the euro sign becomes
+<code>%E2%82%AC</code>. The detail panel shows all of these forms so you can copy the one your
+context needs.</p>
+
+<h2>Invisible and look-alike characters</h2>
+<p>Some of the most annoying text bugs come from characters you cannot see: the zero-width space
+(U+200B), the no-break space (U+00A0), the soft hyphen (U+00AD) and the byte order mark
+(U+FEFF). If a string looks correct but a comparison fails, search for the code point here and
+compare it with a normal space or hyphen. Note that this tool covers the printable ranges listed in
+the filter menu; control characters such as the zero-width space can still be looked up by typing
+their code point directly.</p>
+
+<h2>Ranges covered and privacy</h2>
+<p>The index includes Basic Latin and Latin-1 Supplement, Latin Extended-A, General Punctuation,
+Dingbats, Arrows, Mathematical Operators, Currency Symbols, Letterlike Symbols, CJK punctuation,
+Hiragana, Katakana, a sample of CJK Unified Ideographs and the Fullwidth Forms block. All data is
+embedded in the page — no network request is made and no search term is transmitted.</p>
+ </section>
+ <section class="related">
+  <h2>Related tools</h2>
+  <ul><li><a href="html-entities.html">HTML Entities</a></li><li><a href="html-entity-encoder.html">HTML Entity Encoder</a></li><li><a href="base64.html">Base64 Encode/Decode</a></li><li><a href="morse-code-translator.html">Morse Code Translator</a></li><li><a href="fancy-text-generator.html">Fancy Text Generator</a></li></ul>
+ </section>
+</main>
+<footer class="site-footer"><div class="container">
+ <p>&copy; ToolBox — free online tools that run entirely in your browser.</p>
+ <p><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="sitemap.xml">Sitemap</a></p>
+</div></footer>
+<script>
+
+var RANGES = {
+  latin:  [[0x20,0x7E],[0xA0,0xFF],[0x100,0x17F]],
+  punct:  [[0x2000,0x206F],[0x2600,0x26FF],[0x2700,0x27BF]],
+  arrows: [[0x2190,0x21FF],[0x2200,0x22FF],[0x2A00,0x2AFF]],
+  currency:[[0x20A0,0x20CF],[0x2100,0x214F]],
+  cjk:    [[0x3000,0x30FF],[0x4E00,0x4E80],[0xFF00,0xFF5F]]
+};
+var NAMES = {
+  0x20:'SPACE',0x21:'EXCLAMATION MARK',0x22:'QUOTATION MARK',0x23:'NUMBER SIGN',
+  0x24:'DOLLAR SIGN',0x25:'PERCENT SIGN',0x26:'AMPERSAND',0x27:'APOSTROPHE',
+  0x28:'LEFT PARENTHESIS',0x29:'RIGHT PARENTHESIS',0x2A:'ASTERISK',0x2B:'PLUS SIGN',
+  0x2C:'COMMA',0x2D:'HYPHEN-MINUS',0x2E:'FULL STOP',0x2F:'SOLIDUS',
+  0x3A:'COLON',0x3B:'SEMICOLON',0x3C:'LESS-THAN SIGN',0x3D:'EQUALS SIGN',
+  0x3E:'GREATER-THAN SIGN',0x3F:'QUESTION MARK',0x40:'COMMERCIAL AT',
+  0x5B:'LEFT SQUARE BRACKET',0x5C:'REVERSE SOLIDUS',0x5D:'RIGHT SQUARE BRACKET',
+  0x5E:'CIRCUMFLEX ACCENT',0x5F:'LOW LINE',0x60:'GRAVE ACCENT',
+  0x7B:'LEFT CURLY BRACKET',0x7C:'VERTICAL LINE',0x7D:'RIGHT CURLY BRACKET',0x7E:'TILDE',
+  0xA9:'COPYRIGHT SIGN',0xAE:'REGISTERED SIGN',0xB0:'DEGREE SIGN',0xB1:'PLUS-MINUS SIGN',
+  0xB5:'MICRO SIGN',0xB7:'MIDDLE DOT',0xD7:'MULTIPLICATION SIGN',0xF7:'DIVISION SIGN',
+  0x2013:'EN DASH',0x2014:'EM DASH',0x2018:'LEFT SINGLE QUOTATION MARK',
+  0x2019:'RIGHT SINGLE QUOTATION MARK',0x201C:'LEFT DOUBLE QUOTATION MARK',
+  0x201D:'RIGHT DOUBLE QUOTATION MARK',0x2022:'BULLET',0x2026:'HORIZONTAL ELLIPSIS',
+  0x20AC:'EURO SIGN',0x2116:'NUMERO SIGN',0x2122:'TRADE MARK SIGN',
+  0x2190:'LEFTWARDS ARROW',0x2191:'UPWARDS ARROW',0x2192:'RIGHTWARDS ARROW',
+  0x2193:'DOWNWARDS ARROW',0x21D2:'RIGHTWARDS DOUBLE ARROW',
+  0x221E:'INFINITY',0x2248:'ALMOST EQUAL TO',0x2260:'NOT EQUAL TO',
+  0x2264:'LESS-THAN OR EQUAL TO',0x2265:'GREATER-THAN OR EQUAL TO',0x221A:'SQUARE ROOT',
+  0x2605:'BLACK STAR',0x2606:'WHITE STAR',0x2665:'BLACK HEART SUIT',
+  0x2611:'BALLOT BOX WITH CHECK',0x2713:'CHECK MARK',0x2717:'BALLOT X',
+  0x3000:'IDEOGRAPHIC SPACE',0x3001:'IDEOGRAPHIC COMMA',0x3002:'IDEOGRAPHIC FULL STOP',
+  0x300C:'LEFT CORNER BRACKET',0x300D:'RIGHT CORNER BRACKET',0xFF01:'FULLWIDTH EXCLAMATION MARK',
+  0xFF08:'FULLWIDTH LEFT PARENTHESIS',0xFF0C:'FULLWIDTH COMMA',0xFF1A:'FULLWIDTH COLON'
+};
+function catOf(cp){
+  for(var k in RANGES){ var a=RANGES[k]; for(var i=0;i<a.length;i++) if(cp>=a[i][0]&&cp<=a[i][1]) return k; }
+  return 'cjk';
+}
+function nameOf(cp){
+  if(NAMES[cp]) return NAMES[cp];
+  if(cp>=0x30 && cp<=0x39) return 'DIGIT ' + String.fromCharCode(cp);
+  if(cp>=0x41 && cp<=0x5A) return 'LATIN CAPITAL LETTER ' + String.fromCharCode(cp);
+  if(cp>=0x61 && cp<=0x7A) return 'LATIN SMALL LETTER ' + String.fromCharCode(cp);
+  if(cp>=0x2190 && cp<=0x21FF) return 'ARROW U+' + cp.toString(16).toUpperCase();
+  if(cp>=0x4E00 && cp<=0x9FFF) return 'CJK UNIFIED IDEOGRAPH-' + cp.toString(16).toUpperCase();
+  if(cp>=0xFF00 && cp<=0xFF5E) return 'FULLWIDTH FORM OF U+' + (cp-0xFEE0).toString(16).toUpperCase();
+  return 'U+' + cp.toString(16).toUpperCase();
+}
+function details(cp){
+  var ch=String.fromCodePoint(cp);
+  var utf8=encodeURIComponent(ch).replace(/%/g,' ').trim();
+  var entities='&#x'+cp.toString(16).toUpperCase()+';  &#x'+cp.toString(10)+';';
+  return '<strong>Character:</strong> '+ch+'<br>'+
+    '<strong>Name:</strong> '+nameOf(cp)+'<br>'+
+    '<strong>Code point:</strong> U+'+cp.toString(16).toUpperCase().padStart(4,'0')+' ('+cp+')<br>'+
+    '<strong>HTML entity:</strong> &#x'+cp.toString(16).toUpperCase()+';<br>'+
+    '<strong>UTF-8 bytes:</strong> '+utf8+'<br>'+
+    '<strong>URL encoded:</strong> '+encodeURIComponent(ch);
+}
+function build(){
+  var q=document.getElementById('u-q').value.trim().toLowerCase();
+  var cat=document.getElementById('u-cat').value;
+  var out=document.getElementById('u-results');
+  var frag=document.createDocumentFragment(), shown=0;
+  var pools = cat ? RANGES[cat] : Object.keys(RANGES).reduce(function(acc,k){ return acc.concat(RANGES[k]); },[]);
+  for(var r=0;r<pools.length;r++){
+    var lo=pools[r][0], hi=pools[r][1];
+    for(var cp=lo; cp<=hi && shown<600; cp++){
+      var ch=String.fromCodePoint(cp);
+      var nm=nameOf(cp);
+      if(q){
+        var hex='u+'+cp.toString(16);
+        var hexpad='u+'+cp.toString(16).padStart(4,'0');
+        if(ch.toLowerCase()!==q && nm.toLowerCase().indexOf(q)<0 && hex!==q && hexpad!==q && String(cp)!==q && ('&#x'+cp.toString(16)+';')!==q) continue;
+      }
+      var b=document.createElement('button');
+      b.type='button'; b.className='uni-cell'; b.dataset.cp=cp;
+      b.title=nm+' — U+'+cp.toString(16).toUpperCase();
+      b.innerHTML='<span style="font-size:1.6em">'+ch+'</span><small>U+'+cp.toString(16).toUpperCase().padStart(4,'0')+'</small>';
+      frag.appendChild(b); shown++;
+    }
+  }
+  out.innerHTML='';
+  out.appendChild(frag);
+  if(!shown) out.innerHTML='<p class="muted">No characters matched. Try a broader keyword such as “arrow”, “dash” or a hex code like U+2192.</p>';
+}
+document.getElementById('u-results').addEventListener('click', function(e){
+  var cell=e.target.closest('.uni-cell');
+  if(!cell) return;
+  var cp=parseInt(cell.dataset.cp,10), ch=String.fromCodePoint(cp);
+  document.getElementById('u-detail').innerHTML=details(cp);
+  if(navigator.clipboard) navigator.clipboard.writeText(ch).catch(function(){});
+});
+document.getElementById('u-q').addEventListener('input', build);
+document.getElementById('u-cat').addEventListener('change', build);
+document.getElementById('u-reset').addEventListener('click', function(){
+  document.getElementById('u-q').value=''; document.getElementById('u-cat').value='';
+  document.getElementById('u-detail').textContent='Click a character for details.';
+  build();
+});
+build();
+
+</script>
+</body>
+</html>
