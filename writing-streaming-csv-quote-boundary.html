@@ -4,22 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why your streaming CSV parser silently corrupts data</title>
-<meta name="description" content="A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.">
+<title>Streaming CSV parsing: the quote boundary - piknova tools</title>
+<meta name="description" content="A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.">
 <meta name="author" content="ToolBox">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4f6ef7">
 <link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Why your streaming CSV parser silently corrupts data">
-<meta property="og:description" content="A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.">
+<meta property="og:title" content="Streaming CSV parsing: the quote boundary - piknova tools">
+<meta property="og:description" content="A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="guide.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Why your streaming CSV parser silently corrupts data", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A quoted field containing a comma is ordinary. A quoted field split across two read boundaries breaks almost every hand-rolled CSV parser, and it breaks quietly.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Why your streaming CSV parser silently corrupts data", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Streaming CSV parsing: the quote boundary - piknova tools", "url": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html", "description": "A CSV parser that fails only when a chunk boundary lands inside a quoted field. Measured across four Node CSV libraries and 15 chunk sizes, with the tests that catch it.", "author": {"@type": "Organization", "name": "Online Toolbox"}, "publisher": {"@type": "Organization", "name": "Online Toolbox"}, "datePublished": "2026-11-29", "dateModified": "2026-11-29", "proficiencyLevel": "Expert"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://maniu2475-glitch.github.io/tools-en/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://maniu2475-glitch.github.io/tools-en/writing.html"}, {"@type": "ListItem", "position": 3, "name": "Streaming CSV parsing: the quote boundary - piknova tools", "item": "https://maniu2475-glitch.github.io/tools-en/writing-streaming-csv-quote-boundary.html"}]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -182,18 +182,122 @@ for (let cs = 1; cs &lt;= 20; cs++) {
     <ul>
     <li>A file whose last byte is inside a quoted field.</li>
     </ul>
+    <h3>That test cannot tell you the parser is right</h3>
+    <p>I published the loop above, and then my own reference implementation failed it in the other direction. It passed every chunk size on every fixture I had, and it was still wrong three ways.</p>
+    <p>This is the part that took me embarrassingly long to internalise: varying the chunk size only proves the answer does not depend on how the input was sliced. An implementation that is wrong <em>identically at every offset</em> passes the whole loop. The loop has no opinion about whether the parse is correct, only about whether it is stable.</p>
+    <p>Here is the parser I had shipped as the &quot;correct&quot; one in my own test harness. Three inputs, three ways to be wrong, no error reported in any of them:</p>
+    <table>
+    <thead><tr><th>input</th><th>what it returned</th><th>what Python&#x27;s <code>csv</code> and <code>csv-parse</code> return</th></tr></thead>
+    <tbody>
+    <tr><td><code>ab\rcd,e\n</code></td><td><code>[[&quot;abcd&quot;,&quot;e&quot;]]</code> — CR silently dropped</td><td><code>[[&quot;ab&quot;],[&quot;cd&quot;,&quot;e&quot;]]</code></td></tr>
+    <tr><td><code>a,b\rc,d\r</code></td><td><code>[[&quot;a&quot;,&quot;bc&quot;,&quot;d&quot;]]</code> — lone CR not a row break</td><td><code>[[&quot;a&quot;,&quot;b&quot;],[&quot;c&quot;,&quot;d&quot;]]</code></td></tr>
+    <tr><td><code>ab&quot;cd,e\n</code></td><td><code>[[&quot;abcd,e\n&quot;]]</code> — mid-field quote ate the rest</td><td><code>[[&quot;ab&quot;cd&quot;,&quot;e&quot;]]</code></td></tr>
+    </tbody></table>
+    <p>The third one is the interesting failure. A <code>&quot;</code> that is not at the start of a field is a literal character, not the open of a quoted section. Get that wrong and the parser enters quoted mode and consumes the rest of the file as one field — silently, with a plausible-looking result. That is exactly the shape of the bug this whole article is about, committed by the article&#x27;s own reference implementation.</p>
+    <h3>The missing half: a second opinion</h3>
+    <p>So the loop needs a partner. Stability is one property; correctness is another, and correctness has to come from outside your implementation:</p>
+    <ol>
+    <li><strong>Generate inputs with a reference writer, not by hand.</strong> Hand-written cases</li>
+    </ol>
+    <p>encode your own misunderstanding of the format. <code>Python</code>&#x27;s <code>csv.writer</code> produces valid CSV by construction, so its output can be the expected value without you deciding anything.</p>
+    <ol>
+    <li><strong>Round-trip it.</strong> Writer produces text, your parser consumes it, compare</li>
+    </ol>
+    <p>against what the writer was given. Three hundred generated cases, each containing commas, quotes, CR, LF, CRLF and non-ASCII, found my three bugs in seconds.</p>
+    <ol>
+    <li><strong>Cross-check a second reader</strong> when a case is genuinely ambiguous. <code>\r</code></li>
+    </ol>
+    <p>inside an unquoted field is a good example: RFC 4180 does not spell out whether it terminates the record, and implementations disagree. Python&#x27;s <code>csv</code> with <code>newline=&#x27;&#x27;</code> treats it as a row break, and so does <code>csv-parse</code>. When two independent implementations agree, adopt their answer. When they do not, pick one, write it down, and test against your own choice.</p>
+    <p>A stability test and a differential test catch different things and neither substitutes for the other. My harness now runs both:</p>
+    <pre><code>stability:   300/300 inputs identical at every chunk size
+differential: 300/300 inputs match Python&#x27;s csv reader</code></pre>
+    <p>Before the differential half existed, the first line was fully green and the parser was broken.</p>
+    <p>Both halves are in <a href="https://github.com/maniu2475-glitch/chunk-probe">chunk-probe</a>, which is a small dependency-free Node script that runs the stability loop against a set of deliberately wrong parsers and reports which fixtures can actually distinguish right from wrong. <code>audit-fuzz.js</code> in that repo is the differential half.</p>
+    <h2>How small do real chunks get?</h2>
+    <p>The obvious objection: &quot;chunk size 1 to 20 is artificial. Production streams arrive in 16 KB or 64 KB pieces, so none of this happens.&quot;</p>
+    <p>That is what I assumed. It is wrong, and the reason is worth knowing.</p>
+    <p><code>fs.createReadStream</code> does default to a 64 KB <code>highWaterMark</code>, and an HTTP <code>IncomingMessage</code> usually delivers 16 KB pieces. But both of those describe the size of the pieces <strong>before</strong> decompression. When a response arrives <code>Content-Encoding: gzip</code>, zlib decompresses it and emits its own chunk boundaries, which have nothing to do with the transport&#x27;s.</p>
+    <p>I measured what <code>zlib.createGunzip()</code> actually emits, on Node v24.20.0:</p>
+    <table>
+    <thead><tr><th>decompressed size</th><th>chunks emitted</th></tr></thead>
+    <tbody>
+    <tr><td>1 B</td><td><code>1</code></td></tr>
+    <tr><td>3 B</td><td><code>3</code></td></tr>
+    <tr><td>10 B</td><td><code>10</code></td></tr>
+    <tr><td>18 B</td><td><code>18</code></td></tr>
+    <tr><td>16 384 B</td><td><code>16 384</code></td></tr>
+    <tr><td>16 385 B</td><td><code>16 384, 1</code></td></tr>
+    <tr><td>65 536 B</td><td><code>16 384, 16 384, 16 384, 16 384</code></td></tr>
+    </tbody></table>
+    <p>The rule is <code>min(decompressedSize, 16384)</code>. For anything under 16 KB, the whole payload arrives as a single chunk. That is one chunk, not zero — a parser that carries state sees exactly one boundary-free write, which is why a 140-case sweep over small gzipped CSVs found no failures at all.</p>
+    <p>The interesting case is when the <em>compressed</em> bytes get split. Feed a 38-byte gzip stream to gunzip in two pieces and the decompressed output changes shape:</p>
+    <pre><code>original: &quot;id,name\r\n1,Alice\r\n&quot;   (18 B)
+gzip:      38 B
+
+split compressed stream at byte | decompressed chunks
+                              1 | 18
+                              5 | 18
+                             10 | 18
+                             15 | 4, 14
+                             19 | 8, 10
+                             20 | 9, 9
+                             25 | 14, 4
+                             30 | 18
+                             37 | 18</code></pre>
+    <p>Same bytes, same decompressed content, but splitting the compressed stream at byte 19 makes zlib emit two chunks where a single write would emit one. A transport that happens to split there hands the parser a boundary it would never have seen otherwise.</p>
+    <p>I put a real HTTP server in front of this: gzip a CSV, <code>write()</code> the first half of the compressed body, <code>setTimeout(5)</code>, then write the rest, and pipe the response through <code>gunzip</code> into <code>csv-parser</code> (the 1 500-star npm package). The parsed output changed:</p>
+    <pre><code>expected: [{&quot;id&quot;:&quot;1&quot;,&quot;name&quot;:&quot;Alice&quot;}]
+actual:   [{&quot;id&quot;:&quot;\n1&quot;,&quot;name&quot;:&quot;Alice&quot;},{&quot;id&quot;:&quot;\n&quot;}]</code></pre>
+    <p>One stray <code>\n</code> prepended to a field value and one spurious row, with no error raised. That is the failure mode this post is about, arriving through a path nobody would call contrived.</p>
+    <p>How often? Over all 38 possible split points of that gzip stream, exactly one produces a different result — 2.6%. With two random split points the measured rate was 1.5% of 200 trials; with three, 7.5%. Small, real, and silent.</p>
+    <p>I did not file a bug report. The rate is low, only CRLF input is affected, and the trigger depends on where a transport happens to cut a compressed stream — none of which I could tie to a real user hitting it. A report built on my own synthetic data would have been noise in a maintainer&#x27;s queue. What I kept is the measurement, because it answers the objection: real chunks are not always big, and the boundary you get is decided by a decompressor, not by your <code>highWaterMark</code>.</p>
     <h2>When not to write this yourself</h2>
     <p>Be honest about the tradeoff: there are mature libraries for this. <code>csv-parse</code>, <code>fast-csv</code> and <code>papaparse</code> each see tens of millions of weekly downloads, and they have solved problems I have not thought about.</p>
+    <p>I checked whether that trust is earned, using the same method described above. Two streaming parsers that between them see 260 million downloads a week — <code>sax</code> (1.6.1) and <code>htmlparser2</code> (12.0.0) — were fed 18 documents each at every chunk size from 1 to 40 bytes, comparing tag structure, attributes and concatenated text against the whole-input baseline:</p>
+    <pre><code>htmlparser2  18 fixtures, 0 differences
+sax          18 fixtures, 0 differences</code></pre>
+    <p>No failures at any chunk size. The boundary traps described here are traps for code you write, not for code you depend on. I got this wrong in my first pass: I compared the raw event stream and flagged seven &quot;bugs&quot;, but <code>ontext</code> fires once per arrived slice by design, so <code>&lt;div&gt;hello&lt;/div&gt;</code> at 1-byte chunks legitimately produces five <code>ontext</code> calls whose concatenation is still <code>hello</code>. Comparing concatenated text instead of event counts turned the seven failures into zero. A parser that batches text into fewer callbacks is not more correct; it is just less chunky about reporting.</p>
+    <p>Four CSV libraries are a different story. Same method, same 15-byte input (<code>&quot;foo\r\nbar\r\nbaz\r\n&quot;</code>), every chunk size from 1 to 15:</p>
+    <table>
+    <thead><tr><th>library</th><th>version</th><th>result</th></tr></thead>
+    <tbody>
+    <tr><td><code>csv-parse</code></td><td>7.0.3</td><td>15/15 chunk sizes identical</td></tr>
+    <tr><td><code>fast-csv</code></td><td>5.0.8</td><td>15/15 chunk sizes identical</td></tr>
+    <tr><td><code>papaparse</code></td><td>5.7.1</td><td><strong>5/15 differ</strong> (sizes 1, 2, 3, 4, 9)</td></tr>
+    <tr><td><code>csv-parser</code></td><td>3.2.1</td><td><strong>3/15 differ</strong> (sizes 1, 2, 4)</td></tr>
+    </tbody></table>
+    <p>Two of the four, together about 27 million downloads a week, return different rows for identical bytes. <code>papaparse</code> keeps the <code>\r</code> on the end of every field:</p>
+    <pre><code>whole input: [[&quot;foo&quot;],[&quot;bar&quot;],[&quot;baz&quot;]]
+1-byte chunks: [[&quot;foo\r&quot;],[&quot;bar\r&quot;],[&quot;baz\r&quot;]]</code></pre>
+    <p>The row count is right and nothing is reported, which is why this survives in production. <code>papaparse</code> is worse when the separator is a lone <code>\r</code> (old-Mac line endings) rather than <code>\r\n</code>:</p>
+    <pre><code>whole input:   [[&quot;foo&quot;],[&quot;bar&quot;],[&quot;baz&quot;]]   + 1 reported error
+1-byte chunks: [[&quot;foo\rbar\rbaz\r&quot;]]       0 reported errors</code></pre>
+    <p>Three rows become one merged row, and the chunked path reports <em>fewer</em> errors than the whole-string path on the same bytes. With <code>\n</code> separators I could not reproduce it at any chunk size, so the trigger is specifically <code>\r</code>.</p>
+    <p>None of this is a discovery. All of it is already filed:</p>
+    <ul>
+    <li><code>csv-parser</code> <a href="https://github.com/mafintosh/csv-parser/issues/234">#234</a>, open</li>
+    </ul>
+    <p>since 2023-09, names <code>nextChr</code> being <code>null</code> while <code>state.first</code> is <code>true</code> — the same line I traced here.</p>
+    <ul>
+    <li><code>csv-parser</code> <a href="https://github.com/mafintosh/csv-parser/issues/159">#159</a>, open</li>
+    </ul>
+    <p>since 2020-03, is titled &quot;Invalid row produced when input data is differently chunked&quot;.</p>
+    <ul>
+    <li><code>papaparse</code> <a href="https://github.com/mholt/PapaParse/issues/1132">#1132</a>, open</li>
+    </ul>
+    <p>since 2026-07, describes the cached line-ending guess. In 5.7.1 that guess is <code>guessLineEndings</code>, defined at <code>papaparse.js:1103</code>; the call site that reuses a guess across chunks is in <code>parseChunk</code> at <code>papaparse.js:441</code>. A fix exists as PR #1134 with a regression test, and has been sitting on <code>action_required</code> since it was opened.</p>
+    <p>That last point is the useful one for anyone reading this as advice. The bug is findable in a 200-line parser in an afternoon, and it has been findable in a 24-million-download library for months, with a patch already written. Filing it did not fix it. The library that does handle every chunk size correctly — <code>csv-parse</code> and <code>fast-csv</code> here — is not more popular because it handles it.</p>
+    <p>If you are parsing CSV on a server, use one of those two.</p>
     <p>I wrote this one because the tool needed a parser that (a) carries state across <code>FileReader</code> slices, (b) emits rows as callbacks without holding them, and (c) ships as a single file with no build step. That is a narrower requirement than a general-purpose CSV library serves.</p>
     <p>If you are parsing CSV on a server, use a library. If you are hand-rolling a parser for a browser tool, the state above is the minimum you need, and the only way to know you have it right is to vary the boundary and compare.</p>
     <hr>
     <h2>Reproducing this</h2>
-    <p>The experiment is one file, no dependencies, and runs in about two seconds:</p>
+    <p>The experiment is two files, no dependencies, and runs in about two seconds:</p>
     <pre><code class="lang-bash">node exp_quote_boundary.js</code></pre>
-    <p>It loads the real parser from the tool source, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script.</p>
+    <p>It loads the real parser from <code>csv-stream-core.js</code> sitting next to it, runs both the correct and naive implementations at chunk sizes 1 through 20, prints the per-chunk comparison table, generates a 28 MB file to time the large case, and checks the unterminated-quote, BOM, and line-ending cases. Every number and every error string in this post is printed by that script. If you keep the parser somewhere else, pass its path: <code>node exp_quote_boundary.js path/to/csv-stream-core.js</code>.</p>
     <p>The parser itself is <code>csv-stream-core.js</code> — 198 lines, no dependencies, exported both as a CommonJS module and as a browser global so the same code runs in Node tests and in the page.</p>
     <hr>
-    <p class="guide-src">Reproduce every number in this article: <code>node exp_quote_boundary.js</code> and <code>node verify_article.js</code>, both dependency-free. The parser is <code>csv-stream-core.js</code>, 198 lines.</p>
+    <p class="guide-src">Reproduce every number in this article: <code>node chunk-probe.js</code> and <code>node audit-fuzz.js</code>, both dependency-free. The parser is <code>csv</code>, 198 lines.</p>
     <div class="btn-group" style="flex-wrap:wrap">
       <a class="btn btn-outline" href="writing.html">All writing</a>
       <a class="btn btn-outline" href="large-csv-to-json.html">Large CSV to JSON</a>
