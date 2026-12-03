@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSON to XML Converter - Free Online, No Upload | Online Toolbox</title>
+<meta name="description" content="Convert JSON to XML online in your browser. Handles arrays, nested objects, attributes and special characters. Instant, free, no signup, nothing uploaded.">
+<meta name="keywords" content="json to xml, json to xml converter, convert json to xml online, json xml converter free, json2xml, api payload converter, soap xml from json">
+<meta name="author" content="Online Toolbox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/json-to-xml.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JSON to XML Converter">
+<meta property="og:description" content="Convert JSON to XML online in your browser. Handles arrays, nested objects, attributes and special characters. Instant, free, no signup, nothing uploaded.">
+<meta property="og:url" content="https://maniu2475-glitch.github.io/tools-en/json-to-xml.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="JSON to XML Converter">
+<meta name="twitter:description" content="Convert JSON to XML online in your browser. Handles arrays, nested objects, attributes and special characters. Instant, free, no signup, nothing uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to XML Converter","url":"https://maniu2475-glitch.github.io/tools-en/json-to-xml.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert JSON to XML online in your browser. Handles arrays, nested objects, attributes and special characters. Instant, free, no signup, nothing uploaded."}</script>
+</head>
+<body>
+<header class="site-header">
+ <div class="container header-inner">
+  <button class="menu-toggle" id="menuToggle" aria-label="menu">&#9776;</button>
+  <a class="logo" href="index.html#home"><span class="logo-icon">&#129520;</span><span class="logo-text">Online Toolbox</span></a>
+  <nav class="main-nav" id="mainNav">
+   <a href="index.html#tool-json" data-tool="json">JSON</a>
+   <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+   <a href="index.html#tool-url" data-tool="url">URL</a>
+   <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+   <a href="index.html#tool-password" data-tool="password">Password</a>
+   <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+   <a href="index.html#tool-color" data-tool="color">Color</a>
+   <a href="index.html#tool-counter" data-tool="counter">Counter</a>
+   <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+   <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+   <a href="index.html#tool-unit" data-tool="unit">Units</a>
+   <a href="index.html#tool-case" data-tool="case">Case</a>
+   <a href="all-tools.html">All Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="content" id="content">
+ <section class="tool-panel active">
+  <h1>JSON to XML Converter</h1>
+  <p>Turn any JSON document into well-formed XML. Paste JSON, choose a root element name, and get pretty-printed XML instantly — arrays become repeated elements, keys that start with <code>@</code> become attributes.</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:0.5rem">
+   <label for="jIn"><strong>JSON input</strong></label>
+   <textarea id="jIn" rows="11" spellcheck="false" placeholder='{"user":{"name":"Ada","age":36,"tags":["dev","math"]}}' style="font-family:ui-monospace,Consolas,monospace;width:100%;box-sizing:border-box"></textarea>
+   <div class="btn-group" style="flex-wrap:wrap;gap:0.5rem;align-items:center">
+    <label style="display:inline-flex;align-items:center;gap:0.35rem">Root element
+     <input id="rootName" value="root" style="padding:0.35rem;width:8rem">
+    </label>
+    <button class="btn btn-primary" onclick="j2x()">Convert to XML</button>
+    <button class="btn btn-outline" onclick="sampleJ()">Load sample</button>
+    <button class="btn btn-outline" onclick="minifyJ()">Minify JSON</button>
+    <button class="btn btn-outline" onclick="cpX()">Copy XML</button>
+    <button class="btn btn-outline" onclick="clr()">Clear</button>
+   </div>
+   <div id="errJ" style="color:#c0392b;font-size:0.9rem"></div>
+   <label for="xOut"><strong>XML output</strong></label>
+   <textarea id="xOut" rows="15" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;width:100%;box-sizing:border-box"></textarea>
+  </div>
+ </section>
+ </section>
+ <section class="tool-panel active" style="margin-top:2rem">
+  <h2>About this tool</h2>
+  <p>JSON and XML describe the same kind of data — trees of keys and values — but they use completely different syntaxes. Modern REST APIs speak JSON while countless enterprise systems, SOAP services, legacy integrations, Android resources and Maven/Spring configuration files still require XML. This converter takes a JSON document and rewrites it as well-formed XML so you can hand it to those older systems without writing a script.</p>
+  <p>How the mapping works: your JSON object becomes the children of the root element you name in the box above. Object keys become element names. A key that begins with an <code>@</code> sign becomes an attribute on the parent element instead of a child element, which lets you express attribute-style XML such as <code>&lt;book id="1"&gt;</code> directly from <code>{"@id": 1}</code>. An array becomes a sequence of repeated elements so <code>{"item":[1,2,3]}</code> turns into three <code>&lt;item&gt;</code> tags. Plain arrays of scalars at the top level are wrapped in <code>&lt;item&gt;</code> elements automatically. Strings, numbers, booleans and null all serialise cleanly, and <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code> are escaped so the output is always valid XML.</p>
+  <p>Everything happens locally in your browser using the built-in <code>JSON.parse</code> and plain string building — the tool never contacts a server, so confidential payloads, access tokens embedded in sample responses and customer data stay on your machine. If the JSON is malformed you get an error message and no output rather than a half-converted file.</p>
+  <p>Typical uses: turning a JSON API response into a fixture for a SOAP integration test, generating an Android <code>strings.xml</code>-style fragment from a translation JSON file, producing XML for an RSS or sitemap builder, or simply reading a deeply nested JSON file in a viewer that only understands XML. For the opposite direction use the YAML to JSON converter; to tidy up the JSON before converting, the JSON Formatter will validate and pretty-print it.</p>
+  <h2>Related tools</h2>
+  <ul>
+   <li><a href="html-to-markdown.html">HTML to Markdown Converter</a></li>
+   <li><a href="bcrypt-generator.html">Bcrypt Hash Generator & Verifier</a></li>
+   <li><a href="yaml-to-json.html">YAML to JSON Converter</a></li>
+   <li><a href="json-to-yaml.html">JSON to YAML Converter</a></li>
+   <li><a href="json-formatter.html">JSON Formatter & Validator</a></li>
+   <li><a href="url-encode-decode.html">URL Encoder / Decoder</a></li>
+  </ul>
+ </section>
+</main>
+<footer class="site-footer"><div class="container"><p>&copy; 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">Online Toolbox</a> &middot; <a href="all-tools.html">All tools</a></p></div></footer>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
+</body>
+</html>

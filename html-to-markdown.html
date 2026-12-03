@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML to Markdown Converter - Free Online, No Upload | Online Toolbox</title>
+<meta name="description" content="Convert HTML to clean Markdown in your browser. Headings, links, lists, code blocks, tables and emphasis are preserved. Free, instant, nothing uploaded.">
+<meta name="keywords" content="html to markdown, html to md converter, convert html to markdown online, html2markdown, markdown converter, blog html to md, docs migration">
+<meta name="author" content="Online Toolbox">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4f6ef7">
+<link rel="canonical" href="https://maniu2475-glitch.github.io/tools-en/html-to-markdown.html">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HTML to Markdown Converter">
+<meta property="og:description" content="Convert HTML to clean Markdown in your browser. Headings, links, lists, code blocks, tables and emphasis are preserved. Free, instant, nothing uploaded.">
+<meta property="og:url" content="https://maniu2475-glitch.github.io/tools-en/html-to-markdown.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HTML to Markdown Converter">
+<meta name="twitter:description" content="Convert HTML to clean Markdown in your browser. Headings, links, lists, code blocks, tables and emphasis are preserved. Free, instant, nothing uploaded.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HTML to Markdown Converter","url":"https://maniu2475-glitch.github.io/tools-en/html-to-markdown.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert HTML to clean Markdown in your browser. Headings, links, lists, code blocks, tables and emphasis are preserved. Free, instant, nothing uploaded."}</script>
+</head>
+<body>
+<header class="site-header">
+ <div class="container header-inner">
+  <button class="menu-toggle" id="menuToggle" aria-label="menu">&#9776;</button>
+  <a class="logo" href="index.html#home"><span class="logo-icon">&#129520;</span><span class="logo-text">Online Toolbox</span></a>
+  <nav class="main-nav" id="mainNav">
+   <a href="index.html#tool-json" data-tool="json">JSON</a>
+   <a href="index.html#tool-base64" data-tool="base64">Base64</a>
+   <a href="index.html#tool-url" data-tool="url">URL</a>
+   <a href="index.html#tool-qrcode" data-tool="qrcode">QR Code</a>
+   <a href="index.html#tool-password" data-tool="password">Password</a>
+   <a href="index.html#tool-timestamp" data-tool="timestamp">Timestamp</a>
+   <a href="index.html#tool-color" data-tool="color">Color</a>
+   <a href="index.html#tool-counter" data-tool="counter">Counter</a>
+   <a href="index.html#tool-hash" data-tool="hash">Hash</a>
+   <a href="index.html#tool-ip" data-tool="ip">IP Lookup</a>
+   <a href="index.html#tool-unit" data-tool="unit">Units</a>
+   <a href="index.html#tool-case" data-tool="case">Case</a>
+   <a href="all-tools.html">All Tools</a>
+  </nav>
+ </div>
+</header>
+<main class="content" id="content">
+ <section class="tool-panel active">
+  <h1>HTML to Markdown Converter</h1>
+  <p>Paste raw HTML and get tidy Markdown back. Headings, bold/italic, links, images, ordered and unordered lists, inline code, fenced code blocks, blockquotes, tables and horizontal rules are all converted.</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:0.5rem">
+   <label for="hIn"><strong>HTML input</strong></label>
+   <textarea id="hIn" rows="11" spellcheck="false" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;Some &lt;strong&gt;bold&lt;/strong&gt; and a &lt;a href=&quot;/x&quot;&gt;link&lt;/a&gt;.&lt;/p&gt;" style="font-family:ui-monospace,Consolas,monospace;width:100%;box-sizing:border-box"></textarea>
+   <div class="btn-group" style="flex-wrap:wrap;gap:0.5rem">
+    <button class="btn btn-primary" onclick="h2m()">Convert to Markdown</button>
+    <button class="btn btn-outline" onclick="sampleH()">Load sample</button>
+    <button class="btn btn-outline" onclick="cpM()">Copy Markdown</button>
+    <button class="btn btn-outline" onclick="clrH()">Clear</button>
+   </div>
+   <label for="mOut"><strong>Markdown output</strong></label>
+   <textarea id="mOut" rows="15" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace;width:100%;box-sizing:border-box"></textarea>
+  </div>
+ </section>
+ </section>
+ <section class="tool-panel active" style="margin-top:2rem">
+  <h2>About this tool</h2>
+  <p>Markdown is the lingua franca of README files, documentation sites, issue trackers and static blogs, but the text you want to migrate usually arrives as HTML — a blog export, a CMS page, a help-centre article or a copy-paste from a browser. Rewriting that by hand is slow and error-prone. This converter parses the HTML with the browser's own DOM parser and walks the tree, emitting the equivalent Markdown for each element it recognises.</p>
+  <p>Supported conversions include <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> to <code>#</code> through <code>######</code>, <code>&lt;strong&gt;</code>/<code>&lt;b&gt;</code> to double asterisks, <code>&lt;em&gt;</code>/<code>&lt;i&gt;</code> to single asterisks, anchors to inline links with the original <code>href</code> and <code>title</code>, images to <code>![alt](src)</code>, unordered and ordered lists with proper indentation for nesting, <code>&lt;blockquote&gt;</code> to <code>&gt;</code> prefixed lines, <code>&lt;pre&gt;&lt;code&gt;</code> to fenced code blocks (language read from the <code>class</code> attribute when present), inline <code>&lt;code&gt;</code> to backticks, <code>&lt;hr&gt;</code> to a horizontal rule, and simple <code>&lt;table&gt;</code> markup to GitHub-flavoured pipe tables. Line breaks and paragraph spacing are normalised so the output does not contain long runs of blank lines.</p>
+  <p>Script and style contents are dropped rather than pasted in as text, and stray whitespace from indented HTML source is collapsed. Character references such as <code>&amp;amp;</code> are decoded, so an ampersand in the source becomes a literal ampersand in the Markdown.</p>
+  <p>Because the parse happens entirely inside your browser tab — no network request, no server-side rendering — internal documentation, private notes and unreleased product copy never leave your device. Use the Markdown Editor to preview the result, or the Markdown to HTML tool to go the other way when you need to publish.</p>
+  <h2>Related tools</h2>
+  <ul>
+   <li><a href="json-to-xml.html">JSON to XML Converter</a></li>
+   <li><a href="bcrypt-generator.html">Bcrypt Hash Generator & Verifier</a></li>
+   <li><a href="yaml-to-json.html">YAML to JSON Converter</a></li>
+   <li><a href="json-to-yaml.html">JSON to YAML Converter</a></li>
+   <li><a href="json-formatter.html">JSON Formatter & Validator</a></li>
+   <li><a href="url-encode-decode.html">URL Encoder / Decoder</a></li>
+  </ul>
+ </section>
+</main>
+<footer class="site-footer"><div class="container"><p>&copy; 2025 Online Toolbox</p><p class="footer-links"><a href="index.html#home">Online Toolbox</a> &middot; <a href="all-tools.html">All tools</a></p></div></footer>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+<!-- OUTBOUND-BEGIN -->
+<section class="outbound" style="padding:18px 0 26px;border-top:1px solid #e5e7eb;">
+ <div class="container" style="max-width:960px;margin:0 auto;padding:0 16px;font-size:14px;line-height:1.7;">
+  <p style="margin:0 0 10px;font-weight:600;">188 tools, one page. Nothing ever uploads.</p>
+  <p style="margin:0 0 10px;color:#4b5563;">
+   Every tool here runs entirely in your browser — your text, files and
+   numbers stay on your device. Browse the
+   <a href="all-tools.html">full tool directory</a> to find the rest.
+  </p>
+  <p style="margin:0;color:#6b7280;font-size:13px;">
+   No account. No upload. No tracking pixels.
+  </p>
+ </div>
+</section>
+<!-- OUTBOUND-END -->
+<div class="site-footer-links" style="text-align:center;padding:14px 16px 22px;font-size:13.5px;"><a href="about.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">About</a> &nbsp;·&nbsp; <a href="privacy.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Privacy</a> &nbsp;·&nbsp; <a href="writing.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">Writing</a> &nbsp;·&nbsp; <a href="all-tools.html" style="color:#667085;text-decoration:none;border-bottom:1px solid #cfd6e4;">All tools</a></div>
+</body>
+</html>
